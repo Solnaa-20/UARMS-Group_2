@@ -1,0 +1,16 @@
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+Debug/
+Release/
+x64/
+x86/
+bin/
+obj/
+
+*.tmp
+*.log
