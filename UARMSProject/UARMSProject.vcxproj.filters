@@ -33,6 +33,15 @@
     <ClCompile Include="DepartmentManagementForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ProgrammeManagementForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AdminManagementForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ReportsForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\StudentManagementFormh.h">
@@ -52,6 +61,15 @@
     </ClInclude>
     <ClInclude Include="DepartmentManagementForm.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ProgrammeManagementForm.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AdminManagementForm.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ReportsForm.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
