@@ -1,0 +1,338 @@
+#pragma once
+
+namespace UARMSProject {
+
+	using namespace System;
+	using namespace System::ComponentModel;
+	using namespace System::Collections;
+	using namespace System::Windows::Forms;
+	using namespace System::Data;
+	using namespace System::Drawing;
+
+	/// <summary>
+	/// Summary for ProgrammeManagementForm
+	/// </summary>
+	public ref class ProgrammeManagementForm : public System::Windows::Forms::Form
+	{
+	public:
+		ProgrammeManagementForm(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~ProgrammeManagementForm()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	private: System::Windows::Forms::Label^ label1;
+	protected:
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Label^ label3;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Label^ label5;
+	private: System::Windows::Forms::Label^ label6;
+	private: System::Windows::Forms::TextBox^ txtID;
+	private: System::Windows::Forms::TextBox^ txtName;
+	private: System::Windows::Forms::TextBox^ txtCode;
+
+
+
+
+
+
+	private: System::Windows::Forms::Button^ btnAdd;
+	private: System::Windows::Forms::Button^ btnUpdate;
+	private: System::Windows::Forms::Button^ btnDelete;
+	private: System::Windows::Forms::Button^ btnClear;
+
+
+
+
+
+	private: System::Windows::Forms::Label^ label7;
+	private: System::Windows::Forms::Button^ btnSearch;
+
+	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::ComboBox^ cmbType;
+	private: System::Windows::Forms::ComboBox^ cmbDepartment;
+	private: System::Windows::Forms::NumericUpDown^ numDuration;
+	private: System::Windows::Forms::DataGridView^ dgvrogrammes;
+
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+		System::ComponentModel::Container ^components;
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->label5 = (gcnew System::Windows::Forms::Label());
+			this->label6 = (gcnew System::Windows::Forms::Label());
+			this->txtID = (gcnew System::Windows::Forms::TextBox());
+			this->txtName = (gcnew System::Windows::Forms::TextBox());
+			this->txtCode = (gcnew System::Windows::Forms::TextBox());
+			this->btnAdd = (gcnew System::Windows::Forms::Button());
+			this->btnUpdate = (gcnew System::Windows::Forms::Button());
+			this->btnDelete = (gcnew System::Windows::Forms::Button());
+			this->btnClear = (gcnew System::Windows::Forms::Button());
+			this->label7 = (gcnew System::Windows::Forms::Label());
+			this->btnSearch = (gcnew System::Windows::Forms::Button());
+			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->cmbType = (gcnew System::Windows::Forms::ComboBox());
+			this->cmbDepartment = (gcnew System::Windows::Forms::ComboBox());
+			this->numDuration = (gcnew System::Windows::Forms::NumericUpDown());
+			this->dgvrogrammes = (gcnew System::Windows::Forms::DataGridView());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numDuration))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvrogrammes))->BeginInit();
+			this->SuspendLayout();
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Location = System::Drawing::Point(12, 82);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(94, 16);
+			this->label1->TabIndex = 0;
+			this->label1->Text = L"Programme ID";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Location = System::Drawing::Point(339, 82);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(118, 16);
+			this->label2->TabIndex = 1;
+			this->label2->Text = L"Programme Name";
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Location = System::Drawing::Point(12, 181);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(114, 16);
+			this->label3->TabIndex = 2;
+			this->label3->Text = L"Programme Code";
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->Location = System::Drawing::Point(339, 181);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(88, 16);
+			this->label4->TabIndex = 3;
+			this->label4->Text = L"Degree Type";
+			this->label4->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::label4_Click);
+			// 
+			// label5
+			// 
+			this->label5->AutoSize = true;
+			this->label5->Location = System::Drawing::Point(12, 282);
+			this->label5->Name = L"label5";
+			this->label5->Size = System::Drawing::Size(57, 16);
+			this->label5->TabIndex = 4;
+			this->label5->Text = L"Duration";
+			// 
+			// label6
+			// 
+			this->label6->AutoSize = true;
+			this->label6->Location = System::Drawing::Point(339, 282);
+			this->label6->Name = L"label6";
+			this->label6->Size = System::Drawing::Size(77, 16);
+			this->label6->TabIndex = 5;
+			this->label6->Text = L"Department";
+			// 
+			// txtID
+			// 
+			this->txtID->Location = System::Drawing::Point(12, 111);
+			this->txtID->Name = L"txtID";
+			this->txtID->Size = System::Drawing::Size(168, 22);
+			this->txtID->TabIndex = 6;
+			// 
+			// txtName
+			// 
+			this->txtName->Location = System::Drawing::Point(342, 111);
+			this->txtName->Name = L"txtName";
+			this->txtName->Size = System::Drawing::Size(157, 22);
+			this->txtName->TabIndex = 7;
+			// 
+			// txtCode
+			// 
+			this->txtCode->Location = System::Drawing::Point(12, 217);
+			this->txtCode->Name = L"txtCode";
+			this->txtCode->Size = System::Drawing::Size(168, 22);
+			this->txtCode->TabIndex = 8;
+			// 
+			// btnAdd
+			// 
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(155)), static_cast<System::Int32>(static_cast<System::Byte>(134)),
+				static_cast<System::Int32>(static_cast<System::Byte>(181)));
+			this->btnAdd->Location = System::Drawing::Point(15, 362);
+			this->btnAdd->Name = L"btnAdd";
+			this->btnAdd->Size = System::Drawing::Size(75, 23);
+			this->btnAdd->TabIndex = 12;
+			this->btnAdd->Text = L"Add";
+			this->btnAdd->UseVisualStyleBackColor = false;
+			// 
+			// btnUpdate
+			// 
+			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(155)), static_cast<System::Int32>(static_cast<System::Byte>(134)),
+				static_cast<System::Int32>(static_cast<System::Byte>(181)));
+			this->btnUpdate->Location = System::Drawing::Point(141, 362);
+			this->btnUpdate->Name = L"btnUpdate";
+			this->btnUpdate->Size = System::Drawing::Size(75, 23);
+			this->btnUpdate->TabIndex = 13;
+			this->btnUpdate->Text = L"Update";
+			this->btnUpdate->UseVisualStyleBackColor = false;
+			// 
+			// btnDelete
+			// 
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(155)), static_cast<System::Int32>(static_cast<System::Byte>(134)),
+				static_cast<System::Int32>(static_cast<System::Byte>(181)));
+			this->btnDelete->Location = System::Drawing::Point(277, 362);
+			this->btnDelete->Name = L"btnDelete";
+			this->btnDelete->Size = System::Drawing::Size(75, 23);
+			this->btnDelete->TabIndex = 14;
+			this->btnDelete->Text = L"Delete";
+			this->btnDelete->UseVisualStyleBackColor = false;
+			// 
+			// btnClear
+			// 
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(155)), static_cast<System::Int32>(static_cast<System::Byte>(134)),
+				static_cast<System::Int32>(static_cast<System::Byte>(181)));
+			this->btnClear->Location = System::Drawing::Point(415, 362);
+			this->btnClear->Name = L"btnClear";
+			this->btnClear->Size = System::Drawing::Size(75, 23);
+			this->btnClear->TabIndex = 15;
+			this->btnClear->Text = L"Clear";
+			this->btnClear->UseVisualStyleBackColor = false;
+			// 
+			// label7
+			// 
+			this->label7->AutoSize = true;
+			this->label7->Location = System::Drawing::Point(9, 424);
+			this->label7->Name = L"label7";
+			this->label7->Size = System::Drawing::Size(133, 16);
+			this->label7->TabIndex = 17;
+			this->label7->Text = L"Programme Records";
+			// 
+			// btnSearch
+			// 
+			this->btnSearch->Location = System::Drawing::Point(436, 424);
+			this->btnSearch->Name = L"btnSearch";
+			this->btnSearch->Size = System::Drawing::Size(63, 23);
+			this->btnSearch->TabIndex = 18;
+			this->btnSearch->Text = L"Search";
+			this->btnSearch->UseVisualStyleBackColor = true;
+			// 
+			// label8
+			// 
+			this->label8->AutoSize = true;
+			this->label8->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label8->Location = System::Drawing::Point(130, 18);
+			this->label8->Name = L"label8";
+			this->label8->Size = System::Drawing::Size(286, 29);
+			this->label8->TabIndex = 19;
+			this->label8->Text = L"Programme Management";
+			// 
+			// cmbType
+			// 
+			this->cmbType->FormattingEnabled = true;
+			this->cmbType->Location = System::Drawing::Point(342, 217);
+			this->cmbType->Name = L"cmbType";
+			this->cmbType->Size = System::Drawing::Size(163, 24);
+			this->cmbType->TabIndex = 20;
+			// 
+			// cmbDepartment
+			// 
+			this->cmbDepartment->FormattingEnabled = true;
+			this->cmbDepartment->Location = System::Drawing::Point(342, 313);
+			this->cmbDepartment->Name = L"cmbDepartment";
+			this->cmbDepartment->Size = System::Drawing::Size(163, 24);
+			this->cmbDepartment->TabIndex = 21;
+			// 
+			// numDuration
+			// 
+			this->numDuration->Location = System::Drawing::Point(15, 315);
+			this->numDuration->Name = L"numDuration";
+			this->numDuration->Size = System::Drawing::Size(165, 22);
+			this->numDuration->TabIndex = 22;
+			// 
+			// dgvrogrammes
+			// 
+			this->dgvrogrammes->AllowUserToAddRows = false;
+			this->dgvrogrammes->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->dgvrogrammes->BackgroundColor = System::Drawing::Color::White;
+			this->dgvrogrammes->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvrogrammes->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(221)), static_cast<System::Int32>(static_cast<System::Byte>(213)),
+				static_cast<System::Int32>(static_cast<System::Byte>(231)));
+			this->dgvrogrammes->Location = System::Drawing::Point(12, 453);
+			this->dgvrogrammes->Name = L"dgvrogrammes";
+			this->dgvrogrammes->ReadOnly = true;
+			this->dgvrogrammes->RowHeadersWidth = 51;
+			this->dgvrogrammes->RowTemplate->Height = 24;
+			this->dgvrogrammes->Size = System::Drawing::Size(493, 101);
+			this->dgvrogrammes->TabIndex = 23;
+			// 
+			// ProgrammeManagementForm
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(245)),
+				static_cast<System::Int32>(static_cast<System::Byte>(250)));
+			this->ClientSize = System::Drawing::Size(562, 648);
+			this->Controls->Add(this->dgvrogrammes);
+			this->Controls->Add(this->numDuration);
+			this->Controls->Add(this->cmbDepartment);
+			this->Controls->Add(this->cmbType);
+			this->Controls->Add(this->label8);
+			this->Controls->Add(this->btnSearch);
+			this->Controls->Add(this->label7);
+			this->Controls->Add(this->btnClear);
+			this->Controls->Add(this->btnDelete);
+			this->Controls->Add(this->btnUpdate);
+			this->Controls->Add(this->btnAdd);
+			this->Controls->Add(this->txtCode);
+			this->Controls->Add(this->txtName);
+			this->Controls->Add(this->txtID);
+			this->Controls->Add(this->label6);
+			this->Controls->Add(this->label5);
+			this->Controls->Add(this->label4);
+			this->Controls->Add(this->label3);
+			this->Controls->Add(this->label2);
+			this->Controls->Add(this->label1);
+			this->Name = L"ProgrammeManagementForm";
+			this->Text = L"Programme Management";
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numDuration))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvrogrammes))->EndInit();
+			this->ResumeLayout(false);
+			this->PerformLayout();
+
+		}
+#pragma endregion
+	private: System::Void label4_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+	private: System::Void textBox6_TextChanged(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
+}

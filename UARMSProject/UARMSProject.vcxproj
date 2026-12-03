@@ -123,6 +123,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <Reference Include="MySql.Data">
+      <HintPath>..\..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v45\mysql.data.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -135,7 +138,10 @@
     <ClCompile Include="..\src\Department.cpp" />
     <ClCompile Include="..\src\Fees.cpp" />
     <ClCompile Include="..\src\Programme.cpp" />
+    <ClCompile Include="AdminManagementForm.cpp" />
     <ClCompile Include="DepartmentManagementForm.cpp" />
+    <ClCompile Include="ProgrammeManagementForm.cpp" />
+    <ClCompile Include="ReportsForm.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\Admin.h" />
@@ -145,7 +151,16 @@
     <ClInclude Include="..\include\StudentManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="AdminManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="DepartmentManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="ProgrammeManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="ReportsForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
   </ItemGroup>
@@ -153,8 +168,17 @@
     <EmbeddedResource Include="..\include\StudentManagementForm.resx">
       <DependentUpon>..\include\StudentManagementForm.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AdminManagementForm.resx">
+      <DependentUpon>AdminManagementForm.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="DepartmentManagementForm.resx">
       <DependentUpon>DepartmentManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProgrammeManagementForm.resx">
+      <DependentUpon>ProgrammeManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportsForm.resx">
+      <DependentUpon>ReportsForm.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

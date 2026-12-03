@@ -53,6 +53,17 @@ namespace UARMSProject {
 	private: System::Windows::Forms::Button^ btnDelete;
 	private: System::Windows::Forms::Button^ btnClear;
 	private: System::Windows::Forms::Label^ label3;
+	private: System::Windows::Forms::GroupBox^ grpDepartmentRecords;
+	private: System::Windows::Forms::DataGridView^ dgvDepartments;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colDepartmentID;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colDepartmentName;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colDepartmentCode;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colOfficeLocation;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colDescription;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::TextBox^ txtSearch;
+	private: System::Windows::Forms::Button^ btnSearch;
+
 
 
 
@@ -86,32 +97,46 @@ namespace UARMSProject {
 			this->btnDelete = (gcnew System::Windows::Forms::Button());
 			this->btnClear = (gcnew System::Windows::Forms::Button());
 			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->grpDepartmentRecords = (gcnew System::Windows::Forms::GroupBox());
+			this->dgvDepartments = (gcnew System::Windows::Forms::DataGridView());
+			this->colDepartmentID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colDepartmentName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colDepartmentCode = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colOfficeLocation = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colDescription = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->txtSearch = (gcnew System::Windows::Forms::TextBox());
+			this->btnSearch = (gcnew System::Windows::Forms::Button());
+			this->grpDepartmentRecords->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// txtId
 			// 
-			this->txtId->Location = System::Drawing::Point(12, 81);
+			this->txtId->BackColor = System::Drawing::Color::White;
+			this->txtId->Location = System::Drawing::Point(12, 113);
 			this->txtId->Name = L"txtId";
+			this->txtId->ReadOnly = true;
 			this->txtId->Size = System::Drawing::Size(184, 22);
 			this->txtId->TabIndex = 0;
 			// 
 			// txtName
 			// 
-			this->txtName->Location = System::Drawing::Point(318, 81);
+			this->txtName->Location = System::Drawing::Point(321, 113);
 			this->txtName->Name = L"txtName";
 			this->txtName->Size = System::Drawing::Size(184, 22);
 			this->txtName->TabIndex = 1;
 			// 
 			// textBox3
 			// 
-			this->textBox3->Location = System::Drawing::Point(12, 165);
+			this->textBox3->Location = System::Drawing::Point(12, 200);
 			this->textBox3->Name = L"textBox3";
 			this->textBox3->Size = System::Drawing::Size(184, 22);
 			this->textBox3->TabIndex = 2;
 			// 
 			// textBox4
 			// 
-			this->textBox4->Location = System::Drawing::Point(318, 165);
+			this->textBox4->Location = System::Drawing::Point(327, 200);
 			this->textBox4->Name = L"textBox4";
 			this->textBox4->Size = System::Drawing::Size(184, 22);
 			this->textBox4->TabIndex = 3;
@@ -119,7 +144,7 @@ namespace UARMSProject {
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(12, 62);
+			this->label1->Location = System::Drawing::Point(9, 81);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(93, 16);
 			this->label1->TabIndex = 4;
@@ -128,7 +153,7 @@ namespace UARMSProject {
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(324, 62);
+			this->label2->Location = System::Drawing::Point(324, 81);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(117, 16);
 			this->label2->TabIndex = 5;
@@ -137,7 +162,7 @@ namespace UARMSProject {
 			// txtCode
 			// 
 			this->txtCode->AutoSize = true;
-			this->txtCode->Location = System::Drawing::Point(12, 146);
+			this->txtCode->Location = System::Drawing::Point(12, 165);
 			this->txtCode->Name = L"txtCode";
 			this->txtCode->Size = System::Drawing::Size(113, 16);
 			this->txtCode->TabIndex = 6;
@@ -146,7 +171,7 @@ namespace UARMSProject {
 			// txtOffice
 			// 
 			this->txtOffice->AutoSize = true;
-			this->txtOffice->Location = System::Drawing::Point(324, 146);
+			this->txtOffice->Location = System::Drawing::Point(324, 165);
 			this->txtOffice->Name = L"txtOffice";
 			this->txtOffice->Size = System::Drawing::Size(95, 16);
 			this->txtOffice->TabIndex = 7;
@@ -155,7 +180,7 @@ namespace UARMSProject {
 			// label5
 			// 
 			this->label5->AutoSize = true;
-			this->label5->Location = System::Drawing::Point(12, 234);
+			this->label5->Location = System::Drawing::Point(12, 268);
 			this->label5->Name = L"label5";
 			this->label5->Size = System::Drawing::Size(75, 16);
 			this->label5->TabIndex = 8;
@@ -163,7 +188,7 @@ namespace UARMSProject {
 			// 
 			// txtDescription
 			// 
-			this->txtDescription->Location = System::Drawing::Point(12, 253);
+			this->txtDescription->Location = System::Drawing::Point(12, 287);
 			this->txtDescription->Multiline = true;
 			this->txtDescription->Name = L"txtDescription";
 			this->txtDescription->Size = System::Drawing::Size(490, 68);
@@ -171,11 +196,11 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(78)),
-				static_cast<System::Int32>(static_cast<System::Byte>(131)));
-			this->btnAdd->Location = System::Drawing::Point(15, 355);
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(184)), static_cast<System::Int32>(static_cast<System::Byte>(164)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)));
+			this->btnAdd->Location = System::Drawing::Point(15, 379);
 			this->btnAdd->Name = L"btnAdd";
-			this->btnAdd->Size = System::Drawing::Size(90, 32);
+			this->btnAdd->Size = System::Drawing::Size(110, 32);
 			this->btnAdd->TabIndex = 10;
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = false;
@@ -184,31 +209,31 @@ namespace UARMSProject {
 			// 
 			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(184)), static_cast<System::Int32>(static_cast<System::Byte>(164)),
 				static_cast<System::Int32>(static_cast<System::Byte>(204)));
-			this->btnUpdate->Location = System::Drawing::Point(152, 355);
+			this->btnUpdate->Location = System::Drawing::Point(145, 379);
 			this->btnUpdate->Name = L"btnUpdate";
-			this->btnUpdate->Size = System::Drawing::Size(86, 32);
+			this->btnUpdate->Size = System::Drawing::Size(98, 32);
 			this->btnUpdate->TabIndex = 11;
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = false;
 			// 
 			// btnDelete
 			// 
-			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(199)), static_cast<System::Int32>(static_cast<System::Byte>(109)),
-				static_cast<System::Int32>(static_cast<System::Byte>(117)));
-			this->btnDelete->Location = System::Drawing::Point(285, 355);
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(184)), static_cast<System::Int32>(static_cast<System::Byte>(164)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)));
+			this->btnDelete->Location = System::Drawing::Point(277, 379);
 			this->btnDelete->Name = L"btnDelete";
-			this->btnDelete->Size = System::Drawing::Size(83, 32);
+			this->btnDelete->Size = System::Drawing::Size(98, 32);
 			this->btnDelete->TabIndex = 12;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
 			// 
 			// btnClear
 			// 
-			this->btnClear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(229)), static_cast<System::Int32>(static_cast<System::Byte>(225)),
-				static_cast<System::Int32>(static_cast<System::Byte>(232)));
-			this->btnClear->Location = System::Drawing::Point(427, 355);
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(184)), static_cast<System::Int32>(static_cast<System::Byte>(164)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)));
+			this->btnClear->Location = System::Drawing::Point(417, 379);
 			this->btnClear->Name = L"btnClear";
-			this->btnClear->Size = System::Drawing::Size(75, 32);
+			this->btnClear->Size = System::Drawing::Size(82, 32);
 			this->btnClear->TabIndex = 13;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
@@ -224,13 +249,109 @@ namespace UARMSProject {
 			this->label3->TabIndex = 14;
 			this->label3->Text = L"Department Management";
 			// 
+			// grpDepartmentRecords
+			// 
+			this->grpDepartmentRecords->Controls->Add(this->dgvDepartments);
+			this->grpDepartmentRecords->Location = System::Drawing::Point(12, 489);
+			this->grpDepartmentRecords->Name = L"grpDepartmentRecords";
+			this->grpDepartmentRecords->Size = System::Drawing::Size(493, 207);
+			this->grpDepartmentRecords->TabIndex = 15;
+			this->grpDepartmentRecords->TabStop = false;
+			this->grpDepartmentRecords->Text = L"Department Records";
+			// 
+			// dgvDepartments
+			// 
+			this->dgvDepartments->AllowUserToAddRows = false;
+			this->dgvDepartments->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->dgvDepartments->BackgroundColor = System::Drawing::Color::White;
+			this->dgvDepartments->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvDepartments->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(5) {
+				this->colDepartmentID,
+					this->colDepartmentName, this->colDepartmentCode, this->colOfficeLocation, this->colDescription
+			});
+			this->dgvDepartments->Location = System::Drawing::Point(3, 21);
+			this->dgvDepartments->Name = L"dgvDepartments";
+			this->dgvDepartments->ReadOnly = true;
+			this->dgvDepartments->RowHeadersWidth = 51;
+			this->dgvDepartments->RowTemplate->Height = 24;
+			this->dgvDepartments->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvDepartments->Size = System::Drawing::Size(481, 180);
+			this->dgvDepartments->TabIndex = 0;
+			this->dgvDepartments->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &DepartmentManagementForm::dataGridView1_CellContentClick);
+			// 
+			// colDepartmentID
+			// 
+			this->colDepartmentID->HeaderText = L"Department ID";
+			this->colDepartmentID->MinimumWidth = 6;
+			this->colDepartmentID->Name = L"colDepartmentID";
+			this->colDepartmentID->ReadOnly = true;
+			// 
+			// colDepartmentName
+			// 
+			this->colDepartmentName->HeaderText = L"Department Name";
+			this->colDepartmentName->MinimumWidth = 6;
+			this->colDepartmentName->Name = L"colDepartmentName";
+			this->colDepartmentName->ReadOnly = true;
+			// 
+			// colDepartmentCode
+			// 
+			this->colDepartmentCode->HeaderText = L"Department Code";
+			this->colDepartmentCode->MinimumWidth = 6;
+			this->colDepartmentCode->Name = L"colDepartmentCode";
+			this->colDepartmentCode->ReadOnly = true;
+			// 
+			// colOfficeLocation
+			// 
+			this->colOfficeLocation->HeaderText = L"Office Location";
+			this->colOfficeLocation->MinimumWidth = 6;
+			this->colOfficeLocation->Name = L"colOfficeLocation";
+			this->colOfficeLocation->ReadOnly = true;
+			// 
+			// colDescription
+			// 
+			this->colDescription->HeaderText = L"Description";
+			this->colDescription->MinimumWidth = 6;
+			this->colDescription->Name = L"colDescription";
+			this->colDescription->ReadOnly = true;
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->Location = System::Drawing::Point(12, 453);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(123, 16);
+			this->label4->TabIndex = 16;
+			this->label4->Text = L"Search Department";
+			// 
+			// txtSearch
+			// 
+			this->txtSearch->Location = System::Drawing::Point(145, 450);
+			this->txtSearch->Name = L"txtSearch";
+			this->txtSearch->Size = System::Drawing::Size(274, 22);
+			this->txtSearch->TabIndex = 17;
+			// 
+			// btnSearch
+			// 
+			this->btnSearch->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(184)), static_cast<System::Int32>(static_cast<System::Byte>(164)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)));
+			this->btnSearch->Location = System::Drawing::Point(430, 445);
+			this->btnSearch->Name = L"btnSearch";
+			this->btnSearch->Size = System::Drawing::Size(75, 32);
+			this->btnSearch->TabIndex = 18;
+			this->btnSearch->Text = L"Search";
+			this->btnSearch->UseVisualStyleBackColor = false;
+			// 
 			// DepartmentManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(245)),
 				static_cast<System::Int32>(static_cast<System::Byte>(250)));
-			this->ClientSize = System::Drawing::Size(534, 399);
+			this->ClientSize = System::Drawing::Size(534, 699);
+			this->Controls->Add(this->btnSearch);
+			this->Controls->Add(this->txtSearch);
+			this->Controls->Add(this->label4);
+			this->Controls->Add(this->grpDepartmentRecords);
 			this->Controls->Add(this->label3);
 			this->Controls->Add(this->btnClear);
 			this->Controls->Add(this->btnDelete);
@@ -249,6 +370,8 @@ namespace UARMSProject {
 			this->Name = L"DepartmentManagementForm";
 			this->Text = L"Department Management";
 			this->Load += gcnew System::EventHandler(this, &DepartmentManagementForm::DepartmentManagementForm_Load);
+			this->grpDepartmentRecords->ResumeLayout(false);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -256,5 +379,7 @@ namespace UARMSProject {
 #pragma endregion
 	private: System::Void DepartmentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
+private: System::Void dataGridView1_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
+}
 };
 }
