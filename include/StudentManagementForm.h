@@ -10,24 +10,74 @@ namespace UARMSProject {
 	using namespace System::Drawing;
 
 	/// <summary>
-	/// Summary for StudentManagementFormh
+	/// Summary for StudentManagementForm
 	/// </summary>
-	public ref class StudentManagementFormh : public System::Windows::Forms::Form
+	public ref class StudentManagementForm : public System::Windows::Forms::Form
 	{
 	public:
-		StudentManagementFormh(void)
+		StudentManagementForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+
+			// Set up the programme options
+			cmbProgramme->Items->Clear();
+			cmbProgramme->Items->Add("Computer Science");
+			cmbProgramme->Items->Add("Information Technology");
+			cmbProgramme->Items->Add("Computer Engineering");
+
+			// Set up academic status options
+			cmbAcademicStatus->Items->Clear();
+			cmbAcademicStatus->Items->Add("Active");
+			cmbAcademicStatus->Items->Add("Deferred");
+			cmbAcademicStatus->Items->Add("Suspended");
+			cmbAcademicStatus->Items->Add("Graduated");
+			cmbAcademicStatus->Items->Add("Withdrawn");
+
+			// Generate student IDs automatically
+			txtStudentID->Text = "ASH001";
+
+			// Connect the buttons to their code
+			btnAdd->Click += gcnew System::EventHandler(
+				this, &StudentManagementForm::btnAdd_Click);
+
+			btnUpdate->Click += gcnew System::EventHandler(
+				this, &StudentManagementForm::btnUpdate_Click);
+
+			btnDelete->Click += gcnew System::EventHandler(
+				this, &StudentManagementForm::btnDelete_Click);
+
+			// Create the student records table
+			studentsTable = gcnew DataTable();
+
+			studentsTable->Columns->Add("StudentID", String::typeid);
+			studentsTable->Columns->Add("FullName", String::typeid);
+			studentsTable->Columns->Add("Email", String::typeid);
+			studentsTable->Columns->Add("Phone", String::typeid);
+			studentsTable->Columns->Add("Address", String::typeid);
+			studentsTable->Columns->Add("DateOfBirth", String::typeid);
+			studentsTable->Columns->Add("Programme", String::typeid);
+			studentsTable->Columns->Add("AdmissionYear", String::typeid);
+			studentsTable->Columns->Add("AcademicStatus", String::typeid);
+
+			// Connect the table to the student records grid
+			dgvStudents->AutoGenerateColumns = false;
+			dgvStudents->DataSource = studentsTable;
+
+			// Match the table fields to the grid columns
+			colStudentID->DataPropertyName = "StudentID";
+			colFullName->DataPropertyName = "FullName";
+			colEmail->DataPropertyName = "Email";
+			colPhone->DataPropertyName = "Phone";
+			colProgramme->DataPropertyName = "Programme";
+			colAdmissionYear->DataPropertyName = "AdmissionYear";
+			colAcademicStatus->DataPropertyName = "AcademicStatus";
 		}
 
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
 		/// </summary>
-		~StudentManagementFormh()
+		~StudentManagementForm()
 		{
 			if (components)
 			{
@@ -83,23 +133,13 @@ namespace UARMSProject {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colAdmissionYear;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colAcademicStatus;
 
+		   // Student records storage
+	private:
+		DataTable^ studentsTable;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		// Student ID counter
+	private:
+		int nextStudentNumber = 1;
 
 
 	private:
@@ -115,18 +155,14 @@ namespace UARMSProject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->pnlHeader = (gcnew System::Windows::Forms::Panel());
 			this->lblSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblSystemName = (gcnew System::Windows::Forms::Label());
 			this->StudentInfo = (gcnew System::Windows::Forms::GroupBox());
-			this->btnClear = (gcnew System::Windows::Forms::Button());
 			this->cmbAcademicStatus = (gcnew System::Windows::Forms::ComboBox());
-			this->btnDelete = (gcnew System::Windows::Forms::Button());
 			this->cmbProgramme = (gcnew System::Windows::Forms::ComboBox());
-			this->btnUpdate = (gcnew System::Windows::Forms::Button());
 			this->dtpDateOfBirth = (gcnew System::Windows::Forms::DateTimePicker());
-			this->btnAdd = (gcnew System::Windows::Forms::Button());
 			this->txtAdmissionYear = (gcnew System::Windows::Forms::TextBox());
 			this->txtAddress = (gcnew System::Windows::Forms::TextBox());
 			this->txtPhone = (gcnew System::Windows::Forms::TextBox());
@@ -142,6 +178,10 @@ namespace UARMSProject {
 			this->label3 = (gcnew System::Windows::Forms::Label());
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->btnClear = (gcnew System::Windows::Forms::Button());
+			this->btnDelete = (gcnew System::Windows::Forms::Button());
+			this->btnUpdate = (gcnew System::Windows::Forms::Button());
+			this->btnAdd = (gcnew System::Windows::Forms::Button());
 			this->grpStudentRecords = (gcnew System::Windows::Forms::GroupBox());
 			this->dgvStudents = (gcnew System::Windows::Forms::DataGridView());
 			this->colStudentID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -177,7 +217,6 @@ namespace UARMSProject {
 			this->lblSubtitle->Size = System::Drawing::Size(651, 32);
 			this->lblSubtitle->TabIndex = 3;
 			this->lblSubtitle->Text = L"Add, view, update and manage student records";
-			this->lblSubtitle->Click += gcnew System::EventHandler(this, &StudentManagementFormh::lblSubtitle_Click);
 			// 
 			// lblSystemName
 			// 
@@ -214,6 +253,159 @@ namespace UARMSProject {
 			this->StudentInfo->TabStop = false;
 			this->StudentInfo->Text = L"Student Information";
 			// 
+			// cmbAcademicStatus
+			// 
+			this->cmbAcademicStatus->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbAcademicStatus->FormattingEnabled = true;
+			this->cmbAcademicStatus->Items->AddRange(gcnew cli::array< System::Object^  >(21) {
+				L"Active", L"", L"", L"", L"", L"Deferred",
+					L"", L"", L"", L"", L"Suspended", L"", L"", L"", L"", L"Graduated", L"", L"", L"", L"", L"Withdrawn"
+			});
+			this->cmbAcademicStatus->Location = System::Drawing::Point(388, 367);
+			this->cmbAcademicStatus->Name = L"cmbAcademicStatus";
+			this->cmbAcademicStatus->Size = System::Drawing::Size(144, 28);
+			this->cmbAcademicStatus->TabIndex = 19;
+			// 
+			// cmbProgramme
+			// 
+			this->cmbProgramme->FormattingEnabled = true;
+			this->cmbProgramme->Location = System::Drawing::Point(388, 290);
+			this->cmbProgramme->Name = L"cmbProgramme";
+			this->cmbProgramme->Size = System::Drawing::Size(129, 28);
+			this->cmbProgramme->TabIndex = 18;
+			// 
+			// dtpDateOfBirth
+			// 
+			this->dtpDateOfBirth->Location = System::Drawing::Point(44, 292);
+			this->dtpDateOfBirth->Name = L"dtpDateOfBirth";
+			this->dtpDateOfBirth->Size = System::Drawing::Size(268, 26);
+			this->dtpDateOfBirth->TabIndex = 17;
+			// 
+			// txtAdmissionYear
+			// 
+			this->txtAdmissionYear->Location = System::Drawing::Point(42, 367);
+			this->txtAdmissionYear->Name = L"txtAdmissionYear";
+			this->txtAdmissionYear->Size = System::Drawing::Size(149, 26);
+			this->txtAdmissionYear->TabIndex = 16;
+			// 
+			// txtAddress
+			// 
+			this->txtAddress->Location = System::Drawing::Point(44, 211);
+			this->txtAddress->Name = L"txtAddress";
+			this->txtAddress->Size = System::Drawing::Size(531, 26);
+			this->txtAddress->TabIndex = 13;
+			// 
+			// txtPhone
+			// 
+			this->txtPhone->Location = System::Drawing::Point(388, 125);
+			this->txtPhone->Name = L"txtPhone";
+			this->txtPhone->Size = System::Drawing::Size(153, 26);
+			this->txtPhone->TabIndex = 12;
+			// 
+			// txtEmail
+			// 
+			this->txtEmail->Location = System::Drawing::Point(44, 125);
+			this->txtEmail->Name = L"txtEmail";
+			this->txtEmail->Size = System::Drawing::Size(208, 26);
+			this->txtEmail->TabIndex = 11;
+			// 
+			// txtFullName
+			// 
+			this->txtFullName->Location = System::Drawing::Point(388, 55);
+			this->txtFullName->Name = L"txtFullName";
+			this->txtFullName->Size = System::Drawing::Size(324, 26);
+			this->txtFullName->TabIndex = 10;
+			// 
+			// txtStudentID
+			// 
+			this->txtStudentID->BackColor = System::Drawing::Color::Gainsboro;
+			this->txtStudentID->Location = System::Drawing::Point(44, 55);
+			this->txtStudentID->Name = L"txtStudentID";
+			this->txtStudentID->ReadOnly = true;
+			this->txtStudentID->Size = System::Drawing::Size(98, 26);
+			this->txtStudentID->TabIndex = 9;
+			// 
+			// label9
+			// 
+			this->label9->AutoSize = true;
+			this->label9->Location = System::Drawing::Point(384, 335);
+			this->label9->Name = L"label9";
+			this->label9->Size = System::Drawing::Size(130, 20);
+			this->label9->TabIndex = 8;
+			this->label9->Text = L"Academic Status";
+			// 
+			// label8
+			// 
+			this->label8->AutoSize = true;
+			this->label8->Location = System::Drawing::Point(40, 335);
+			this->label8->Name = L"label8";
+			this->label8->Size = System::Drawing::Size(120, 20);
+			this->label8->TabIndex = 7;
+			this->label8->Text = L"Admission Year";
+			// 
+			// label7
+			// 
+			this->label7->AutoSize = true;
+			this->label7->Location = System::Drawing::Point(384, 259);
+			this->label7->Name = L"label7";
+			this->label7->Size = System::Drawing::Size(91, 20);
+			this->label7->TabIndex = 6;
+			this->label7->Text = L"Programme";
+			// 
+			// label6
+			// 
+			this->label6->AutoSize = true;
+			this->label6->Location = System::Drawing::Point(43, 259);
+			this->label6->Name = L"label6";
+			this->label6->Size = System::Drawing::Size(99, 20);
+			this->label6->TabIndex = 5;
+			this->label6->Text = L"Date of Birth";
+			// 
+			// label5
+			// 
+			this->label5->AutoSize = true;
+			this->label5->Location = System::Drawing::Point(40, 179);
+			this->label5->Name = L"label5";
+			this->label5->Size = System::Drawing::Size(151, 20);
+			this->label5->TabIndex = 4;
+			this->label5->Text = L"Residential Address";
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->Location = System::Drawing::Point(384, 102);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(115, 20);
+			this->label4->TabIndex = 3;
+			this->label4->Text = L"Phone Number";
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Location = System::Drawing::Point(40, 102);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(111, 20);
+			this->label3->TabIndex = 2;
+			this->label3->Text = L"Email Address";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Location = System::Drawing::Point(384, 32);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(80, 20);
+			this->label2->TabIndex = 1;
+			this->label2->Text = L"Full Name";
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Location = System::Drawing::Point(40, 32);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(87, 20);
+			this->label1->TabIndex = 0;
+			this->label1->Text = L"Student ID";
+			// 
 			// btnClear
 			// 
 			this->btnClear->BackColor = System::Drawing::Color::SlateGray;
@@ -227,20 +419,6 @@ namespace UARMSProject {
 			this->btnClear->TabIndex = 23;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
-			this->btnClear->Click += gcnew System::EventHandler(this, &StudentManagementFormh::button4_Click);
-			// 
-			// cmbAcademicStatus
-			// 
-			this->cmbAcademicStatus->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cmbAcademicStatus->FormattingEnabled = true;
-			this->cmbAcademicStatus->Items->AddRange(gcnew cli::array< System::Object^  >(21) {
-				L"Active", L"", L"", L"", L"", L"Deferred",
-					L"", L"", L"", L"", L"Suspended", L"", L"", L"", L"", L"Graduated", L"", L"", L"", L"", L"Withdrawn"
-			});
-			this->cmbAcademicStatus->Location = System::Drawing::Point(388, 367);
-			this->cmbAcademicStatus->Name = L"cmbAcademicStatus";
-			this->cmbAcademicStatus->Size = System::Drawing::Size(144, 28);
-			this->cmbAcademicStatus->TabIndex = 19;
 			// 
 			// btnDelete
 			// 
@@ -255,14 +433,7 @@ namespace UARMSProject {
 			this->btnDelete->TabIndex = 22;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
-			// 
-			// cmbProgramme
-			// 
-			this->cmbProgramme->FormattingEnabled = true;
-			this->cmbProgramme->Location = System::Drawing::Point(388, 290);
-			this->cmbProgramme->Name = L"cmbProgramme";
-			this->cmbProgramme->Size = System::Drawing::Size(129, 28);
-			this->cmbProgramme->TabIndex = 18;
+			this->btnDelete->Click += gcnew System::EventHandler(this, &StudentManagementForm::btnDelete_Click);
 			// 
 			// btnUpdate
 			// 
@@ -277,14 +448,7 @@ namespace UARMSProject {
 			this->btnUpdate->TabIndex = 21;
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = false;
-			// 
-			// dtpDateOfBirth
-			// 
-			this->dtpDateOfBirth->Location = System::Drawing::Point(44, 292);
-			this->dtpDateOfBirth->Name = L"dtpDateOfBirth";
-			this->dtpDateOfBirth->Size = System::Drawing::Size(268, 26);
-			this->dtpDateOfBirth->TabIndex = 17;
-			this->dtpDateOfBirth->ValueChanged += gcnew System::EventHandler(this, &StudentManagementFormh::dtpDateOfBirth_ValueChanged);
+			this->btnUpdate->Click += gcnew System::EventHandler(this, &StudentManagementForm::btnUpdate_Click);
 			// 
 			// btnAdd
 			// 
@@ -299,146 +463,7 @@ namespace UARMSProject {
 			this->btnAdd->TabIndex = 20;
 			this->btnAdd->Text = L"Add ";
 			this->btnAdd->UseVisualStyleBackColor = false;
-			// 
-			// txtAdmissionYear
-			// 
-			this->txtAdmissionYear->Location = System::Drawing::Point(42, 367);
-			this->txtAdmissionYear->Name = L"txtAdmissionYear";
-			this->txtAdmissionYear->Size = System::Drawing::Size(149, 26);
-			this->txtAdmissionYear->TabIndex = 16;
-			this->txtAdmissionYear->TextChanged += gcnew System::EventHandler(this, &StudentManagementFormh::textBox8_TextChanged);
-			// 
-			// txtAddress
-			// 
-			this->txtAddress->Location = System::Drawing::Point(44, 211);
-			this->txtAddress->Name = L"txtAddress";
-			this->txtAddress->Size = System::Drawing::Size(531, 26);
-			this->txtAddress->TabIndex = 13;
-			this->txtAddress->TextChanged += gcnew System::EventHandler(this, &StudentManagementFormh::textBox5_TextChanged);
-			// 
-			// txtPhone
-			// 
-			this->txtPhone->Location = System::Drawing::Point(388, 125);
-			this->txtPhone->Name = L"txtPhone";
-			this->txtPhone->Size = System::Drawing::Size(153, 26);
-			this->txtPhone->TabIndex = 12;
-			this->txtPhone->TextChanged += gcnew System::EventHandler(this, &StudentManagementFormh::textBox4_TextChanged);
-			// 
-			// txtEmail
-			// 
-			this->txtEmail->Location = System::Drawing::Point(44, 125);
-			this->txtEmail->Name = L"txtEmail";
-			this->txtEmail->Size = System::Drawing::Size(208, 26);
-			this->txtEmail->TabIndex = 11;
-			this->txtEmail->TextChanged += gcnew System::EventHandler(this, &StudentManagementFormh::textBox3_TextChanged);
-			// 
-			// txtFullName
-			// 
-			this->txtFullName->Location = System::Drawing::Point(388, 55);
-			this->txtFullName->Name = L"txtFullName";
-			this->txtFullName->Size = System::Drawing::Size(324, 26);
-			this->txtFullName->TabIndex = 10;
-			this->txtFullName->TextChanged += gcnew System::EventHandler(this, &StudentManagementFormh::textBox2_TextChanged);
-			// 
-			// txtStudentID
-			// 
-			this->txtStudentID->BackColor = System::Drawing::Color::Gainsboro;
-			this->txtStudentID->Location = System::Drawing::Point(44, 55);
-			this->txtStudentID->Name = L"txtStudentID";
-			this->txtStudentID->ReadOnly = true;
-			this->txtStudentID->Size = System::Drawing::Size(98, 26);
-			this->txtStudentID->TabIndex = 9;
-			this->txtStudentID->TextChanged += gcnew System::EventHandler(this, &StudentManagementFormh::textBox1_TextChanged);
-			// 
-			// label9
-			// 
-			this->label9->AutoSize = true;
-			this->label9->Location = System::Drawing::Point(384, 335);
-			this->label9->Name = L"label9";
-			this->label9->Size = System::Drawing::Size(130, 20);
-			this->label9->TabIndex = 8;
-			this->label9->Text = L"Academic Status";
-			this->label9->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label9_Click);
-			// 
-			// label8
-			// 
-			this->label8->AutoSize = true;
-			this->label8->Location = System::Drawing::Point(40, 335);
-			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(120, 20);
-			this->label8->TabIndex = 7;
-			this->label8->Text = L"Admission Year";
-			this->label8->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label8_Click);
-			// 
-			// label7
-			// 
-			this->label7->AutoSize = true;
-			this->label7->Location = System::Drawing::Point(384, 259);
-			this->label7->Name = L"label7";
-			this->label7->Size = System::Drawing::Size(91, 20);
-			this->label7->TabIndex = 6;
-			this->label7->Text = L"Programme";
-			this->label7->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label7_Click);
-			// 
-			// label6
-			// 
-			this->label6->AutoSize = true;
-			this->label6->Location = System::Drawing::Point(43, 259);
-			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(99, 20);
-			this->label6->TabIndex = 5;
-			this->label6->Text = L"Date of Birth";
-			this->label6->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label6_Click);
-			// 
-			// label5
-			// 
-			this->label5->AutoSize = true;
-			this->label5->Location = System::Drawing::Point(40, 179);
-			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(151, 20);
-			this->label5->TabIndex = 4;
-			this->label5->Text = L"Residential Address";
-			this->label5->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label5_Click);
-			// 
-			// label4
-			// 
-			this->label4->AutoSize = true;
-			this->label4->Location = System::Drawing::Point(384, 102);
-			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(115, 20);
-			this->label4->TabIndex = 3;
-			this->label4->Text = L"Phone Number";
-			this->label4->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label4_Click);
-			// 
-			// label3
-			// 
-			this->label3->AutoSize = true;
-			this->label3->Location = System::Drawing::Point(40, 102);
-			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(111, 20);
-			this->label3->TabIndex = 2;
-			this->label3->Text = L"Email Address";
-			this->label3->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label3_Click);
-			// 
-			// label2
-			// 
-			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(384, 32);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(80, 20);
-			this->label2->TabIndex = 1;
-			this->label2->Text = L"Full Name";
-			this->label2->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label2_Click);
-			// 
-			// label1
-			// 
-			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(40, 32);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(87, 20);
-			this->label1->TabIndex = 0;
-			this->label1->Text = L"Student ID";
-			this->label1->Click += gcnew System::EventHandler(this, &StudentManagementFormh::label1_Click);
+			this->btnAdd->Click += gcnew System::EventHandler(this, &StudentManagementForm::btnAdd_Click);
 			// 
 			// grpStudentRecords
 			// 
@@ -458,15 +483,15 @@ namespace UARMSProject {
 			this->dgvStudents->AllowUserToDeleteRows = false;
 			this->dgvStudents->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvStudents->BackgroundColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::SteelBlue;
-			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle3->BackColor = System::Drawing::Color::SteelBlue;
+			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->dgvStudents->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvStudents->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
 			this->dgvStudents->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dgvStudents->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(7) {
 				this->colStudentID,
@@ -482,7 +507,7 @@ namespace UARMSProject {
 			this->dgvStudents->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dgvStudents->Size = System::Drawing::Size(1037, 322);
 			this->dgvStudents->TabIndex = 0;
-			this->dgvStudents->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &StudentManagementFormh::dgvStudents_CellContentClick);
+			this->dgvStudents->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &StudentManagementForm::dgvStudents_CellContentClick);
 			// 
 			// colStudentID
 			// 
@@ -533,7 +558,7 @@ namespace UARMSProject {
 			this->colAcademicStatus->Name = L"colAcademicStatus";
 			this->colAcademicStatus->ReadOnly = true;
 			// 
-			// StudentManagementFormh
+			// StudentManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
@@ -547,7 +572,7 @@ namespace UARMSProject {
 			this->Controls->Add(this->btnAdd);
 			this->Controls->Add(this->btnUpdate);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->Name = L"StudentManagementFormh";
+			this->Name = L"StudentManagementForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"UARMS - Student Management";
 			this->pnlHeader->ResumeLayout(false);
@@ -561,5 +586,155 @@ namespace UARMSProject {
 		}
 #pragma endregion
 	
+
+	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (String::IsNullOrWhiteSpace(txtFullName->Text) ||
+			String::IsNullOrWhiteSpace(txtEmail->Text) ||
+			String::IsNullOrWhiteSpace(txtPhone->Text) ||
+			String::IsNullOrWhiteSpace(txtAdmissionYear->Text) ||
+			cmbProgramme->SelectedIndex == -1 ||
+			cmbAcademicStatus->SelectedIndex == -1)
+		{
+			MessageBox::Show("Please complete all required fields.","Missing Information");
+			return;
+		}
+
+		int admissionYear;
+		if (!Int32::TryParse(txtAdmissionYear->Text, admissionYear))
+		{
+			MessageBox::Show("Admission year must be a number.","Invalid Admission Year");
+			return;
+		}
+
+		DataRow^ newRow = studentsTable->NewRow();
+
+		newRow["StudentID"] = txtStudentID->Text;
+		newRow["FullName"] = txtFullName->Text;
+		newRow["Email"] = txtEmail->Text;
+		newRow["Phone"] = txtPhone->Text;
+		newRow["Address"] = txtAddress->Text;
+		newRow["DateOfBirth"] = dtpDateOfBirth->Value.ToShortDateString();
+		newRow["Programme"] = cmbProgramme->SelectedItem->ToString();
+		newRow["AdmissionYear"] = admissionYear.ToString();
+		newRow["AcademicStatus"] = cmbAcademicStatus->SelectedItem->ToString();
+
+		studentsTable->Rows->Add(newRow);
+		nextStudentNumber++;
+		txtStudentID->Text = "ASH" + nextStudentNumber.ToString("D3");
+
+		MessageBox::Show("Student record added successfully!","Success");
+	}
+
+
+	private: System::Void btnUpdate_Click(
+		System::Object^ sender,
+		System::EventArgs^ e)
+	{
+		if (dgvStudents->SelectedRows->Count == 0)
+		{
+			MessageBox::Show(
+				"Please select a student record to update.",
+				"No Student Selected");
+
+			return;
+		}
+
+		int rowIndex = dgvStudents->SelectedRows[0]->Index;
+
+		// Get the selected record as a DataRow
+		DataRow^ selectedRow = studentsTable->Rows[rowIndex];
+
+		// Update the student's information
+		selectedRow["FullName"] = txtFullName->Text;
+		selectedRow["Email"] = txtEmail->Text;
+		selectedRow["Phone"] = txtPhone->Text;
+		selectedRow["Address"] = txtAddress->Text;
+
+		selectedRow["DateOfBirth"] =
+			dtpDateOfBirth->Value.ToShortDateString();
+
+		selectedRow["Programme"] =
+			cmbProgramme->SelectedItem->ToString();
+
+		selectedRow["AdmissionYear"] = txtAdmissionYear->Text;
+
+		selectedRow["AcademicStatus"] =
+			cmbAcademicStatus->SelectedItem->ToString();
+
+		MessageBox::Show(
+			"Student record updated successfully!",
+			"Success");
+	}
+
+	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (dgvStudents->SelectedRows->Count == 0)
+		{
+			MessageBox::Show("Please select a student record to delete.", "No Student Selected");
+			return;
+		}
+
+		// Ask for confirmation
+		// Ask for confirmation
+		if (MessageBox::Show("Are you sure you want to delete this student?","Confirm Delete",
+			MessageBoxButtons::YesNo,MessageBoxIcon::Warning)== System::Windows::Forms::DialogResult::Yes)
+		{
+			int rowIndex = dgvStudents->SelectedRows[0]->Index;
+			studentsTable->Rows->RemoveAt(rowIndex);
+			MessageBox::Show("Student record deleted successfully!","Success");
+		}
+	}
+
+	private: System::Void btnClear_Click(
+		System::Object^ sender,
+		System::EventArgs^ e)
+	{
+		txtFullName->Clear();
+		txtEmail->Clear();
+		txtPhone->Clear();
+		txtAddress->Clear();
+		txtAdmissionYear->Clear();
+
+		cmbProgramme->SelectedIndex = -1;
+		cmbAcademicStatus->SelectedIndex = -1;
+
+		dtpDateOfBirth->Value = DateTime::Now;
+
+		dgvStudents->ClearSelection();
+
+		// Show the next available student ID
+		txtStudentID->Text =
+			"ASH" + nextStudentNumber.ToString("D3");
+	}
+
+	private: System::Void dgvStudents_CellContentClick(
+		System::Object^ sender,
+		System::Windows::Forms::DataGridViewCellEventArgs^ e)
+	{
+		// Ignore header clicks
+		if (e->RowIndex < 0)
+			return;
+
+		// Get the selected student's record
+		DataRow^ selectedRow = studentsTable->Rows[e->RowIndex];
+
+		// Fill the form with the selected student's details
+		txtStudentID->Text = selectedRow["StudentID"]->ToString();
+		txtFullName->Text = selectedRow["FullName"]->ToString();
+		txtEmail->Text = selectedRow["Email"]->ToString();
+		txtPhone->Text = selectedRow["Phone"]->ToString();
+		txtAddress->Text = selectedRow["Address"]->ToString();
+
+		txtAdmissionYear->Text =
+			selectedRow["AdmissionYear"]->ToString();
+
+		dtpDateOfBirth->Value =
+			DateTime::Parse(selectedRow["DateOfBirth"]->ToString());
+
+		cmbProgramme->SelectedItem =
+			selectedRow["Programme"]->ToString();
+
+		cmbAcademicStatus->SelectedItem =
+			selectedRow["AcademicStatus"]->ToString();
+	}
 };
 }
