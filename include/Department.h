@@ -1,10 +1,10 @@
 #pragma once
-
 #ifndef DEPARTMENT_H
 #define DEPARTMENT_H
 
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Department {
@@ -15,9 +15,13 @@ private:
     string description;
     string officeLocation;
 
+    static vector<Department> departmentList;
+    static int nextID;
+
 public:
-    // Constructor
+    // Constructors
     Department();
+    Department(int id, string name, string code, string desc, string location);
 
     // Setters
     void setDepartmentID(int id);
@@ -27,17 +31,18 @@ public:
     void setOfficeLocation(string location);
 
     // Getters
-    int getDepartmentID();
-    string getDepartmentName();
-    string getDepartmentCode();
-    string getDescription();
-    string getOfficeLocation();
+    int getDepartmentID() const;
+    string getDepartmentName() const;
+    string getDepartmentCode() const;
+    string getDescription() const;
+    string getOfficeLocation() const;
 
-    // Department management
-    void addDepartment();
-    void viewDepartments();
-    void updateDepartment();
-    void deleteDepartment();
+    // Department CRUD operations (ready to swap with DB queries later)
+    static bool addDepartment(Department newDept);
+    static bool updateDepartment(Department updatedDept);
+    static bool deleteDepartment(int id);
+    static vector<Department> getAllDepartments();
+    static vector<Department> searchDepartments(const string& keyword);
 };
 
 #endif

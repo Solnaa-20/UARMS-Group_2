@@ -1,4 +1,6 @@
 #pragma once
+#include "Department.h"
+#include <msclr/marshal_cppstd.h>
 
 namespace UARMSProject {
 
@@ -8,6 +10,7 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace msclr::interop;
 
 	/// <summary>
 	/// Summary for DepartmentManagementForm
@@ -18,9 +21,7 @@ namespace UARMSProject {
 		DepartmentManagementForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			SetupForm();
 		}
 
 	protected:
@@ -37,9 +38,6 @@ namespace UARMSProject {
 	private: System::Windows::Forms::TextBox^ txtId;
 	protected:
 	private: System::Windows::Forms::TextBox^ txtName;
-
-	protected:
-
 	private: System::Windows::Forms::TextBox^ textBox3;
 	private: System::Windows::Forms::TextBox^ textBox4;
 	private: System::Windows::Forms::Label^ label1;
@@ -64,16 +62,11 @@ namespace UARMSProject {
 	private: System::Windows::Forms::TextBox^ txtSearch;
 	private: System::Windows::Forms::Button^ btnSearch;
 
-
-
-
-
-
 	private:
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -204,6 +197,7 @@ namespace UARMSProject {
 			this->btnAdd->TabIndex = 10;
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = false;
+			this->btnAdd->Click += gcnew System::EventHandler(this, &DepartmentManagementForm::btnAdd_Click);
 			// 
 			// btnUpdate
 			// 
@@ -215,6 +209,7 @@ namespace UARMSProject {
 			this->btnUpdate->TabIndex = 11;
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = false;
+			this->btnUpdate->Click += gcnew System::EventHandler(this, &DepartmentManagementForm::btnUpdate_Click);
 			// 
 			// btnDelete
 			// 
@@ -226,6 +221,7 @@ namespace UARMSProject {
 			this->btnDelete->TabIndex = 12;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
+			this->btnDelete->Click += gcnew System::EventHandler(this, &DepartmentManagementForm::btnDelete_Click);
 			// 
 			// btnClear
 			// 
@@ -237,6 +233,7 @@ namespace UARMSProject {
 			this->btnClear->TabIndex = 13;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
+			this->btnClear->Click += gcnew System::EventHandler(this, &DepartmentManagementForm::btnClear_Click);
 			// 
 			// label3
 			// 
@@ -270,6 +267,7 @@ namespace UARMSProject {
 					this->colDepartmentName, this->colDepartmentCode, this->colOfficeLocation, this->colDescription
 			});
 			this->dgvDepartments->Location = System::Drawing::Point(3, 21);
+			this->dgvDepartments->MultiSelect = false;
 			this->dgvDepartments->Name = L"dgvDepartments";
 			this->dgvDepartments->ReadOnly = true;
 			this->dgvDepartments->RowHeadersWidth = 51;
@@ -277,6 +275,7 @@ namespace UARMSProject {
 			this->dgvDepartments->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dgvDepartments->Size = System::Drawing::Size(481, 180);
 			this->dgvDepartments->TabIndex = 0;
+			this->dgvDepartments->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &DepartmentManagementForm::dgvDepartments_CellClick);
 			this->dgvDepartments->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &DepartmentManagementForm::dataGridView1_CellContentClick);
 			// 
 			// colDepartmentID
@@ -340,6 +339,7 @@ namespace UARMSProject {
 			this->btnSearch->TabIndex = 18;
 			this->btnSearch->Text = L"Search";
 			this->btnSearch->UseVisualStyleBackColor = false;
+			this->btnSearch->Click += gcnew System::EventHandler(this, &DepartmentManagementForm::btnSearch_Click);
 			// 
 			// DepartmentManagementForm
 			// 
@@ -374,12 +374,157 @@ namespace UARMSProject {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
-	private: System::Void DepartmentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
-	}
-private: System::Void dataGridView1_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
-}
-};
+
+	private:
+		void SetupForm()
+		{
+			RefreshGrid(Department::getAllDepartments());
+		}
+
+		void RefreshGrid(const std::vector<Department>& list)
+		{
+			dgvDepartments->Rows->Clear();
+			for (const auto& d : list)
+			{
+				dgvDepartments->Rows->Add(
+					d.getDepartmentID().ToString(),
+					marshal_as<String^>(d.getDepartmentName()),
+					marshal_as<String^>(d.getDepartmentCode()),
+					marshal_as<String^>(d.getOfficeLocation()),
+					marshal_as<String^>(d.getDescription())
+				);
+			}
+		}
+
+		void ClearFields()
+		{
+			txtId->Clear();
+			txtName->Clear();
+			textBox3->Clear(); // Department Code
+			textBox4->Clear(); // Office Location
+			txtDescription->Clear();
+			txtName->Focus();
+		}
+
+		bool ValidateInputs()
+		{
+			if (String::IsNullOrWhiteSpace(txtName->Text) ||
+				String::IsNullOrWhiteSpace(textBox3->Text) ||
+				String::IsNullOrWhiteSpace(textBox4->Text))
+			{
+				MessageBox::Show(L"Please fill in Department Name, Code, and Office Location.", L"Validation Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return false;
+			}
+			return true;
+		}
+
+		System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (!ValidateInputs()) return;
+
+			Department newDept;
+			newDept.setDepartmentName(marshal_as<std::string>(txtName->Text->Trim()));
+			newDept.setDepartmentCode(marshal_as<std::string>(textBox3->Text->Trim()->ToUpper()));
+			newDept.setOfficeLocation(marshal_as<std::string>(textBox4->Text->Trim()));
+			newDept.setDescription(marshal_as<std::string>(txtDescription->Text->Trim()));
+
+			if (Department::addDepartment(newDept))
+			{
+				MessageBox::Show(L"Department added successfully!", L"Success",
+					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				ClearFields();
+				RefreshGrid(Department::getAllDepartments());
+			}
+			else
+			{
+				MessageBox::Show(L"A department with that code already exists.", L"Duplicate Code",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+
+		System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (String::IsNullOrWhiteSpace(txtId->Text))
+			{
+				MessageBox::Show(L"Select a department from the table first.", L"No Selection",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+
+			if (!ValidateInputs()) return;
+
+			Department updated;
+			updated.setDepartmentID(Int32::Parse(txtId->Text));
+			updated.setDepartmentName(marshal_as<std::string>(txtName->Text->Trim()));
+			updated.setDepartmentCode(marshal_as<std::string>(textBox3->Text->Trim()->ToUpper()));
+			updated.setOfficeLocation(marshal_as<std::string>(textBox4->Text->Trim()));
+			updated.setDescription(marshal_as<std::string>(txtDescription->Text->Trim()));
+
+			if (Department::updateDepartment(updated))
+			{
+				MessageBox::Show(L"Department updated successfully!", L"Updated",
+					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				ClearFields();
+				RefreshGrid(Department::getAllDepartments());
+			}
+		}
+
+		System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (String::IsNullOrWhiteSpace(txtId->Text))
+			{
+				MessageBox::Show(L"Select a department from the table to delete.", L"No Selection",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+
+			System::Windows::Forms::DialogResult confirm = MessageBox::Show(
+				L"Are you sure you want to delete this department?", L"Confirm Delete",
+				MessageBoxButtons::YesNo, MessageBoxIcon::Question);
+
+			if (confirm == System::Windows::Forms::DialogResult::Yes)
+			{
+				int id = Int32::Parse(txtId->Text);
+				if (Department::deleteDepartment(id))
+				{
+					MessageBox::Show(L"Department deleted.", L"Deleted",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					RefreshGrid(Department::getAllDepartments());
+				}
+			}
+		}
+
+		System::Void btnClear_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			ClearFields();
+			txtSearch->Clear();
+			RefreshGrid(Department::getAllDepartments());
+		}
+
+		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
+			RefreshGrid(Department::searchDepartments(keyword));
+		}
+
+		System::Void dgvDepartments_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)
+		{
+			if (e->RowIndex >= 0 && e->RowIndex < dgvDepartments->Rows->Count)
+			{
+				DataGridViewRow^ row = dgvDepartments->Rows[e->RowIndex];
+				txtId->Text = row->Cells[0]->Value->ToString();
+				txtName->Text = row->Cells[1]->Value->ToString();
+				textBox3->Text = row->Cells[2]->Value->ToString();
+				textBox4->Text = row->Cells[3]->Value->ToString();
+				txtDescription->Text = row->Cells[4]->Value->ToString();
+			}
+		}
+
+	private: System::Void DepartmentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {}
+	private: System::Void dataGridView1_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {}
+	};
 }

@@ -1,4 +1,6 @@
 #pragma once
+#include "Admin.h"
+#include <msclr/marshal_cppstd.h>
 
 namespace UARMSProject {
 
@@ -8,25 +10,18 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace msclr::interop;
 
-	/// <summary>
-	/// Summary for AdminManagementForm
-	/// </summary>
 	public ref class AdminManagementForm : public System::Windows::Forms::Form
 	{
 	public:
 		AdminManagementForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			SetupForm();
 		}
 
 	protected:
-		/// <summary>
-		/// Clean up any resources being used.
-		/// </summary>
 		~AdminManagementForm()
 		{
 			if (components)
@@ -34,47 +29,30 @@ namespace UARMSProject {
 				delete components;
 			}
 		}
-	private: System::Windows::Forms::Label^ label1;
-	private: System::Windows::Forms::Label^ label2;
-	private: System::Windows::Forms::Label^ label3;
-	private: System::Windows::Forms::Label^ label4;
-	private: System::Windows::Forms::TextBox^ txtUsername;
-	private: System::Windows::Forms::TextBox^ txtID;
-	private: System::Windows::Forms::TextBox^ txtPassword;
-	private: System::Windows::Forms::Button^ btnAdd;
-	private: System::Windows::Forms::Button^ btnupdate;
-	private: System::Windows::Forms::Button^ btnDelete;
-	private: System::Windows::Forms::Button^ btnClear;
-
-
-
-
-
-
-
-
-	private: System::Windows::Forms::Label^ label5;
-	private: System::Windows::Forms::Label^ label6;
-	private: System::Windows::Forms::DataGridView^ dataGridView1;
-	private: System::Windows::Forms::Button^ btnSearch;
-	private: System::Windows::Forms::TextBox^ txtEmail;
-	private: System::Windows::Forms::Label^ label7;
-	private: System::Windows::Forms::ComboBox^ cmbRole;
-	private: System::Windows::Forms::TextBox^ txtSearch;
-
-	protected:
 
 	private:
-		/// <summary>
-		/// Required designer variable.
-		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::Windows::Forms::Label^ label1;
+		System::Windows::Forms::Label^ label2;
+		System::Windows::Forms::Label^ label3;
+		System::Windows::Forms::Label^ label4;
+		System::Windows::Forms::TextBox^ txtUsername;
+		System::Windows::Forms::TextBox^ txtID;
+		System::Windows::Forms::TextBox^ txtPassword;
+		System::Windows::Forms::Button^ btnAdd;
+		System::Windows::Forms::Button^ btnupdate;
+		System::Windows::Forms::Button^ btnDelete;
+		System::Windows::Forms::Button^ btnClear;
+		System::Windows::Forms::Label^ label5;
+		System::Windows::Forms::Label^ label6;
+		System::Windows::Forms::DataGridView^ dataGridView1;
+		System::Windows::Forms::Button^ btnSearch;
+		System::Windows::Forms::TextBox^ txtEmail;
+		System::Windows::Forms::Label^ label7;
+		System::Windows::Forms::ComboBox^ cmbRole;
+		System::Windows::Forms::TextBox^ txtSearch;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
 		void InitializeComponent(void)
 		{
 			this->label1 = (gcnew System::Windows::Forms::Label());
@@ -161,59 +139,57 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(183)), static_cast<System::Int32>(static_cast<System::Byte>(161)),
-				static_cast<System::Int32>(static_cast<System::Byte>(201)));
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnAdd->Location = System::Drawing::Point(59, 278);
 			this->btnAdd->Name = L"btnAdd";
 			this->btnAdd->Size = System::Drawing::Size(75, 23);
 			this->btnAdd->TabIndex = 8;
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = false;
+			this->btnAdd->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnAdd_Click);
 			// 
 			// btnupdate
 			// 
-			this->btnupdate->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(183)), static_cast<System::Int32>(static_cast<System::Byte>(161)),
-				static_cast<System::Int32>(static_cast<System::Byte>(201)));
+			this->btnupdate->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnupdate->Location = System::Drawing::Point(176, 278);
 			this->btnupdate->Name = L"btnupdate";
 			this->btnupdate->Size = System::Drawing::Size(75, 23);
 			this->btnupdate->TabIndex = 9;
 			this->btnupdate->Text = L"Update";
 			this->btnupdate->UseVisualStyleBackColor = false;
+			this->btnupdate->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnupdate_Click);
 			// 
 			// btnDelete
 			// 
-			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(183)), static_cast<System::Int32>(static_cast<System::Byte>(161)),
-				static_cast<System::Int32>(static_cast<System::Byte>(201)));
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnDelete->Location = System::Drawing::Point(292, 278);
 			this->btnDelete->Name = L"btnDelete";
 			this->btnDelete->Size = System::Drawing::Size(75, 23);
 			this->btnDelete->TabIndex = 10;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
+			this->btnDelete->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnDelete_Click);
 			// 
 			// btnClear
 			// 
-			this->btnClear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(183)), static_cast<System::Int32>(static_cast<System::Byte>(161)),
-				static_cast<System::Int32>(static_cast<System::Byte>(201)));
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnClear->Location = System::Drawing::Point(408, 278);
 			this->btnClear->Name = L"btnClear";
 			this->btnClear->Size = System::Drawing::Size(75, 23);
 			this->btnClear->TabIndex = 11;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
+			this->btnClear->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnClear_Click);
 			// 
 			// label5
 			// 
 			this->label5->AutoSize = true;
-			this->label5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->label5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point, 0));
 			this->label5->Location = System::Drawing::Point(171, 28);
 			this->label5->Name = L"label5";
 			this->label5->Size = System::Drawing::Size(227, 29);
 			this->label5->TabIndex = 12;
 			this->label5->Text = L"Admin Management";
-			this->label5->Click += gcnew System::EventHandler(this, &AdminManagementForm::label5_Click);
 			// 
 			// label6
 			// 
@@ -226,14 +202,20 @@ namespace UARMSProject {
 			// 
 			// dataGridView1
 			// 
+			this->dataGridView1->AllowUserToAddRows = false;
+			this->dataGridView1->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dataGridView1->BackgroundColor = System::Drawing::Color::White;
 			this->dataGridView1->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dataGridView1->Location = System::Drawing::Point(37, 371);
+			this->dataGridView1->MultiSelect = false;
 			this->dataGridView1->Name = L"dataGridView1";
+			this->dataGridView1->ReadOnly = true;
 			this->dataGridView1->RowHeadersWidth = 51;
 			this->dataGridView1->RowTemplate->Height = 24;
+			this->dataGridView1->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dataGridView1->Size = System::Drawing::Size(471, 150);
 			this->dataGridView1->TabIndex = 14;
+			this->dataGridView1->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &AdminManagementForm::dataGridView1_CellClick);
 			// 
 			// btnSearch
 			// 
@@ -243,6 +225,7 @@ namespace UARMSProject {
 			this->btnSearch->TabIndex = 15;
 			this->btnSearch->Text = L"Search";
 			this->btnSearch->UseVisualStyleBackColor = true;
+			this->btnSearch->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnSearch_Click);
 			// 
 			// txtEmail
 			// 
@@ -262,6 +245,7 @@ namespace UARMSProject {
 			// 
 			// cmbRole
 			// 
+			this->cmbRole->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbRole->FormattingEnabled = true;
 			this->cmbRole->Location = System::Drawing::Point(133, 231);
 			this->cmbRole->Name = L"cmbRole";
@@ -279,8 +263,7 @@ namespace UARMSProject {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(245)),
-				static_cast<System::Int32>(static_cast<System::Byte>(250)));
+			this->BackColor = System::Drawing::Color::FromArgb(247, 245, 250);
 			this->ClientSize = System::Drawing::Size(561, 574);
 			this->Controls->Add(this->txtSearch);
 			this->Controls->Add(this->cmbRole);
@@ -306,10 +289,180 @@ namespace UARMSProject {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
-	private: System::Void label5_Click(System::Object^ sender, System::EventArgs^ e) {
-	}
-};
+
+	private:
+		void SetupForm()
+		{
+			// Populate Role dropdown
+			cmbRole->Items->Clear();
+			cmbRole->Items->Add(L"Super Admin");
+			cmbRole->Items->Add(L"Registrar");
+			cmbRole->Items->Add(L"Finance Officer");
+			cmbRole->Items->Add(L"Department Admin");
+
+			// Configure DataGridView columns
+			dataGridView1->Columns->Clear();
+			dataGridView1->Columns->Add(L"colID", L"Admin ID");
+			dataGridView1->Columns->Add(L"colUsername", L"Username");
+			dataGridView1->Columns->Add(L"colEmail", L"Staff Email");
+			dataGridView1->Columns->Add(L"colRole", L"Role");
+
+			RefreshGrid(Admin::getAllAdmins());
+		}
+
+		void RefreshGrid(const std::vector<Admin>& list)
+		{
+			dataGridView1->Rows->Clear();
+			for (const auto& a : list)
+			{
+				dataGridView1->Rows->Add(
+					a.getAdminID().ToString(),
+					marshal_as<String^>(a.getUsername()),
+					marshal_as<String^>(a.getStaffEmail()),
+					marshal_as<String^>(a.getRole())
+				);
+			}
+		}
+
+		void ClearFields()
+		{
+			txtID->Clear();
+			txtUsername->Clear();
+			txtEmail->Clear();
+			txtPassword->Clear();
+			cmbRole->SelectedIndex = -1;
+			txtUsername->Focus();
+		}
+
+		bool ValidateInputs(bool requirePassword)
+		{
+			if (String::IsNullOrWhiteSpace(txtUsername->Text) ||
+				String::IsNullOrWhiteSpace(txtEmail->Text) ||
+				cmbRole->SelectedIndex == -1 ||
+				(requirePassword && String::IsNullOrWhiteSpace(txtPassword->Text)))
+			{
+				MessageBox::Show(L"Please fill in all required fields.", L"Validation Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return false;
+			}
+
+			if (!txtEmail->Text->Contains(L"@") || !txtEmail->Text->Contains(L"."))
+			{
+				MessageBox::Show(L"Please enter a valid staff email address.", L"Invalid Email",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return false;
+			}
+
+			return true;
+		}
+
+		System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (!ValidateInputs(true)) return;
+
+			Admin newAdmin;
+			newAdmin.setUsername(marshal_as<std::string>(txtUsername->Text->Trim()));
+			newAdmin.setStaffEmail(marshal_as<std::string>(txtEmail->Text->Trim()));
+			newAdmin.setRole(marshal_as<std::string>(cmbRole->SelectedItem->ToString()));
+			newAdmin.setPasswordHash(Admin::simpleHash(marshal_as<std::string>(txtPassword->Text)));
+
+			if (Admin::addAdmin(newAdmin))
+			{
+				MessageBox::Show(L"Admin record added successfully!", L"Success",
+					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				ClearFields();
+				RefreshGrid(Admin::getAllAdmins());
+			}
+			else
+			{
+				MessageBox::Show(L"Username already exists. Choose a different username.", L"Duplicate Entry",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+
+		System::Void btnupdate_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (String::IsNullOrWhiteSpace(txtID->Text))
+			{
+				MessageBox::Show(L"Select an admin record from the table first.", L"No Selection",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+
+			if (!ValidateInputs(false)) return;
+
+			Admin updated;
+			updated.setAdminID(Int32::Parse(txtID->Text));
+			updated.setUsername(marshal_as<std::string>(txtUsername->Text->Trim()));
+			updated.setStaffEmail(marshal_as<std::string>(txtEmail->Text->Trim()));
+			updated.setRole(marshal_as<std::string>(cmbRole->SelectedItem->ToString()));
+
+			if (!String::IsNullOrWhiteSpace(txtPassword->Text))
+			{
+				updated.setPasswordHash(Admin::simpleHash(marshal_as<std::string>(txtPassword->Text)));
+			}
+
+			if (Admin::updateAdmin(updated))
+			{
+				MessageBox::Show(L"Admin record updated!", L"Updated",
+					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				ClearFields();
+				RefreshGrid(Admin::getAllAdmins());
+			}
+		}
+
+		System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (String::IsNullOrWhiteSpace(txtID->Text))
+			{
+				MessageBox::Show(L"Select an admin record from the table to delete.", L"No Selection",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+
+			System::Windows::Forms::DialogResult confirm = MessageBox::Show(
+				L"Are you sure you want to delete this admin?", L"Confirm Delete",
+				MessageBoxButtons::YesNo, MessageBoxIcon::Question);
+
+			if (confirm == System::Windows::Forms::DialogResult::Yes)
+			{
+				int id = Int32::Parse(txtID->Text);
+				if (Admin::deleteAdmin(id))
+				{
+					MessageBox::Show(L"Admin deleted.", L"Deleted",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					RefreshGrid(Admin::getAllAdmins());
+				}
+			}
+		}
+
+		System::Void btnClear_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			ClearFields();
+			txtSearch->Clear();
+			RefreshGrid(Admin::getAllAdmins());
+		}
+
+		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
+			RefreshGrid(Admin::searchAdmins(keyword));
+		}
+
+		System::Void dataGridView1_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)
+		{
+			if (e->RowIndex >= 0 && e->RowIndex < dataGridView1->Rows->Count)
+			{
+				DataGridViewRow^ row = dataGridView1->Rows[e->RowIndex];
+				txtID->Text = row->Cells[0]->Value->ToString();
+				txtUsername->Text = row->Cells[1]->Value->ToString();
+				txtEmail->Text = row->Cells[2]->Value->ToString();
+				cmbRole->SelectedItem = row->Cells[3]->Value->ToString();
+				txtPassword->Clear();
+			}
+		}
+	};
 }

@@ -1,10 +1,10 @@
-
 #include "Department.h"
-#include <iostream>
-#include <limits>
-using namespace std;
+#include <algorithm>
 
-// Constructor
+vector<Department> Department::departmentList;
+int Department::nextID = 1;
+
+// Constructors
 Department::Department() {
     departmentID = 0;
     departmentName = "";
@@ -13,103 +13,87 @@ Department::Department() {
     officeLocation = "";
 }
 
-// Setters
-void Department::setDepartmentID(int id) {
+Department::Department(int id, string name, string code, string desc, string location) {
     departmentID = id;
-}
-
-void Department::setDepartmentName(string name) {
     departmentName = name;
-}
-
-void Department::setDepartmentCode(string code) {
     departmentCode = code;
-}
-
-void Department::setDescription(string desc) {
     description = desc;
-}
-
-void Department::setOfficeLocation(string location) {
     officeLocation = location;
 }
 
+// Setters
+void Department::setDepartmentID(int id) { departmentID = id; }
+void Department::setDepartmentName(string name) { departmentName = name; }
+void Department::setDepartmentCode(string code) { departmentCode = code; }
+void Department::setDescription(string desc) { description = desc; }
+void Department::setOfficeLocation(string location) { officeLocation = location; }
+
 // Getters
-int Department::getDepartmentID() {
-    return departmentID;
+int Department::getDepartmentID() const { return departmentID; }
+string Department::getDepartmentName() const { return departmentName; }
+string Department::getDepartmentCode() const { return departmentCode; }
+string Department::getDescription() const { return description; }
+string Department::getOfficeLocation() const { return officeLocation; }
+
+// Create
+bool Department::addDepartment(Department newDept) {
+    for (const auto& d : departmentList) {
+        if (d.getDepartmentCode() == newDept.getDepartmentCode()) {
+            return false; // Duplicate department code
+        }
+    }
+    newDept.setDepartmentID(nextID++);
+    departmentList.push_back(newDept);
+    return true;
 }
 
-string Department::getDepartmentName() {
-    return departmentName;
+// Update
+bool Department::updateDepartment(Department updatedDept) {
+    for (auto& d : departmentList) {
+        if (d.getDepartmentID() == updatedDept.getDepartmentID()) {
+            d.setDepartmentName(updatedDept.getDepartmentName());
+            d.setDepartmentCode(updatedDept.getDepartmentCode());
+            d.setDescription(updatedDept.getDescription());
+            d.setOfficeLocation(updatedDept.getOfficeLocation());
+            return true;
+        }
+    }
+    return false;
 }
 
-string Department::getDepartmentCode() {
-    return departmentCode;
+// Delete
+bool Department::deleteDepartment(int id) {
+    for (auto it = departmentList.begin(); it != departmentList.end(); ++it) {
+        if (it->getDepartmentID() == id) {
+            departmentList.erase(it);
+            return true;
+        }
+    }
+    return false;
 }
 
-string Department::getDescription() {
-    return description;
+// Read All
+vector<Department> Department::getAllDepartments() {
+    return departmentList;
 }
 
-string Department::getOfficeLocation() {
-    return officeLocation;
-}
+// Search by ID, Name, Code, Location, or Description
+vector<Department> Department::searchDepartments(const string& keyword) {
+    if (keyword.empty()) return departmentList;
 
-// Add Department
-void Department::addDepartment() {
-    cout << "\nEnter Department ID: ";
-    cin >> departmentID;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    vector<Department> results;
+    string lowerKey = keyword;
+    transform(lowerKey.begin(), lowerKey.end(), lowerKey.begin(), ::tolower);
 
-    cout << "Enter Department Name: ";
-    getline(cin, departmentName);
+    for (const auto& d : departmentList) {
+        string combined = to_string(d.getDepartmentID()) + " " + d.getDepartmentName() + " " +
+            d.getDepartmentCode() + " " + d.getOfficeLocation() + " " +
+            d.getDescription();
+        transform(combined.begin(), combined.end(), combined.begin(), ::tolower);
 
-    cout << "Enter Department Code: ";
-    getline(cin, departmentCode);
-
-    cout << "Enter Description: ";
-    getline(cin, description);
-
-    cout << "Enter Office Location: ";
-    getline(cin, officeLocation);
-
-    cout << "\nDepartment added successfully!\n";
-}
-
-// View Department
-void Department::viewDepartments() {
-    cout << "\n--- Department Details ---\n";
-    cout << "Department ID: " << departmentID << endl;
-    cout << "Department Name: " << departmentName << endl;
-    cout << "Department Code: " << departmentCode << endl;
-    cout << "Description: " << description << endl;
-    cout << "Office Location: " << officeLocation << endl;
-}
-
-// Update Department
-void Department::updateDepartment() {
-    cout << "\nEnter New Department Name: ";
-    getline(cin >> ws, departmentName);
-
-    cout << "Enter New Department Code: ";
-    getline(cin, departmentCode);
-
-    cout << "Enter New Description: ";
-    getline(cin, description);
-
-    cout << "Enter New Office Location: ";
-    getline(cin, officeLocation);
-
-    cout << "\nDepartment updated successfully!\n";
-}
-
-// Delete Department
-void Department::deleteDepartment() {
-    departmentID = 0;
-    departmentName = "";
-    departmentCode = "";
-    description = "";
-    officeLocation = "";
-
-    cout << "\nDepartment deleted successfully!\n";
+        if (combined.find(lowerKey) != string::npos) {
+            results.push_back(d);
+        }
+    }
+    return results;
 }

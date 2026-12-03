@@ -1,10 +1,10 @@
-
 #include "Programme.h"
-#include <iostream>
-#include <limits>
-using namespace std;
+#include <algorithm>
 
-// Constructor
+vector<Programme> Programme::programmeList;
+int Programme::nextID = 2001;
+
+// Constructors
 Programme::Programme() {
     programmeID = 0;
     programmeName = "";
@@ -14,119 +14,91 @@ Programme::Programme() {
     departmentID = 0;
 }
 
-// Setters
-void Programme::setProgrammeID(int id) {
+Programme::Programme(int id, string name, string code, string type, int years, int deptID) {
     programmeID = id;
-}
-
-void Programme::setProgrammeName(string name) {
     programmeName = name;
-}
-
-void Programme::setProgrammeCode(string code) {
     programmeCode = code;
-}
-
-void Programme::setDegreeType(string type) {
     degreeType = type;
-}
-
-void Programme::setDuration(int years) {
     duration = years;
+    departmentID = deptID;
 }
 
-void Programme::setDepartmentID(int id) {
-    departmentID = id;
-}
+// Setters
+void Programme::setProgrammeID(int id) { programmeID = id; }
+void Programme::setProgrammeName(string name) { programmeName = name; }
+void Programme::setProgrammeCode(string code) { programmeCode = code; }
+void Programme::setDegreeType(string type) { degreeType = type; }
+void Programme::setDuration(int years) { duration = years; }
+void Programme::setDepartmentID(int id) { departmentID = id; }
 
 // Getters
-int Programme::getProgrammeID() {
-    return programmeID;
+int Programme::getProgrammeID() const { return programmeID; }
+string Programme::getProgrammeName() const { return programmeName; }
+string Programme::getProgrammeCode() const { return programmeCode; }
+string Programme::getDegreeType() const { return degreeType; }
+int Programme::getDuration() const { return duration; }
+int Programme::getDepartmentID() const { return departmentID; }
+
+// Create
+bool Programme::addProgramme(Programme newProg) {
+    for (const auto& p : programmeList) {
+        if (p.getProgrammeCode() == newProg.getProgrammeCode()) {
+            return false; // Duplicate programme code
+        }
+    }
+    newProg.setProgrammeID(nextID++);
+    programmeList.push_back(newProg);
+    return true;
 }
 
-string Programme::getProgrammeName() {
-    return programmeName;
+// Update
+bool Programme::updateProgramme(Programme updatedProg) {
+    for (auto& p : programmeList) {
+        if (p.getProgrammeID() == updatedProg.getProgrammeID()) {
+            p.setProgrammeName(updatedProg.getProgrammeName());
+            p.setProgrammeCode(updatedProg.getProgrammeCode());
+            p.setDegreeType(updatedProg.getDegreeType());
+            p.setDuration(updatedProg.getDuration());
+            p.setDepartmentID(updatedProg.getDepartmentID());
+            return true;
+        }
+    }
+    return false;
 }
 
-string Programme::getProgrammeCode() {
-    return programmeCode;
+// Delete
+bool Programme::deleteProgramme(int id) {
+    for (auto it = programmeList.begin(); it != programmeList.end(); ++it) {
+        if (it->getProgrammeID() == id) {
+            programmeList.erase(it);
+            return true;
+        }
+    }
+    return false;
 }
 
-string Programme::getDegreeType() {
-    return degreeType;
+// Read All
+vector<Programme> Programme::getAllProgrammes() {
+    return programmeList;
 }
 
-int Programme::getDuration() {
-    return duration;
-}
+// Search by ID, Name, Code, Degree Type, or Department ID
+vector<Programme> Programme::searchProgrammes(const string& keyword) {
+    if (keyword.empty()) return programmeList;
 
-int Programme::getDepartmentID() {
-    return departmentID;
-}
+    vector<Programme> results;
+    string lowerKey = keyword;
+    transform(lowerKey.begin(), lowerKey.end(), lowerKey.begin(), ::tolower);
 
-// Add Programme
-void Programme::addProgramme() {
-    cout << "\nEnter Programme ID: ";
-    cin >> programmeID;
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    for (const auto& p : programmeList) {
+        string combined = to_string(p.getProgrammeID()) + " " + p.getProgrammeName() + " " +
+            p.getProgrammeCode() + " " + p.getDegreeType() + " " +
+            to_string(p.getDepartmentID());
+        transform(combined.begin(), combined.end(), combined.begin(), ::tolower);
 
-    cout << "Enter Programme Name: ";
-    getline(cin, programmeName);
-
-    cout << "Enter Programme Code: ";
-    getline(cin, programmeCode);
-
-    cout << "Enter Degree Type: ";
-    getline(cin, degreeType);
-
-    cout << "Enter Programme Duration (years): ";
-    cin >> duration;
-
-    cout << "Enter Department ID: ";
-    cin >> departmentID;
-
-    cout << "\nProgramme added successfully!\n";
-}
-
-// View Programme
-void Programme::viewProgrammes() {
-    cout << "\n--- Programme Details ---\n";
-    cout << "Programme ID: " << programmeID << endl;
-    cout << "Programme Name: " << programmeName << endl;
-    cout << "Programme Code: " << programmeCode << endl;
-    cout << "Degree Type: " << degreeType << endl;
-    cout << "Duration: " << duration << " years" << endl;
-    cout << "Department ID: " << departmentID << endl;
-}
-
-// Update Programme
-void Programme::updateProgramme() {
-    cout << "\nEnter New Programme Name: ";
-    getline(cin >> ws, programmeName);
-
-    cout << "Enter New Programme Code: ";
-    getline(cin, programmeCode);
-
-    cout << "Enter New Degree Type: ";
-    getline(cin, degreeType);
-
-    cout << "Enter New Duration (years): ";
-    cin >> duration;
-
-    cout << "Enter New Department ID: ";
-    cin >> departmentID;
-
-    cout << "\nProgramme updated successfully!\n";
-}
-
-// Delete Programme
-void Programme::deleteProgramme() {
-    programmeID = 0;
-    programmeName = "";
-    programmeCode = "";
-    degreeType = "";
-    duration = 0;
-    departmentID = 0;
-
-    cout << "\nProgramme deleted successfully!\n";
+        if (combined.find(lowerKey) != string::npos) {
+            results.push_back(p);
+        }
+    }
+    return results;
 }

@@ -1,10 +1,10 @@
-
 #pragma once
 #ifndef PROGRAMME_H
 #define PROGRAMME_H
 
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Programme {
@@ -16,9 +16,13 @@ private:
     int duration;
     int departmentID;
 
+    static vector<Programme> programmeList;
+    static int nextID;
+
 public:
-    // Constructor
+    // Constructors
     Programme();
+    Programme(int id, string name, string code, string type, int years, int deptID);
 
     // Setters
     void setProgrammeID(int id);
@@ -29,18 +33,19 @@ public:
     void setDepartmentID(int id);
 
     // Getters
-    int getProgrammeID();
-    string getProgrammeName();
-    string getProgrammeCode();
-    string getDegreeType();
-    int getDuration();
-    int getDepartmentID();
+    int getProgrammeID() const;
+    string getProgrammeName() const;
+    string getProgrammeCode() const;
+    string getDegreeType() const;
+    int getDuration() const;
+    int getDepartmentID() const;
 
-    // Programme management
-    void addProgramme();
-    void viewProgrammes();
-    void updateProgramme();
-    void deleteProgramme();
+    // Programme CRUD operations (ready to swap with DB queries later)
+    static bool addProgramme(Programme newProg);
+    static bool updateProgramme(Programme updatedProg);
+    static bool deleteProgramme(int id);
+    static vector<Programme> getAllProgrammes();
+    static vector<Programme> searchProgrammes(const string& keyword);
 };
 
 #endif

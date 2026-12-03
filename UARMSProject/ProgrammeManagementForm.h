@@ -1,4 +1,6 @@
 #pragma once
+#include "Programme.h"
+#include <msclr/marshal_cppstd.h>
 
 namespace UARMSProject {
 
@@ -8,6 +10,7 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace msclr::interop;
 
 	/// <summary>
 	/// Summary for ProgrammeManagementForm
@@ -18,9 +21,7 @@ namespace UARMSProject {
 		ProgrammeManagementForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			SetupForm();
 		}
 
 	protected:
@@ -44,36 +45,24 @@ namespace UARMSProject {
 	private: System::Windows::Forms::TextBox^ txtID;
 	private: System::Windows::Forms::TextBox^ txtName;
 	private: System::Windows::Forms::TextBox^ txtCode;
-
-
-
-
-
-
 	private: System::Windows::Forms::Button^ btnAdd;
 	private: System::Windows::Forms::Button^ btnUpdate;
 	private: System::Windows::Forms::Button^ btnDelete;
 	private: System::Windows::Forms::Button^ btnClear;
-
-
-
-
-
 	private: System::Windows::Forms::Label^ label7;
 	private: System::Windows::Forms::Button^ btnSearch;
-
 	private: System::Windows::Forms::Label^ label8;
 	private: System::Windows::Forms::ComboBox^ cmbType;
 	private: System::Windows::Forms::ComboBox^ cmbDepartment;
 	private: System::Windows::Forms::NumericUpDown^ numDuration;
 	private: System::Windows::Forms::DataGridView^ dgvrogrammes;
-
+	private: System::Windows::Forms::TextBox^ txtSearch;
 
 	private:
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -102,6 +91,7 @@ namespace UARMSProject {
 			this->cmbDepartment = (gcnew System::Windows::Forms::ComboBox());
 			this->numDuration = (gcnew System::Windows::Forms::NumericUpDown());
 			this->dgvrogrammes = (gcnew System::Windows::Forms::DataGridView());
+			this->txtSearch = (gcnew System::Windows::Forms::TextBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numDuration))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvrogrammes))->BeginInit();
 			this->SuspendLayout();
@@ -163,8 +153,10 @@ namespace UARMSProject {
 			// 
 			// txtID
 			// 
+			this->txtID->BackColor = System::Drawing::Color::White;
 			this->txtID->Location = System::Drawing::Point(12, 111);
 			this->txtID->Name = L"txtID";
+			this->txtID->ReadOnly = true;
 			this->txtID->Size = System::Drawing::Size(168, 22);
 			this->txtID->TabIndex = 6;
 			// 
@@ -192,6 +184,7 @@ namespace UARMSProject {
 			this->btnAdd->TabIndex = 12;
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = false;
+			this->btnAdd->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnAdd_Click);
 			// 
 			// btnUpdate
 			// 
@@ -203,6 +196,7 @@ namespace UARMSProject {
 			this->btnUpdate->TabIndex = 13;
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = false;
+			this->btnUpdate->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnUpdate_Click);
 			// 
 			// btnDelete
 			// 
@@ -214,6 +208,7 @@ namespace UARMSProject {
 			this->btnDelete->TabIndex = 14;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
+			this->btnDelete->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnDelete_Click);
 			// 
 			// btnClear
 			// 
@@ -225,6 +220,7 @@ namespace UARMSProject {
 			this->btnClear->TabIndex = 15;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
+			this->btnClear->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnClear_Click);
 			// 
 			// label7
 			// 
@@ -235,14 +231,22 @@ namespace UARMSProject {
 			this->label7->TabIndex = 17;
 			this->label7->Text = L"Programme Records";
 			// 
+			// txtSearch
+			// 
+			this->txtSearch->Location = System::Drawing::Point(155, 421);
+			this->txtSearch->Name = L"txtSearch";
+			this->txtSearch->Size = System::Drawing::Size(270, 22);
+			this->txtSearch->TabIndex = 24;
+			// 
 			// btnSearch
 			// 
-			this->btnSearch->Location = System::Drawing::Point(436, 424);
+			this->btnSearch->Location = System::Drawing::Point(436, 421);
 			this->btnSearch->Name = L"btnSearch";
 			this->btnSearch->Size = System::Drawing::Size(63, 23);
 			this->btnSearch->TabIndex = 18;
 			this->btnSearch->Text = L"Search";
 			this->btnSearch->UseVisualStyleBackColor = true;
+			this->btnSearch->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnSearch_Click);
 			// 
 			// label8
 			// 
@@ -257,6 +261,7 @@ namespace UARMSProject {
 			// 
 			// cmbType
 			// 
+			this->cmbType->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbType->FormattingEnabled = true;
 			this->cmbType->Location = System::Drawing::Point(342, 217);
 			this->cmbType->Name = L"cmbType";
@@ -265,6 +270,7 @@ namespace UARMSProject {
 			// 
 			// cmbDepartment
 			// 
+			this->cmbDepartment->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbDepartment->FormattingEnabled = true;
 			this->cmbDepartment->Location = System::Drawing::Point(342, 313);
 			this->cmbDepartment->Name = L"cmbDepartment";
@@ -274,9 +280,12 @@ namespace UARMSProject {
 			// numDuration
 			// 
 			this->numDuration->Location = System::Drawing::Point(15, 315);
+			this->numDuration->Maximum = System::Decimal(gcnew cli::array<System::Int32>(4) { 10, 0, 0, 0 });
+			this->numDuration->Minimum = System::Decimal(gcnew cli::array<System::Int32>(4) { 1, 0, 0, 0 });
 			this->numDuration->Name = L"numDuration";
 			this->numDuration->Size = System::Drawing::Size(165, 22);
 			this->numDuration->TabIndex = 22;
+			this->numDuration->Value = System::Decimal(gcnew cli::array<System::Int32>(4) { 4, 0, 0, 0 });
 			// 
 			// dgvrogrammes
 			// 
@@ -287,12 +296,15 @@ namespace UARMSProject {
 			this->dgvrogrammes->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(221)), static_cast<System::Int32>(static_cast<System::Byte>(213)),
 				static_cast<System::Int32>(static_cast<System::Byte>(231)));
 			this->dgvrogrammes->Location = System::Drawing::Point(12, 453);
+			this->dgvrogrammes->MultiSelect = false;
 			this->dgvrogrammes->Name = L"dgvrogrammes";
 			this->dgvrogrammes->ReadOnly = true;
 			this->dgvrogrammes->RowHeadersWidth = 51;
 			this->dgvrogrammes->RowTemplate->Height = 24;
-			this->dgvrogrammes->Size = System::Drawing::Size(493, 101);
+			this->dgvrogrammes->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvrogrammes->Size = System::Drawing::Size(493, 140);
 			this->dgvrogrammes->TabIndex = 23;
+			this->dgvrogrammes->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &ProgrammeManagementForm::dgvrogrammes_CellClick);
 			// 
 			// ProgrammeManagementForm
 			// 
@@ -301,6 +313,7 @@ namespace UARMSProject {
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(245)),
 				static_cast<System::Int32>(static_cast<System::Byte>(250)));
 			this->ClientSize = System::Drawing::Size(562, 648);
+			this->Controls->Add(this->txtSearch);
 			this->Controls->Add(this->dgvrogrammes);
 			this->Controls->Add(this->numDuration);
 			this->Controls->Add(this->cmbDepartment);
@@ -327,12 +340,217 @@ namespace UARMSProject {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvrogrammes))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
-	private: System::Void label4_Click(System::Object^ sender, System::EventArgs^ e) {
-	}
-	private: System::Void textBox6_TextChanged(System::Object^ sender, System::EventArgs^ e) {
-	}
-};
+
+	private:
+		void SetupForm()
+		{
+			// Populate Degree Type ComboBox
+			cmbType->Items->Clear();
+			cmbType->Items->Add(L"BSc");
+			cmbType->Items->Add(L"BA");
+			cmbType->Items->Add(L"BEng");
+			cmbType->Items->Add(L"MSc");
+			cmbType->Items->Add(L"MA");
+			cmbType->Items->Add(L"PhD");
+			cmbType->Items->Add(L"Diploma");
+
+			// Populate Department ComboBox ("ID - Department Name" format so departmentID parses cleanly)
+			cmbDepartment->Items->Clear();
+			cmbDepartment->Items->Add(L"1 - Computer Science");
+			cmbDepartment->Items->Add(L"2 - Information Technology");
+			cmbDepartment->Items->Add(L"3 - Business Administration");
+			cmbDepartment->Items->Add(L"4 - Engineering");
+			cmbDepartment->Items->Add(L"5 - Mathematics & Statistics");
+
+			// Configure DataGridView columns
+			dgvrogrammes->Columns->Clear();
+			dgvrogrammes->Columns->Add(L"colID", L"ID");
+			dgvrogrammes->Columns->Add(L"colName", L"Programme Name");
+			dgvrogrammes->Columns->Add(L"colCode", L"Code");
+			dgvrogrammes->Columns->Add(L"colType", L"Degree");
+			dgvrogrammes->Columns->Add(L"colDuration", L"Years");
+			dgvrogrammes->Columns->Add(L"colDeptID", L"Dept ID");
+
+			RefreshGrid(Programme::getAllProgrammes());
+		}
+
+		int GetSelectedDepartmentID()
+		{
+			if (cmbDepartment->SelectedIndex == -1) return 0;
+			String^ selected = cmbDepartment->SelectedItem->ToString();
+			cli::array<String^>^ parts = selected->Split('-');
+			int id = 0;
+			if (parts->Length > 0 && Int32::TryParse(parts[0]->Trim(), id))
+			{
+				return id;
+			}
+			return 0;
+		}
+
+		void SelectDepartmentByID(int deptID)
+		{
+			String^ prefix = deptID.ToString() + L" -";
+			for (int i = 0; i < cmbDepartment->Items->Count; i++)
+			{
+				if (cmbDepartment->Items[i]->ToString()->StartsWith(prefix))
+				{
+					cmbDepartment->SelectedIndex = i;
+					return;
+				}
+			}
+			cmbDepartment->SelectedIndex = -1;
+		}
+
+		void RefreshGrid(const std::vector<Programme>& list)
+		{
+			dgvrogrammes->Rows->Clear();
+			for (const auto& p : list)
+			{
+				dgvrogrammes->Rows->Add(
+					p.getProgrammeID().ToString(),
+					marshal_as<String^>(p.getProgrammeName()),
+					marshal_as<String^>(p.getProgrammeCode()),
+					marshal_as<String^>(p.getDegreeType()),
+					p.getDuration().ToString(),
+					p.getDepartmentID().ToString()
+				);
+			}
+		}
+
+		void ClearFields()
+		{
+			txtID->Clear();
+			txtName->Clear();
+			txtCode->Clear();
+			cmbType->SelectedIndex = -1;
+			numDuration->Value = 4;
+			cmbDepartment->SelectedIndex = -1;
+			txtName->Focus();
+		}
+
+		bool ValidateInputs()
+		{
+			if (String::IsNullOrWhiteSpace(txtName->Text) ||
+				String::IsNullOrWhiteSpace(txtCode->Text) ||
+				cmbType->SelectedIndex == -1 ||
+				cmbDepartment->SelectedIndex == -1)
+			{
+				MessageBox::Show(L"Please fill in all fields.", L"Validation Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return false;
+			}
+			return true;
+		}
+
+		System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (!ValidateInputs()) return;
+
+			Programme newProg;
+			newProg.setProgrammeName(marshal_as<std::string>(txtName->Text->Trim()));
+			newProg.setProgrammeCode(marshal_as<std::string>(txtCode->Text->Trim()->ToUpper()));
+			newProg.setDegreeType(marshal_as<std::string>(cmbType->SelectedItem->ToString()));
+			newProg.setDuration(Decimal::ToInt32(numDuration->Value));
+			newProg.setDepartmentID(GetSelectedDepartmentID());
+
+			if (Programme::addProgramme(newProg))
+			{
+				MessageBox::Show(L"Programme added successfully!", L"Success",
+					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				ClearFields();
+				RefreshGrid(Programme::getAllProgrammes());
+			}
+			else
+			{
+				MessageBox::Show(L"A programme with that code already exists.", L"Duplicate Code",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+
+		System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (String::IsNullOrWhiteSpace(txtID->Text))
+			{
+				MessageBox::Show(L"Select a programme from the table first.", L"No Selection",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+
+			if (!ValidateInputs()) return;
+
+			Programme updated;
+			updated.setProgrammeID(Int32::Parse(txtID->Text));
+			updated.setProgrammeName(marshal_as<std::string>(txtName->Text->Trim()));
+			updated.setProgrammeCode(marshal_as<std::string>(txtCode->Text->Trim()->ToUpper()));
+			updated.setDegreeType(marshal_as<std::string>(cmbType->SelectedItem->ToString()));
+			updated.setDuration(Decimal::ToInt32(numDuration->Value));
+			updated.setDepartmentID(GetSelectedDepartmentID());
+
+			if (Programme::updateProgramme(updated))
+			{
+				MessageBox::Show(L"Programme updated successfully!", L"Updated",
+					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				ClearFields();
+				RefreshGrid(Programme::getAllProgrammes());
+			}
+		}
+
+		System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			if (String::IsNullOrWhiteSpace(txtID->Text))
+			{
+				MessageBox::Show(L"Select a programme from the table to delete.", L"No Selection",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+
+			System::Windows::Forms::DialogResult confirm = MessageBox::Show(
+				L"Are you sure you want to delete this programme?", L"Confirm Delete",
+				MessageBoxButtons::YesNo, MessageBoxIcon::Question);
+
+			if (confirm == System::Windows::Forms::DialogResult::Yes)
+			{
+				int id = Int32::Parse(txtID->Text);
+				if (Programme::deleteProgramme(id))
+				{
+					MessageBox::Show(L"Programme deleted.", L"Deleted",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					RefreshGrid(Programme::getAllProgrammes());
+				}
+			}
+		}
+
+		System::Void btnClear_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			ClearFields();
+			txtSearch->Clear();
+			RefreshGrid(Programme::getAllProgrammes());
+		}
+
+		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
+			RefreshGrid(Programme::searchProgrammes(keyword));
+		}
+
+		System::Void dgvrogrammes_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)
+		{
+			if (e->RowIndex >= 0 && e->RowIndex < dgvrogrammes->Rows->Count)
+			{
+				DataGridViewRow^ row = dgvrogrammes->Rows[e->RowIndex];
+				txtID->Text = row->Cells[0]->Value->ToString();
+				txtName->Text = row->Cells[1]->Value->ToString();
+				txtCode->Text = row->Cells[2]->Value->ToString();
+				cmbType->SelectedItem = row->Cells[3]->Value->ToString();
+				numDuration->Value = Decimal::Parse(row->Cells[4]->Value->ToString());
+				SelectDepartmentByID(Int32::Parse(row->Cells[5]->Value->ToString()));
+			}
+		}
+
+	private: System::Void label4_Click(System::Object^ sender, System::EventArgs^ e) {}
+	private: System::Void textBox6_TextChanged(System::Object^ sender, System::EventArgs^ e) {}
+	};
 }

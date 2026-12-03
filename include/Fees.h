@@ -1,11 +1,10 @@
 #pragma once
-
-#pragma once
 #ifndef FEES_H
 #define FEES_H
 
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Fees {
@@ -19,9 +18,13 @@ private:
     string paymentDate;
     string dueDate;
 
+    static vector<Fees> feeList;
+    static int nextID;
+
 public:
-    // Constructor
+    // Constructors
     Fees();
+    Fees(int fID, int sID, double total, double paid, string type, string status, string payDate, string dDate);
 
     // Setters
     void setFeeID(int id);
@@ -34,20 +37,22 @@ public:
     void setDueDate(string date);
 
     // Getters
-    int getFeeID();
-    int getStudentID();
-    double getTotalFees();
-    double getAmountPaid();
-    double checkBalance();
-    string getFeeType();
-    string getPaymentStatus();
-    string getPaymentDate();
-    string getDueDate();
+    int getFeeID() const;
+    int getStudentID() const;
+    double getTotalFees() const;
+    double getAmountPaid() const;
+    double checkBalance() const;
+    string getFeeType() const;
+    string getPaymentStatus() const;
+    string getPaymentDate() const;
+    string getDueDate() const;
 
-    // Fees management
-    void recordPayment(double amount);
-    void viewFees();
-    void updateFees();
+    // Fees CRUD operations (ready to swap with DB queries later)
+    static bool addFee(Fees newFee);
+    static bool updateFee(Fees updatedFee);
+    static bool deleteFee(int id);
+    static vector<Fees> getAllFees();
+    static vector<Fees> searchFees(const string& keyword);
 };
 
 #endif
