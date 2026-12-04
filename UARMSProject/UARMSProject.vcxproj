@@ -105,6 +105,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <AdditionalDependencies />
@@ -133,13 +134,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\include\StudentManagementForm.cpp" />
+    <ClCompile Include="..\src\StudentManagementForm.cpp" />
     <ClCompile Include="..\src\Admin.cpp" />
     <ClCompile Include="..\src\Department.cpp" />
     <ClCompile Include="..\src\Fees.cpp" />
     <ClCompile Include="..\src\Programme.cpp" />
     <ClCompile Include="AdminManagementForm.cpp" />
+    <ClCompile Include="CourseManagementForm.cpp" />
     <ClCompile Include="DepartmentManagementForm.cpp" />
+    <ClCompile Include="LoginForm.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="ProgrammeManagementForm.cpp" />
     <ClCompile Include="ReportsForm.cpp" />
   </ItemGroup>
@@ -154,7 +158,13 @@
     <ClInclude Include="AdminManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="CourseManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="DepartmentManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="LoginForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="ProgrammeManagementForm.h">
@@ -171,8 +181,14 @@
     <EmbeddedResource Include="AdminManagementForm.resx">
       <DependentUpon>AdminManagementForm.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CourseManagementForm.resx">
+      <DependentUpon>CourseManagementForm.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="DepartmentManagementForm.resx">
       <DependentUpon>DepartmentManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ProgrammeManagementForm.resx">
       <DependentUpon>ProgrammeManagementForm.h</DependentUpon>
