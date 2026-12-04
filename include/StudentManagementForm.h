@@ -155,7 +155,7 @@ namespace UARMSProject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->pnlHeader = (gcnew System::Windows::Forms::Panel());
 			this->lblSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblSystemName = (gcnew System::Windows::Forms::Label());
@@ -483,15 +483,15 @@ namespace UARMSProject {
 			this->dgvStudents->AllowUserToDeleteRows = false;
 			this->dgvStudents->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvStudents->BackgroundColor = System::Drawing::Color::White;
-			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle3->BackColor = System::Drawing::Color::SteelBlue;
-			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::SteelBlue;
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->dgvStudents->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvStudents->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->dgvStudents->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dgvStudents->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(7) {
 				this->colStudentID,
@@ -575,6 +575,7 @@ namespace UARMSProject {
 			this->Name = L"StudentManagementForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"UARMS - Student Management";
+			this->Load += gcnew System::EventHandler(this, &StudentManagementForm::StudentManagementForm_Load);
 			this->pnlHeader->ResumeLayout(false);
 			this->pnlHeader->PerformLayout();
 			this->StudentInfo->ResumeLayout(false);
@@ -736,5 +737,7 @@ namespace UARMSProject {
 		cmbAcademicStatus->SelectedItem =
 			selectedRow["AcademicStatus"]->ToString();
 	}
+private: System::Void StudentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
+}
 };
 }
