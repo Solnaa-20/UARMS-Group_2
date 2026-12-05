@@ -18,9 +18,19 @@ namespace UARMSProject {
 		CourseManagementForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+
+			btnAdd->Click += gcnew System::EventHandler(this, &CourseManagementForm::btnAdd_Click);
+			btnUpdate->Click += gcnew System::EventHandler(this, &CourseManagementForm::btnUpdate_Click);
+			btnDelete->Click += gcnew System::EventHandler(this, &CourseManagementForm::btnDelete_Click);
+			btnClear->Click += gcnew System::EventHandler(this, &CourseManagementForm::btnClear_Click);
+			dvgCourses->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &CourseManagementForm::dvgCourses_CellClick);
+
+			dvgCourses->AllowUserToAddRows = false;
+			dvgCourses->ReadOnly = true;
+			dvgCourses->SelectionMode = DataGridViewSelectionMode::FullRowSelect;
+			dvgCourses->MultiSelect = false;
+
+			colCourseID->Visible = false;
 		}
 
 	protected:
@@ -34,13 +44,43 @@ namespace UARMSProject {
 				delete components;
 			}
 		}
-	private: System::Windows::Forms::Label^ label1;
+	private: System::Windows::Forms::Label^ lblCourseName;
 	protected:
-	private: System::Windows::Forms::Label^ label2;
-	private: System::Windows::Forms::Label^ label3;
-	private: System::Windows::Forms::Label^ label4;
-	private: System::Windows::Forms::Label^ label5;
-	private: System::Windows::Forms::Label^ label6;
+
+	protected:
+	private: System::Windows::Forms::Label^ lblCourseCode;
+
+	protected:
+
+
+	private: System::Windows::Forms::Label^ lblCreditHours;
+	private: System::Windows::Forms::Label^ lblDepartment;
+
+
+
+	private: System::Windows::Forms::TextBox^ txtCourseCode;
+	private: System::Windows::Forms::TextBox^ txtCourseName;
+	private: System::Windows::Forms::TextBox^ txtCreditHours;
+	private: System::Windows::Forms::ComboBox^ cmbDepartment;
+	private: System::Windows::Forms::ComboBox^ cmbProgramme;
+	private: System::Windows::Forms::Button^ btnAdd;
+	private: System::Windows::Forms::Button^ btnUpdate;
+	private: System::Windows::Forms::Button^ btnDelete;
+	private: System::Windows::Forms::Button^ btnClear;
+
+
+
+	private: System::Windows::Forms::GroupBox^ groupBox1;
+	private: System::Windows::Forms::DataGridView^ dvgCourses;
+
+	private: System::Windows::Forms::Label^ lblProgramme;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colCourseID;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colCourseCode;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colCourseName;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colCreditHours;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colDepartment;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colProgramme;
+
 
 	private:
 		/// <summary>
@@ -49,92 +89,406 @@ namespace UARMSProject {
 		System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
+	private:
+		int nextCourseID = 1;
 		/// <summary>
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			this->label1 = (gcnew System::Windows::Forms::Label());
-			this->label2 = (gcnew System::Windows::Forms::Label());
-			this->label3 = (gcnew System::Windows::Forms::Label());
-			this->label4 = (gcnew System::Windows::Forms::Label());
-			this->label5 = (gcnew System::Windows::Forms::Label());
-			this->label6 = (gcnew System::Windows::Forms::Label());
+			this->lblCourseName = (gcnew System::Windows::Forms::Label());
+			this->lblCourseCode = (gcnew System::Windows::Forms::Label());
+			this->lblCreditHours = (gcnew System::Windows::Forms::Label());
+			this->lblDepartment = (gcnew System::Windows::Forms::Label());
+			this->txtCourseCode = (gcnew System::Windows::Forms::TextBox());
+			this->txtCourseName = (gcnew System::Windows::Forms::TextBox());
+			this->txtCreditHours = (gcnew System::Windows::Forms::TextBox());
+			this->cmbDepartment = (gcnew System::Windows::Forms::ComboBox());
+			this->cmbProgramme = (gcnew System::Windows::Forms::ComboBox());
+			this->btnAdd = (gcnew System::Windows::Forms::Button());
+			this->btnUpdate = (gcnew System::Windows::Forms::Button());
+			this->btnDelete = (gcnew System::Windows::Forms::Button());
+			this->btnClear = (gcnew System::Windows::Forms::Button());
+			this->groupBox1 = (gcnew System::Windows::Forms::GroupBox());
+			this->dvgCourses = (gcnew System::Windows::Forms::DataGridView());
+			this->lblProgramme = (gcnew System::Windows::Forms::Label());
+			this->colCourseID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colCourseCode = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colCourseName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colCreditHours = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colDepartment = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colProgramme = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->groupBox1->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dvgCourses))->BeginInit();
 			this->SuspendLayout();
 			// 
-			// label1
+			// lblCourseName
 			// 
-			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(40, 17);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(51, 20);
-			this->label1->TabIndex = 0;
-			this->label1->Text = L"label1";
+			this->lblCourseName->AutoSize = true;
+			this->lblCourseName->Location = System::Drawing::Point(398, 38);
+			this->lblCourseName->Name = L"lblCourseName";
+			this->lblCourseName->Size = System::Drawing::Size(106, 20);
+			this->lblCourseName->TabIndex = 0;
+			this->lblCourseName->Text = L"Course Name";
 			// 
-			// label2
+			// lblCourseCode
 			// 
-			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(40, 106);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(51, 20);
-			this->label2->TabIndex = 1;
-			this->label2->Text = L"label2";
+			this->lblCourseCode->AutoSize = true;
+			this->lblCourseCode->Location = System::Drawing::Point(40, 38);
+			this->lblCourseCode->Name = L"lblCourseCode";
+			this->lblCourseCode->Size = System::Drawing::Size(110, 20);
+			this->lblCourseCode->TabIndex = 1;
+			this->lblCourseCode->Text = L"Course Code: ";
 			// 
-			// label3
+			// lblCreditHours
 			// 
-			this->label3->AutoSize = true;
-			this->label3->Location = System::Drawing::Point(34, 150);
-			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(51, 20);
-			this->label3->TabIndex = 2;
-			this->label3->Text = L"label3";
+			this->lblCreditHours->AutoSize = true;
+			this->lblCreditHours->Location = System::Drawing::Point(40, 136);
+			this->lblCreditHours->Name = L"lblCreditHours";
+			this->lblCreditHours->Size = System::Drawing::Size(106, 20);
+			this->lblCreditHours->TabIndex = 3;
+			this->lblCreditHours->Text = L"Credit Hours: ";
 			// 
-			// label4
+			// lblDepartment
 			// 
-			this->label4->AutoSize = true;
-			this->label4->Location = System::Drawing::Point(39, 203);
-			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(51, 20);
-			this->label4->TabIndex = 3;
-			this->label4->Text = L"label4";
+			this->lblDepartment->AutoSize = true;
+			this->lblDepartment->Location = System::Drawing::Point(398, 136);
+			this->lblDepartment->Name = L"lblDepartment";
+			this->lblDepartment->Size = System::Drawing::Size(98, 20);
+			this->lblDepartment->TabIndex = 4;
+			this->lblDepartment->Text = L"Department:";
 			// 
-			// label5
+			// txtCourseCode
 			// 
-			this->label5->AutoSize = true;
-			this->label5->Location = System::Drawing::Point(41, 262);
-			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(51, 20);
-			this->label5->TabIndex = 4;
-			this->label5->Text = L"label5";
+			this->txtCourseCode->Location = System::Drawing::Point(44, 73);
+			this->txtCourseCode->Name = L"txtCourseCode";
+			this->txtCourseCode->Size = System::Drawing::Size(168, 26);
+			this->txtCourseCode->TabIndex = 6;
 			// 
-			// label6
+			// txtCourseName
 			// 
-			this->label6->AutoSize = true;
-			this->label6->Location = System::Drawing::Point(46, 309);
-			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(51, 20);
-			this->label6->TabIndex = 5;
-			this->label6->Text = L"label6";
+			this->txtCourseName->Location = System::Drawing::Point(402, 73);
+			this->txtCourseName->Name = L"txtCourseName";
+			this->txtCourseName->Size = System::Drawing::Size(236, 26);
+			this->txtCourseName->TabIndex = 7;
+			this->txtCourseName->TextChanged += gcnew System::EventHandler(this, &CourseManagementForm::textBox2_TextChanged);
+			// 
+			// txtCreditHours
+			// 
+			this->txtCreditHours->Location = System::Drawing::Point(44, 169);
+			this->txtCreditHours->Name = L"txtCreditHours";
+			this->txtCreditHours->Size = System::Drawing::Size(152, 26);
+			this->txtCreditHours->TabIndex = 8;
+			// 
+			// cmbDepartment
+			// 
+			this->cmbDepartment->FormattingEnabled = true;
+			this->cmbDepartment->Location = System::Drawing::Point(402, 169);
+			this->cmbDepartment->Name = L"cmbDepartment";
+			this->cmbDepartment->Size = System::Drawing::Size(236, 28);
+			this->cmbDepartment->TabIndex = 9;
+			// 
+			// cmbProgramme
+			// 
+			this->cmbProgramme->FormattingEnabled = true;
+			this->cmbProgramme->Location = System::Drawing::Point(44, 275);
+			this->cmbProgramme->Name = L"cmbProgramme";
+			this->cmbProgramme->Size = System::Drawing::Size(232, 28);
+			this->cmbProgramme->TabIndex = 10;
+			// 
+			// btnAdd
+			// 
+			this->btnAdd->BackColor = System::Drawing::Color::SeaGreen;
+			this->btnAdd->ForeColor = System::Drawing::Color::White;
+			this->btnAdd->Location = System::Drawing::Point(795, 24);
+			this->btnAdd->Name = L"btnAdd";
+			this->btnAdd->Size = System::Drawing::Size(127, 60);
+			this->btnAdd->TabIndex = 11;
+			this->btnAdd->Text = L"Add";
+			this->btnAdd->UseVisualStyleBackColor = false;
+			// 
+			// btnUpdate
+			// 
+			this->btnUpdate->BackColor = System::Drawing::Color::SteelBlue;
+			this->btnUpdate->ForeColor = System::Drawing::Color::White;
+			this->btnUpdate->Location = System::Drawing::Point(795, 100);
+			this->btnUpdate->Name = L"btnUpdate";
+			this->btnUpdate->Size = System::Drawing::Size(127, 56);
+			this->btnUpdate->TabIndex = 12;
+			this->btnUpdate->Text = L"Update";
+			this->btnUpdate->UseVisualStyleBackColor = false;
+			// 
+			// btnDelete
+			// 
+			this->btnDelete->BackColor = System::Drawing::Color::Firebrick;
+			this->btnDelete->ForeColor = System::Drawing::Color::White;
+			this->btnDelete->Location = System::Drawing::Point(795, 184);
+			this->btnDelete->Name = L"btnDelete";
+			this->btnDelete->Size = System::Drawing::Size(127, 61);
+			this->btnDelete->TabIndex = 13;
+			this->btnDelete->Text = L"Delete";
+			this->btnDelete->UseVisualStyleBackColor = false;
+			// 
+			// btnClear
+			// 
+			this->btnClear->BackColor = System::Drawing::Color::SlateGray;
+			this->btnClear->ForeColor = System::Drawing::Color::White;
+			this->btnClear->Location = System::Drawing::Point(795, 275);
+			this->btnClear->Name = L"btnClear";
+			this->btnClear->Size = System::Drawing::Size(127, 53);
+			this->btnClear->TabIndex = 14;
+			this->btnClear->Text = L"Clear";
+			this->btnClear->UseVisualStyleBackColor = false;
+			// 
+			// groupBox1
+			// 
+			this->groupBox1->Controls->Add(this->dvgCourses);
+			this->groupBox1->Location = System::Drawing::Point(23, 385);
+			this->groupBox1->Name = L"groupBox1";
+			this->groupBox1->Size = System::Drawing::Size(988, 299);
+			this->groupBox1->TabIndex = 15;
+			this->groupBox1->TabStop = false;
+			this->groupBox1->Text = L"Course Records";
+			// 
+			// dvgCourses
+			// 
+			this->dvgCourses->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dvgCourses->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(6) {
+				this->colCourseID,
+					this->colCourseCode, this->colCourseName, this->colCreditHours, this->colDepartment, this->colProgramme
+			});
+			this->dvgCourses->Location = System::Drawing::Point(13, 22);
+			this->dvgCourses->Name = L"dvgCourses";
+			this->dvgCourses->RowHeadersWidth = 62;
+			this->dvgCourses->Size = System::Drawing::Size(961, 259);
+			this->dvgCourses->TabIndex = 0;
+			// 
+			// lblProgramme
+			// 
+			this->lblProgramme->AutoSize = true;
+			this->lblProgramme->Location = System::Drawing::Point(40, 241);
+			this->lblProgramme->Name = L"lblProgramme";
+			this->lblProgramme->Size = System::Drawing::Size(91, 20);
+			this->lblProgramme->TabIndex = 16;
+			this->lblProgramme->Text = L"Programme";
+			// 
+			// colCourseID
+			// 
+			this->colCourseID->HeaderText = L"Course ID";
+			this->colCourseID->MinimumWidth = 8;
+			this->colCourseID->Name = L"colCourseID";
+			this->colCourseID->ReadOnly = true;
+			this->colCourseID->Width = 150;
+			// 
+			// colCourseCode
+			// 
+			this->colCourseCode->HeaderText = L"Course Code";
+			this->colCourseCode->MinimumWidth = 8;
+			this->colCourseCode->Name = L"colCourseCode";
+			this->colCourseCode->ReadOnly = true;
+			this->colCourseCode->Width = 150;
+			// 
+			// colCourseName
+			// 
+			this->colCourseName->HeaderText = L"Course Name";
+			this->colCourseName->MinimumWidth = 8;
+			this->colCourseName->Name = L"colCourseName";
+			this->colCourseName->ReadOnly = true;
+			this->colCourseName->Width = 150;
+			// 
+			// colCreditHours
+			// 
+			this->colCreditHours->HeaderText = L"Credit Hours";
+			this->colCreditHours->MinimumWidth = 8;
+			this->colCreditHours->Name = L"colCreditHours";
+			this->colCreditHours->ReadOnly = true;
+			this->colCreditHours->Width = 150;
+			// 
+			// colDepartment
+			// 
+			this->colDepartment->HeaderText = L"Department";
+			this->colDepartment->MinimumWidth = 8;
+			this->colDepartment->Name = L"colDepartment";
+			this->colDepartment->ReadOnly = true;
+			this->colDepartment->Width = 150;
+			// 
+			// colProgramme
+			// 
+			this->colProgramme->HeaderText = L"Programme";
+			this->colProgramme->MinimumWidth = 8;
+			this->colProgramme->Name = L"colProgramme";
+			this->colProgramme->ReadOnly = true;
+			this->colProgramme->Width = 150;
 			// 
 			// CourseManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(1078, 694);
-			this->Controls->Add(this->label6);
-			this->Controls->Add(this->label5);
-			this->Controls->Add(this->label4);
-			this->Controls->Add(this->label3);
-			this->Controls->Add(this->label2);
-			this->Controls->Add(this->label1);
+			this->Controls->Add(this->lblProgramme);
+			this->Controls->Add(this->groupBox1);
+			this->Controls->Add(this->btnClear);
+			this->Controls->Add(this->btnDelete);
+			this->Controls->Add(this->btnUpdate);
+			this->Controls->Add(this->btnAdd);
+			this->Controls->Add(this->cmbProgramme);
+			this->Controls->Add(this->cmbDepartment);
+			this->Controls->Add(this->txtCreditHours);
+			this->Controls->Add(this->txtCourseName);
+			this->Controls->Add(this->txtCourseCode);
+			this->Controls->Add(this->lblDepartment);
+			this->Controls->Add(this->lblCreditHours);
+			this->Controls->Add(this->lblCourseCode);
+			this->Controls->Add(this->lblCourseName);
 			this->Name = L"CourseManagementForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Course Management";
+			this->Load += gcnew System::EventHandler(this, &CourseManagementForm::CourseManagementForm_Load);
+			this->groupBox1->ResumeLayout(false);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dvgCourses))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 #pragma endregion
-	};
+	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		int credits;
+		if (txtCourseCode->Text->Trim() == "" ||
+			txtCourseName->Text->Trim() == "" ||
+			txtCreditHours->Text->Trim() == "")
+		{
+			MessageBox::Show("Please fill in the course details.");
+			return;
+		}
+
+		if (!Int32::TryParse(txtCreditHours->Text, credits) || credits <= 0)
+		{
+			MessageBox::Show("Enter valid credit hours.");
+			return;
+		}
+
+		for each (DataGridViewRow ^ row in dvgCourses->Rows)
+		{
+			if (Convert::ToString(row->Cells[1]->Value)->ToUpper() ==
+				txtCourseCode->Text->Trim()->ToUpper())
+			{
+				MessageBox::Show("This course code already exists.");
+				return;
+			}
+		}
+
+		dvgCourses->Rows->Add(
+			nextCourseID,
+			txtCourseCode->Text->Trim(),
+			txtCourseName->Text->Trim(),
+			credits,
+			cmbDepartment->Text,
+			cmbProgramme->Text
+		);
+
+		nextCourseID++;
+		MessageBox::Show("Course added successfully.");
+
+		btnClear_Click(sender, e);
+	}
+
+	private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		if (dvgCourses->CurrentRow == nullptr)
+		{
+			MessageBox::Show("Please select a course.");
+			return;
+		}
+
+		int credits;
+
+		if (txtCourseCode->Text->Trim() == "" ||
+			txtCourseName->Text->Trim() == "" ||
+			!Int32::TryParse(txtCreditHours->Text, credits) ||
+			credits <= 0)
+		{
+			MessageBox::Show("Enter valid course details.");
+			return;
+		}
+
+		int rowIndex = dvgCourses->CurrentRow->Index;
+		dvgCourses->Rows[rowIndex]->Cells[1]->Value = txtCourseCode->Text->Trim();
+		dvgCourses->Rows[rowIndex]->Cells[2]->Value = txtCourseName->Text->Trim();
+		dvgCourses->Rows[rowIndex]->Cells[3]->Value = credits;
+		dvgCourses->Rows[rowIndex]->Cells[4]->Value = cmbDepartment->Text;
+		dvgCourses->Rows[rowIndex]->Cells[5]->Value = cmbProgramme->Text;
+
+		MessageBox::Show("Course updated successfully.");
+	}
+
+	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		if (dvgCourses->CurrentRow == nullptr)
+		{
+			MessageBox::Show("Please select a course.");
+			return;
+		}
+
+		System::Windows::Forms::DialogResult result =
+			MessageBox::Show(
+				"Are you sure you want to delete this course?",
+				"Confirm Delete",
+				System::Windows::Forms::MessageBoxButtons::YesNo,
+				System::Windows::Forms::MessageBoxIcon::Question
+			);
+
+		if (result == System::Windows::Forms::DialogResult::Yes)
+		{
+			dvgCourses->Rows->RemoveAt(dvgCourses->CurrentRow->Index);
+			MessageBox::Show("Course deleted successfully.");
+		}
+	}
+
+	private: System::Void btnClear_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		txtCourseCode->Clear();
+		txtCourseName->Clear();
+		txtCreditHours->Clear();
+
+		cmbDepartment->SelectedIndex = -1;
+		cmbProgramme->SelectedIndex = -1;
+
+		dvgCourses->ClearSelection();
+	}
+
+	private: System::Void dvgCourses_CellClick(
+		System::Object^ sender,
+		System::Windows::Forms::DataGridViewCellEventArgs^ e)
+	{
+		if (e->RowIndex < 0)
+			return;
+
+		DataGridViewRow^ row = dvgCourses->Rows[e->RowIndex];
+		txtCourseCode->Text = Convert::ToString(row->Cells[1]->Value);
+		txtCourseName->Text = Convert::ToString(row->Cells[2]->Value);
+		txtCreditHours->Text = Convert::ToString(row->Cells[3]->Value);
+		cmbDepartment->Text = Convert::ToString(row->Cells[4]->Value);
+		cmbProgramme->Text = Convert::ToString(row->Cells[5]->Value);
+	}
+
+	private: System::Void CourseManagementForm_Load(System::Object^ sender, System::EventArgs^ e)
+	{
+		cmbDepartment->Items->Add("Computer Science");
+		cmbDepartment->Items->Add("Business Administration");
+		cmbDepartment->Items->Add("Engineering");
+
+		cmbProgramme->Items->Add("BSc Computer Science");
+		cmbProgramme->Items->Add("BSc Business Administration");
+		cmbProgramme->Items->Add("BSc Engineering");
+
+		cmbDepartment->DropDownStyle = ComboBoxStyle::DropDownList;
+		cmbProgramme->DropDownStyle = ComboBoxStyle::DropDownList;
+	}
+	private: System::Void textBox2_TextChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+	}
+
+};
 }
