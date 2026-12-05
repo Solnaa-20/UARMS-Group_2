@@ -1,6 +1,7 @@
 #pragma once
 #include "Database.h"
 #include "course.h"
+#include "GradeManagementForm.h"
 namespace AshesiFinalProject {
 
 	using namespace System;
@@ -59,6 +60,8 @@ namespace AshesiFinalProject {
 
 	private: System::Windows::Forms::Panel^ panel1;
 	private: System::Windows::Forms::Button^ btnCourseManagement;
+	private: System::Windows::Forms::Button^ gradeForm;
+
 
 	private:
 		/// <summary>
@@ -87,6 +90,7 @@ namespace AshesiFinalProject {
 			this->dgvFaculty = (gcnew System::Windows::Forms::DataGridView());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
 			this->btnCourseManagement = (gcnew System::Windows::Forms::Button());
+			this->gradeForm = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFaculty))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -222,12 +226,23 @@ namespace AshesiFinalProject {
 			this->btnCourseManagement->UseVisualStyleBackColor = true;
 			this->btnCourseManagement->Click += gcnew System::EventHandler(this, &FacultyManagementForm::btnCourseManagement_Click);
 			// 
+			// gradeForm
+			// 
+			this->gradeForm->Location = System::Drawing::Point(466, 242);
+			this->gradeForm->Name = L"gradeForm";
+			this->gradeForm->Size = System::Drawing::Size(75, 23);
+			this->gradeForm->TabIndex = 14;
+			this->gradeForm->Text = L"Grade Management";
+			this->gradeForm->UseVisualStyleBackColor = true;
+			this->gradeForm->Click += gcnew System::EventHandler(this, &FacultyManagementForm::button1_Click);
+			// 
 			// FacultyManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
 			this->ClientSize = System::Drawing::Size(912, 529);
+			this->Controls->Add(this->gradeForm);
 			this->Controls->Add(this->btnCourseManagement);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->dgvFaculty);
@@ -442,6 +457,10 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e) {
 	course^ courseForm = gcnew course();
 	courseForm->Show();
+}
+private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+	GradeManagementForm^ gradeForm = gcnew GradeManagementForm();
+	gradeForm->Show();
 }
 };
 }
