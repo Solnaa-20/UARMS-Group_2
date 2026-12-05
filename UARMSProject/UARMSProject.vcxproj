@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -144,6 +144,7 @@
     <ClCompile Include="DepartmentManagementForm.cpp" />
     <ClCompile Include="LoginForm.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MainDashboardForm.cpp" />
     <ClCompile Include="ProgrammeManagementForm.cpp" />
     <ClCompile Include="ReportsForm.cpp" />
   </ItemGroup>
@@ -165,6 +166,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="LoginForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="MainDashboardForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Person.h" />
@@ -190,6 +194,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainDashboardForm.resx">
+      <DependentUpon>MainDashboardForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ProgrammeManagementForm.resx">
       <DependentUpon>ProgrammeManagementForm.h</DependentUpon>

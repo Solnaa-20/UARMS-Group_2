@@ -39,18 +39,6 @@
     <ClCompile Include="ReportsForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="FeesManagementForm.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Reports.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="MainDashboardForm.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\src\StudentManagementForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -62,6 +50,9 @@
     </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MainDashboardForm.cpp">
+      <Filter>Header Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -89,15 +80,6 @@
     <ClInclude Include="ReportsForm.h">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="FeesManagementForm.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Reports.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MainDashboardForm.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\include\StudentManagementForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -108,6 +90,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Person.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MainDashboardForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
