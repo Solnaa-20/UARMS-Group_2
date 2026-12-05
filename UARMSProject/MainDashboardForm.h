@@ -30,7 +30,6 @@ namespace UARMSProject {
 			btnProgrammeManagement->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnProgrammeManagement_Click);
 			btnAdminManagement->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnAdminManagement_Click);
 			btnReports->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnReports_Click);
-			btnLogout->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnLogout_Click);
 			
 		}
 
@@ -246,7 +245,6 @@ namespace UARMSProject {
 			this->Name = L"MainDashboardForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Main Dashboard";
-			this->Load += gcnew System::EventHandler(this, &MainDashboardForm::MainDashboardForm_Load);
 			this->ResumeLayout(false);
 			this->PerformLayout();
 

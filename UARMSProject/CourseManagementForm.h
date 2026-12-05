@@ -112,13 +112,13 @@ namespace UARMSProject {
 			this->btnClear = (gcnew System::Windows::Forms::Button());
 			this->groupBox1 = (gcnew System::Windows::Forms::GroupBox());
 			this->dvgCourses = (gcnew System::Windows::Forms::DataGridView());
-			this->lblProgramme = (gcnew System::Windows::Forms::Label());
 			this->colCourseID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCourseCode = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCourseName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCreditHours = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colDepartment = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colProgramme = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->lblProgramme = (gcnew System::Windows::Forms::Label());
 			this->groupBox1->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dvgCourses))->BeginInit();
 			this->SuspendLayout();
@@ -126,7 +126,7 @@ namespace UARMSProject {
 			// lblCourseName
 			// 
 			this->lblCourseName->AutoSize = true;
-			this->lblCourseName->Location = System::Drawing::Point(398, 38);
+			this->lblCourseName->Location = System::Drawing::Point(398, 64);
 			this->lblCourseName->Name = L"lblCourseName";
 			this->lblCourseName->Size = System::Drawing::Size(106, 20);
 			this->lblCourseName->TabIndex = 0;
@@ -135,7 +135,7 @@ namespace UARMSProject {
 			// lblCourseCode
 			// 
 			this->lblCourseCode->AutoSize = true;
-			this->lblCourseCode->Location = System::Drawing::Point(40, 38);
+			this->lblCourseCode->Location = System::Drawing::Point(44, 64);
 			this->lblCourseCode->Name = L"lblCourseCode";
 			this->lblCourseCode->Size = System::Drawing::Size(110, 20);
 			this->lblCourseCode->TabIndex = 1;
@@ -144,7 +144,7 @@ namespace UARMSProject {
 			// lblCreditHours
 			// 
 			this->lblCreditHours->AutoSize = true;
-			this->lblCreditHours->Location = System::Drawing::Point(40, 136);
+			this->lblCreditHours->Location = System::Drawing::Point(44, 169);
 			this->lblCreditHours->Name = L"lblCreditHours";
 			this->lblCreditHours->Size = System::Drawing::Size(106, 20);
 			this->lblCreditHours->TabIndex = 3;
@@ -153,7 +153,7 @@ namespace UARMSProject {
 			// lblDepartment
 			// 
 			this->lblDepartment->AutoSize = true;
-			this->lblDepartment->Location = System::Drawing::Point(398, 136);
+			this->lblDepartment->Location = System::Drawing::Point(398, 169);
 			this->lblDepartment->Name = L"lblDepartment";
 			this->lblDepartment->Size = System::Drawing::Size(98, 20);
 			this->lblDepartment->TabIndex = 4;
@@ -161,14 +161,14 @@ namespace UARMSProject {
 			// 
 			// txtCourseCode
 			// 
-			this->txtCourseCode->Location = System::Drawing::Point(44, 73);
+			this->txtCourseCode->Location = System::Drawing::Point(44, 100);
 			this->txtCourseCode->Name = L"txtCourseCode";
 			this->txtCourseCode->Size = System::Drawing::Size(168, 26);
 			this->txtCourseCode->TabIndex = 6;
 			// 
 			// txtCourseName
 			// 
-			this->txtCourseName->Location = System::Drawing::Point(402, 73);
+			this->txtCourseName->Location = System::Drawing::Point(402, 100);
 			this->txtCourseName->Name = L"txtCourseName";
 			this->txtCourseName->Size = System::Drawing::Size(236, 26);
 			this->txtCourseName->TabIndex = 7;
@@ -176,7 +176,7 @@ namespace UARMSProject {
 			// 
 			// txtCreditHours
 			// 
-			this->txtCreditHours->Location = System::Drawing::Point(44, 169);
+			this->txtCreditHours->Location = System::Drawing::Point(44, 201);
 			this->txtCreditHours->Name = L"txtCreditHours";
 			this->txtCreditHours->Size = System::Drawing::Size(152, 26);
 			this->txtCreditHours->TabIndex = 8;
@@ -184,7 +184,7 @@ namespace UARMSProject {
 			// cmbDepartment
 			// 
 			this->cmbDepartment->FormattingEnabled = true;
-			this->cmbDepartment->Location = System::Drawing::Point(402, 169);
+			this->cmbDepartment->Location = System::Drawing::Point(402, 199);
 			this->cmbDepartment->Name = L"cmbDepartment";
 			this->cmbDepartment->Size = System::Drawing::Size(236, 28);
 			this->cmbDepartment->TabIndex = 9;
@@ -192,7 +192,7 @@ namespace UARMSProject {
 			// cmbProgramme
 			// 
 			this->cmbProgramme->FormattingEnabled = true;
-			this->cmbProgramme->Location = System::Drawing::Point(44, 275);
+			this->cmbProgramme->Location = System::Drawing::Point(44, 300);
 			this->cmbProgramme->Name = L"cmbProgramme";
 			this->cmbProgramme->Size = System::Drawing::Size(232, 28);
 			this->cmbProgramme->TabIndex = 10;
@@ -200,6 +200,7 @@ namespace UARMSProject {
 			// btnAdd
 			// 
 			this->btnAdd->BackColor = System::Drawing::Color::SeaGreen;
+			this->btnAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAdd->ForeColor = System::Drawing::Color::White;
 			this->btnAdd->Location = System::Drawing::Point(795, 24);
 			this->btnAdd->Name = L"btnAdd";
@@ -211,6 +212,7 @@ namespace UARMSProject {
 			// btnUpdate
 			// 
 			this->btnUpdate->BackColor = System::Drawing::Color::SteelBlue;
+			this->btnUpdate->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnUpdate->ForeColor = System::Drawing::Color::White;
 			this->btnUpdate->Location = System::Drawing::Point(795, 100);
 			this->btnUpdate->Name = L"btnUpdate";
@@ -222,6 +224,7 @@ namespace UARMSProject {
 			// btnDelete
 			// 
 			this->btnDelete->BackColor = System::Drawing::Color::Firebrick;
+			this->btnDelete->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnDelete->ForeColor = System::Drawing::Color::White;
 			this->btnDelete->Location = System::Drawing::Point(795, 184);
 			this->btnDelete->Name = L"btnDelete";
@@ -233,6 +236,7 @@ namespace UARMSProject {
 			// btnClear
 			// 
 			this->btnClear->BackColor = System::Drawing::Color::SlateGray;
+			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnClear->ForeColor = System::Drawing::Color::White;
 			this->btnClear->Location = System::Drawing::Point(795, 275);
 			this->btnClear->Name = L"btnClear";
@@ -263,15 +267,6 @@ namespace UARMSProject {
 			this->dvgCourses->RowHeadersWidth = 62;
 			this->dvgCourses->Size = System::Drawing::Size(961, 259);
 			this->dvgCourses->TabIndex = 0;
-			// 
-			// lblProgramme
-			// 
-			this->lblProgramme->AutoSize = true;
-			this->lblProgramme->Location = System::Drawing::Point(40, 241);
-			this->lblProgramme->Name = L"lblProgramme";
-			this->lblProgramme->Size = System::Drawing::Size(91, 20);
-			this->lblProgramme->TabIndex = 16;
-			this->lblProgramme->Text = L"Programme";
 			// 
 			// colCourseID
 			// 
@@ -320,6 +315,15 @@ namespace UARMSProject {
 			this->colProgramme->Name = L"colProgramme";
 			this->colProgramme->ReadOnly = true;
 			this->colProgramme->Width = 150;
+			// 
+			// lblProgramme
+			// 
+			this->lblProgramme->AutoSize = true;
+			this->lblProgramme->Location = System::Drawing::Point(40, 275);
+			this->lblProgramme->Name = L"lblProgramme";
+			this->lblProgramme->Size = System::Drawing::Size(91, 20);
+			this->lblProgramme->TabIndex = 16;
+			this->lblProgramme->Text = L"Programme";
 			// 
 			// CourseManagementForm
 			// 

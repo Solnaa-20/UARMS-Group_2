@@ -127,6 +127,9 @@
     <Reference Include="MySql.Data">
       <HintPath>..\..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v45\mysql.data.dll</HintPath>
     </Reference>
+    <Reference Include="MySqlConnector">
+      <HintPath>..\..\..\..\.nuget\packages\mysqlconnector\2.6.2\lib\net462\MySqlConnector.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
