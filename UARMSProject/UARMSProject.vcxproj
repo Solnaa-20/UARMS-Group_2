@@ -134,6 +134,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\src\Reports.cpp" />
     <ClCompile Include="..\src\StudentManagementForm.cpp" />
     <ClCompile Include="..\src\Admin.cpp" />
     <ClCompile Include="..\src\Department.cpp" />
@@ -153,6 +154,7 @@
     <ClInclude Include="..\include\Department.h" />
     <ClInclude Include="..\include\Fees.h" />
     <ClInclude Include="..\include\Programme.h" />
+    <ClInclude Include="..\include\Reports.h" />
     <ClInclude Include="..\include\StudentManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>

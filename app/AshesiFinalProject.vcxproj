@@ -136,7 +136,9 @@
     <ClCompile Include="course.cpp" />
     <ClCompile Include="Database.cpp" />
     <ClCompile Include="FacultyManagementForm.cpp" />
+    <ClCompile Include="GradeManagementForm.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="RegistrationSelectionForm.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="course.h">
@@ -146,6 +148,12 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="FacultyManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GradeManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="RegistrationSelectionForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
   </ItemGroup>
@@ -158,6 +166,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FacultyManagementForm.resx">
       <DependentUpon>FacultyManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GradeManagementForm.resx">
+      <DependentUpon>GradeManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RegistrationSelectionForm.resx">
+      <DependentUpon>RegistrationSelectionForm.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
