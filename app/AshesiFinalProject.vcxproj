@@ -133,11 +133,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="course.cpp" />
     <ClCompile Include="Database.cpp" />
     <ClCompile Include="FacultyManagementForm.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="course.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Database.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -146,6 +150,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="course.resx">
+      <DependentUpon>course.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Database.resx">
       <DependentUpon>Database.h</DependentUpon>
     </EmbeddedResource>

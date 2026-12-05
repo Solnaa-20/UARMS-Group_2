@@ -1,5 +1,6 @@
 #pragma once
 #include "Database.h"
+#include "course.h"
 namespace AshesiFinalProject {
 
 	using namespace System;
@@ -57,6 +58,7 @@ namespace AshesiFinalProject {
 	private: System::Windows::Forms::DataGridView^ dgvFaculty;
 
 	private: System::Windows::Forms::Panel^ panel1;
+	private: System::Windows::Forms::Button^ btnCourseManagement;
 
 	private:
 		/// <summary>
@@ -84,6 +86,7 @@ namespace AshesiFinalProject {
 			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->dgvFaculty = (gcnew System::Windows::Forms::DataGridView());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->btnCourseManagement = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFaculty))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -209,12 +212,23 @@ namespace AshesiFinalProject {
 			this->panel1->Size = System::Drawing::Size(868, 61);
 			this->panel1->TabIndex = 12;
 			// 
+			// btnCourseManagement
+			// 
+			this->btnCourseManagement->Location = System::Drawing::Point(331, 244);
+			this->btnCourseManagement->Name = L"btnCourseManagement";
+			this->btnCourseManagement->Size = System::Drawing::Size(104, 23);
+			this->btnCourseManagement->TabIndex = 13;
+			this->btnCourseManagement->Text = L"Course Management";
+			this->btnCourseManagement->UseVisualStyleBackColor = true;
+			this->btnCourseManagement->Click += gcnew System::EventHandler(this, &FacultyManagementForm::btnCourseManagement_Click);
+			// 
 			// FacultyManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
 			this->ClientSize = System::Drawing::Size(912, 529);
+			this->Controls->Add(this->btnCourseManagement);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->dgvFaculty);
 			this->Controls->Add(this->label4);
@@ -424,6 +438,10 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 	catch (System::Exception^ ex) {
 		MessageBox::Show("Error deleting faculty: " + ex->Message);
 	}
+}
+private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e) {
+	course^ courseForm = gcnew course();
+	courseForm->Show();
 }
 };
 }
