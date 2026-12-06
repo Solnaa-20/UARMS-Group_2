@@ -5,6 +5,7 @@
 #include "DepartmentManagementForm.h"
 #include "AdminManagementForm.h"
 #include "ReportsForm.h"
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -256,10 +257,26 @@ namespace UARMSProject {
 		form->ShowDialog();
 	}
 
+	//private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e)
+	//{
+		//CourseManagementForm^ form = gcnew CourseManagementForm();
+		//form->ShowDialog();
+	//}
 	private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e)
 	{
-		CourseManagementForm^ form = gcnew CourseManagementForm();
-		form->ShowDialog();
+		try
+		{
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
+
+			MessageBox::Show("Database connected successfully!");
+
+			conn->Close();
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show(ex->Message);
+		}
 	}
 
 	private: System::Void btnDepartmentManagement_Click(System::Object^ sender, System::EventArgs^ e)

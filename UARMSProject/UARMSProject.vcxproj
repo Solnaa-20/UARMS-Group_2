@@ -167,6 +167,7 @@
     <ClInclude Include="CourseManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="Database.h" />
     <ClInclude Include="DepartmentManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
