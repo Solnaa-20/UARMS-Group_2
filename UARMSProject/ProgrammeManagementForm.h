@@ -1,6 +1,5 @@
 #pragma once
-#include "Programme.h"
-#include <msclr/marshal_cppstd.h>
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -10,7 +9,7 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
-	using namespace msclr::interop;
+	using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for ProgrammeManagementForm
@@ -346,7 +345,6 @@ namespace UARMSProject {
 	private:
 		void SetupForm()
 		{
-			// Populate Degree Type ComboBox
 			cmbType->Items->Clear();
 			cmbType->Items->Add(L"BSc");
 			cmbType->Items->Add(L"BA");
@@ -356,15 +354,8 @@ namespace UARMSProject {
 			cmbType->Items->Add(L"PhD");
 			cmbType->Items->Add(L"Diploma");
 
-			// Populate Department ComboBox ("ID - Department Name" format so departmentID parses cleanly)
-			cmbDepartment->Items->Clear();
-			cmbDepartment->Items->Add(L"1 - Computer Science");
-			cmbDepartment->Items->Add(L"2 - Information Technology");
-			cmbDepartment->Items->Add(L"3 - Business Administration");
-			cmbDepartment->Items->Add(L"4 - Engineering");
-			cmbDepartment->Items->Add(L"5 - Mathematics & Statistics");
+			LoadDepartmentsDropdown();
 
-			// Configure DataGridView columns
 			dgvrogrammes->Columns->Clear();
 			dgvrogrammes->Columns->Add(L"colID", L"ID");
 			dgvrogrammes->Columns->Add(L"colName", L"Programme Name");
@@ -373,7 +364,40 @@ namespace UARMSProject {
 			dgvrogrammes->Columns->Add(L"colDuration", L"Years");
 			dgvrogrammes->Columns->Add(L"colDeptID", L"Dept ID");
 
-			RefreshGrid(Programme::getAllProgrammes());
+			LoadAllProgrammes();
+		}
+
+		void LoadDepartmentsDropdown()
+		{
+			cmbDepartment->Items->Clear();
+			MySqlConnection^ conn = nullptr;
+			try
+			{
+				conn = Database::GetConnection();
+				MySqlCommand^ cmd = gcnew MySqlCommand("SELECT department_id, department_name FROM departments ORDER BY department_id ASC", conn);
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+				while (reader->Read())
+				{
+					cmbDepartment->Items->Add(reader["department_id"]->ToString() + L" - " + reader["department_name"]->ToString());
+				}
+				reader->Close();
+			}
+			catch (Exception^) {}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
+			}
+
+			// Fallback defaults if departments table has no records yet
+			if (cmbDepartment->Items->Count == 0)
+			{
+				cmbDepartment->Items->Add(L"1 - Computer Science");
+				cmbDepartment->Items->Add(L"2 - Information Technology");
+				cmbDepartment->Items->Add(L"3 - Business Administration");
+				cmbDepartment->Items->Add(L"4 - Engineering");
+				cmbDepartment->Items->Add(L"5 - Mathematics & Statistics");
+			}
 		}
 
 		int GetSelectedDepartmentID()
@@ -403,19 +427,47 @@ namespace UARMSProject {
 			cmbDepartment->SelectedIndex = -1;
 		}
 
-		void RefreshGrid(const std::vector<Programme>& list)
+		void LoadAllProgrammes()
+		{
+			LoadProgrammesQuery("SELECT programme_id, programme_name, programme_code, degree_type, duration, department_id FROM programmes ORDER BY programme_id ASC", nullptr);
+		}
+
+		void LoadProgrammesQuery(String^ query, String^ searchPattern)
 		{
 			dgvrogrammes->Rows->Clear();
-			for (const auto& p : list)
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				dgvrogrammes->Rows->Add(
-					p.getProgrammeID().ToString(),
-					marshal_as<String^>(p.getProgrammeName()),
-					marshal_as<String^>(p.getProgrammeCode()),
-					marshal_as<String^>(p.getDegreeType()),
-					p.getDuration().ToString(),
-					p.getDepartmentID().ToString()
-				);
+				conn = Database::GetConnection();
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				if (searchPattern != nullptr)
+				{
+					cmd->Parameters->AddWithValue("@kw", searchPattern);
+				}
+
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+				while (reader->Read())
+				{
+					dgvrogrammes->Rows->Add(
+						reader["programme_id"]->ToString(),
+						reader["programme_name"]->ToString(),
+						reader["programme_code"]->ToString(),
+						reader["degree_type"]->ToString(),
+						reader["duration"]->ToString(),
+						reader["department_id"]->ToString()
+					);
+				}
+				reader->Close();
+			}
+			catch (Exception^ ex)
+			{
+				MessageBox::Show(L"Database Load Error: " + ex->Message, L"Database Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -448,24 +500,43 @@ namespace UARMSProject {
 		{
 			if (!ValidateInputs()) return;
 
-			Programme newProg;
-			newProg.setProgrammeName(marshal_as<std::string>(txtName->Text->Trim()));
-			newProg.setProgrammeCode(marshal_as<std::string>(txtCode->Text->Trim()->ToUpper()));
-			newProg.setDegreeType(marshal_as<std::string>(cmbType->SelectedItem->ToString()));
-			newProg.setDuration(Decimal::ToInt32(numDuration->Value));
-			newProg.setDepartmentID(GetSelectedDepartmentID());
-
-			if (Programme::addProgramme(newProg))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"Programme added successfully!", L"Success",
+				conn = Database::GetConnection();
+				String^ query = "INSERT INTO programmes (programme_name, programme_code, degree_type, duration, department_id) VALUES (@name, @code, @type, @dur, @deptId)";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+				cmd->Parameters->AddWithValue("@name", txtName->Text->Trim());
+				cmd->Parameters->AddWithValue("@code", txtCode->Text->Trim()->ToUpper());
+				cmd->Parameters->AddWithValue("@type", cmbType->SelectedItem->ToString());
+				cmd->Parameters->AddWithValue("@dur", Decimal::ToInt32(numDuration->Value));
+				cmd->Parameters->AddWithValue("@deptId", GetSelectedDepartmentID());
+
+				cmd->ExecuteNonQuery();
+
+				MessageBox::Show(L"Programme added to database successfully!", L"Success",
 					MessageBoxButtons::OK, MessageBoxIcon::Information);
 				ClearFields();
-				RefreshGrid(Programme::getAllProgrammes());
+				LoadAllProgrammes();
 			}
-			else
+			catch (MySqlException^ ex)
 			{
-				MessageBox::Show(L"A programme with that code already exists.", L"Duplicate Code",
-					MessageBoxButtons::OK, MessageBoxIcon::Error);
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"A programme with that code already exists.", L"Duplicate Code",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -480,20 +551,45 @@ namespace UARMSProject {
 
 			if (!ValidateInputs()) return;
 
-			Programme updated;
-			updated.setProgrammeID(Int32::Parse(txtID->Text));
-			updated.setProgrammeName(marshal_as<std::string>(txtName->Text->Trim()));
-			updated.setProgrammeCode(marshal_as<std::string>(txtCode->Text->Trim()->ToUpper()));
-			updated.setDegreeType(marshal_as<std::string>(cmbType->SelectedItem->ToString()));
-			updated.setDuration(Decimal::ToInt32(numDuration->Value));
-			updated.setDepartmentID(GetSelectedDepartmentID());
-
-			if (Programme::updateProgramme(updated))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"Programme updated successfully!", L"Updated",
-					MessageBoxButtons::OK, MessageBoxIcon::Information);
-				ClearFields();
-				RefreshGrid(Programme::getAllProgrammes());
+				conn = Database::GetConnection();
+				String^ query = "UPDATE programmes SET programme_name = @name, programme_code = @code, degree_type = @type, duration = @dur, department_id = @deptId WHERE programme_id = @id";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+				cmd->Parameters->AddWithValue("@name", txtName->Text->Trim());
+				cmd->Parameters->AddWithValue("@code", txtCode->Text->Trim()->ToUpper());
+				cmd->Parameters->AddWithValue("@type", cmbType->SelectedItem->ToString());
+				cmd->Parameters->AddWithValue("@dur", Decimal::ToInt32(numDuration->Value));
+				cmd->Parameters->AddWithValue("@deptId", GetSelectedDepartmentID());
+				cmd->Parameters->AddWithValue("@id", Int32::Parse(txtID->Text));
+
+				if (cmd->ExecuteNonQuery() > 0)
+				{
+					MessageBox::Show(L"Programme updated in database!", L"Updated",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					LoadAllProgrammes();
+				}
+			}
+			catch (MySqlException^ ex)
+			{
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"Another programme already uses that code.", L"Duplicate Code",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -512,13 +608,31 @@ namespace UARMSProject {
 
 			if (confirm == System::Windows::Forms::DialogResult::Yes)
 			{
-				int id = Int32::Parse(txtID->Text);
-				if (Programme::deleteProgramme(id))
+				MySqlConnection^ conn = nullptr;
+				try
 				{
-					MessageBox::Show(L"Programme deleted.", L"Deleted",
-						MessageBoxButtons::OK, MessageBoxIcon::Information);
-					ClearFields();
-					RefreshGrid(Programme::getAllProgrammes());
+					conn = Database::GetConnection();
+					String^ query = "DELETE FROM programmes WHERE programme_id = @id";
+					MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+					cmd->Parameters->AddWithValue("@id", Int32::Parse(txtID->Text));
+
+					if (cmd->ExecuteNonQuery() > 0)
+					{
+						MessageBox::Show(L"Programme deleted from database.", L"Deleted",
+							MessageBoxButtons::OK, MessageBoxIcon::Information);
+						ClearFields();
+						LoadAllProgrammes();
+					}
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(L"Delete Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				finally
+				{
+					if (conn != nullptr && conn->State == ConnectionState::Open)
+						conn->Close();
 				}
 			}
 		}
@@ -527,13 +641,23 @@ namespace UARMSProject {
 		{
 			ClearFields();
 			txtSearch->Clear();
-			RefreshGrid(Programme::getAllProgrammes());
+			LoadAllProgrammes();
 		}
 
 		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
-			RefreshGrid(Programme::searchProgrammes(keyword));
+			String^ kw = txtSearch->Text->Trim();
+			if (String::IsNullOrWhiteSpace(kw))
+			{
+				LoadAllProgrammes();
+				return;
+			}
+
+			String^ query = "SELECT programme_id, programme_name, programme_code, degree_type, duration, department_id "
+				"FROM programmes "
+				"WHERE programme_name LIKE @kw OR programme_code LIKE @kw OR degree_type LIKE @kw "
+				"ORDER BY programme_id ASC";
+			LoadProgrammesQuery(query, "%" + kw + "%");
 		}
 
 		System::Void dgvrogrammes_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)

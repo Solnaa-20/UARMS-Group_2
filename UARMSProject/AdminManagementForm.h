@@ -1,6 +1,8 @@
 #pragma once
-#include "Admin.h"
 #include <msclr/marshal_cppstd.h>
+#include "Admin.h"
+#include "Database.h"
+
 
 namespace UARMSProject {
 
@@ -11,6 +13,7 @@ namespace UARMSProject {
 	using namespace System::Data;
 	using namespace System::Drawing;
 	using namespace msclr::interop;
+	using namespace MySql::Data::MySqlClient;
 
 	public ref class AdminManagementForm : public System::Windows::Forms::Form
 	{
@@ -295,34 +298,60 @@ namespace UARMSProject {
 	private:
 		void SetupForm()
 		{
-			// Populate Role dropdown
 			cmbRole->Items->Clear();
 			cmbRole->Items->Add(L"Super Admin");
 			cmbRole->Items->Add(L"Registrar");
 			cmbRole->Items->Add(L"Finance Officer");
 			cmbRole->Items->Add(L"Department Admin");
 
-			// Configure DataGridView columns
 			dataGridView1->Columns->Clear();
 			dataGridView1->Columns->Add(L"colID", L"Admin ID");
 			dataGridView1->Columns->Add(L"colUsername", L"Username");
 			dataGridView1->Columns->Add(L"colEmail", L"Staff Email");
 			dataGridView1->Columns->Add(L"colRole", L"Role");
 
-			RefreshGrid(Admin::getAllAdmins());
+			LoadAllAdmins();
 		}
 
-		void RefreshGrid(const std::vector<Admin>& list)
+		void LoadAllAdmins()
+		{
+			LoadAdminsQuery("SELECT admin_id, username, staff_email, role FROM admins ORDER BY admin_id ASC", nullptr);
+		}
+
+		void LoadAdminsQuery(String^ query, String^ searchPattern)
 		{
 			dataGridView1->Rows->Clear();
-			for (const auto& a : list)
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				dataGridView1->Rows->Add(
-					a.getAdminID().ToString(),
-					marshal_as<String^>(a.getUsername()),
-					marshal_as<String^>(a.getStaffEmail()),
-					marshal_as<String^>(a.getRole())
-				);
+				conn = Database::GetConnection();
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				if (searchPattern != nullptr)
+				{
+					cmd->Parameters->AddWithValue("@kw", searchPattern);
+				}
+
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+				while (reader->Read())
+				{
+					dataGridView1->Rows->Add(
+						reader["admin_id"]->ToString(),
+						reader["username"]->ToString(),
+						reader["staff_email"]->ToString(),
+						reader["role"]->ToString()
+					);
+				}
+				reader->Close();
+			}
+			catch (Exception^ ex)
+			{
+				MessageBox::Show(L"Database Load Error: " + ex->Message, L"Database Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -362,23 +391,44 @@ namespace UARMSProject {
 		{
 			if (!ValidateInputs(true)) return;
 
-			Admin newAdmin;
-			newAdmin.setUsername(marshal_as<std::string>(txtUsername->Text->Trim()));
-			newAdmin.setStaffEmail(marshal_as<std::string>(txtEmail->Text->Trim()));
-			newAdmin.setRole(marshal_as<std::string>(cmbRole->SelectedItem->ToString()));
-			newAdmin.setPasswordHash(Admin::simpleHash(marshal_as<std::string>(txtPassword->Text)));
+			std::string hashedPwd = Admin::simpleHash(marshal_as<std::string>(txtPassword->Text));
 
-			if (Admin::addAdmin(newAdmin))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"Admin record added successfully!", L"Success",
+				conn = Database::GetConnection();
+				String^ query = "INSERT INTO admins (username, staff_email, role, password_hash) VALUES (@user, @email, @role, @pwd)";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+				cmd->Parameters->AddWithValue("@user", txtUsername->Text->Trim());
+				cmd->Parameters->AddWithValue("@email", txtEmail->Text->Trim());
+				cmd->Parameters->AddWithValue("@role", cmbRole->SelectedItem->ToString());
+				cmd->Parameters->AddWithValue("@pwd", marshal_as<String^>(hashedPwd));
+
+				cmd->ExecuteNonQuery();
+
+				MessageBox::Show(L"Admin record added to database successfully!", L"Success",
 					MessageBoxButtons::OK, MessageBoxIcon::Information);
 				ClearFields();
-				RefreshGrid(Admin::getAllAdmins());
+				LoadAllAdmins();
 			}
-			else
+			catch (MySqlException^ ex)
 			{
-				MessageBox::Show(L"Username already exists. Choose a different username.", L"Duplicate Entry",
-					MessageBoxButtons::OK, MessageBoxIcon::Error);
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"Username already exists. Choose a different username.", L"Duplicate Entry",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -393,23 +443,53 @@ namespace UARMSProject {
 
 			if (!ValidateInputs(false)) return;
 
-			Admin updated;
-			updated.setAdminID(Int32::Parse(txtID->Text));
-			updated.setUsername(marshal_as<std::string>(txtUsername->Text->Trim()));
-			updated.setStaffEmail(marshal_as<std::string>(txtEmail->Text->Trim()));
-			updated.setRole(marshal_as<std::string>(cmbRole->SelectedItem->ToString()));
-
-			if (!String::IsNullOrWhiteSpace(txtPassword->Text))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				updated.setPasswordHash(Admin::simpleHash(marshal_as<std::string>(txtPassword->Text)));
+				conn = Database::GetConnection();
+				bool updatePassword = !String::IsNullOrWhiteSpace(txtPassword->Text);
+
+				String^ query = updatePassword
+					? "UPDATE admins SET username = @user, staff_email = @email, role = @role, password_hash = @pwd WHERE admin_id = @id"
+					: "UPDATE admins SET username = @user, staff_email = @email, role = @role WHERE admin_id = @id";
+
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				cmd->Parameters->AddWithValue("@user", txtUsername->Text->Trim());
+				cmd->Parameters->AddWithValue("@email", txtEmail->Text->Trim());
+				cmd->Parameters->AddWithValue("@role", cmbRole->SelectedItem->ToString());
+				cmd->Parameters->AddWithValue("@id", Int32::Parse(txtID->Text));
+
+				if (updatePassword)
+				{
+					std::string hashedPwd = Admin::simpleHash(marshal_as<std::string>(txtPassword->Text));
+					cmd->Parameters->AddWithValue("@pwd", marshal_as<String^>(hashedPwd));
+				}
+
+				if (cmd->ExecuteNonQuery() > 0)
+				{
+					MessageBox::Show(L"Admin record updated in database!", L"Updated",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					LoadAllAdmins();
+				}
 			}
-
-			if (Admin::updateAdmin(updated))
+			catch (MySqlException^ ex)
 			{
-				MessageBox::Show(L"Admin record updated!", L"Updated",
-					MessageBoxButtons::OK, MessageBoxIcon::Information);
-				ClearFields();
-				RefreshGrid(Admin::getAllAdmins());
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"Another admin already uses that username.", L"Duplicate Entry",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -428,13 +508,31 @@ namespace UARMSProject {
 
 			if (confirm == System::Windows::Forms::DialogResult::Yes)
 			{
-				int id = Int32::Parse(txtID->Text);
-				if (Admin::deleteAdmin(id))
+				MySqlConnection^ conn = nullptr;
+				try
 				{
-					MessageBox::Show(L"Admin deleted.", L"Deleted",
-						MessageBoxButtons::OK, MessageBoxIcon::Information);
-					ClearFields();
-					RefreshGrid(Admin::getAllAdmins());
+					conn = Database::GetConnection();
+					String^ query = "DELETE FROM admins WHERE admin_id = @id";
+					MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+					cmd->Parameters->AddWithValue("@id", Int32::Parse(txtID->Text));
+
+					if (cmd->ExecuteNonQuery() > 0)
+					{
+						MessageBox::Show(L"Admin deleted from database.", L"Deleted",
+							MessageBoxButtons::OK, MessageBoxIcon::Information);
+						ClearFields();
+						LoadAllAdmins();
+					}
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(L"Delete Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				finally
+				{
+					if (conn != nullptr && conn->State == ConnectionState::Open)
+						conn->Close();
 				}
 			}
 		}
@@ -443,13 +541,23 @@ namespace UARMSProject {
 		{
 			ClearFields();
 			txtSearch->Clear();
-			RefreshGrid(Admin::getAllAdmins());
+			LoadAllAdmins();
 		}
 
 		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
-			RefreshGrid(Admin::searchAdmins(keyword));
+			String^ kw = txtSearch->Text->Trim();
+			if (String::IsNullOrWhiteSpace(kw))
+			{
+				LoadAllAdmins();
+				return;
+			}
+
+			String^ query = "SELECT admin_id, username, staff_email, role "
+				"FROM admins "
+				"WHERE username LIKE @kw OR staff_email LIKE @kw OR role LIKE @kw "
+				"ORDER BY admin_id ASC";
+			LoadAdminsQuery(query, "%" + kw + "%");
 		}
 
 		System::Void dataGridView1_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)
@@ -466,3 +574,4 @@ namespace UARMSProject {
 		}
 	};
 }
+					
