@@ -1,4 +1,5 @@
 #include "LoginForm.h"
+#include "FacultyManagementForm.h"
 
 using namespace System;
 using namespace System::Windows::Forms;

@@ -1,0 +1,551 @@
+#pragma once
+#include "Database.h"
+#include "RegistrationSelectionForm.h"
+namespace UARMSProject {
+
+	using namespace System;
+	using namespace System::ComponentModel;
+	using namespace System::Collections;
+	using namespace System::Windows::Forms;
+	using namespace System::Data;
+	using namespace System::Drawing;
+	using namespace MySql::Data::MySqlClient;
+
+	/// <summary>
+	/// Summary for GradeManagementForm
+	/// </summary>
+	public ref class GradeManagementForm : public System::Windows::Forms::Form
+	{
+	public:
+		GradeManagementForm(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~GradeManagementForm()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	private: System::Windows::Forms::Label^ label1;
+	protected:
+	private: System::Windows::Forms::TextBox^ txtStudentID;
+	private: System::Windows::Forms::Label^ btnCourseCode;
+	private: System::Windows::Forms::TextBox^ txtGradePoints;
+
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::TextBox^ txtScore;
+	private: System::Windows::Forms::Label^ label3;
+	private: System::Windows::Forms::TextBox^ txtLetterGrade;
+	private: System::Windows::Forms::Button^ btnAdd;
+	private: System::Windows::Forms::Button^ btnView;
+	private: System::Windows::Forms::Button^ btnUpdate;
+	private: System::Windows::Forms::Button^ btnDelete;
+	private: System::Windows::Forms::DataGridView^ dgvGrades;
+	private: System::Windows::Forms::Label^ lb4;
+	private: System::Windows::Forms::TextBox^ txtGradeID;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::TextBox^ txtRegistrationID;
+	private: System::Windows::Forms::Label^ btnSelectRegistration;
+
+	private: System::Windows::Forms::TextBox^ textBox1;
+
+
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+		System::ComponentModel::Container^ components;
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->txtStudentID = (gcnew System::Windows::Forms::TextBox());
+			this->btnCourseCode = (gcnew System::Windows::Forms::Label());
+			this->txtGradePoints = (gcnew System::Windows::Forms::TextBox());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->txtScore = (gcnew System::Windows::Forms::TextBox());
+			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->txtLetterGrade = (gcnew System::Windows::Forms::TextBox());
+			this->btnAdd = (gcnew System::Windows::Forms::Button());
+			this->btnView = (gcnew System::Windows::Forms::Button());
+			this->btnUpdate = (gcnew System::Windows::Forms::Button());
+			this->btnDelete = (gcnew System::Windows::Forms::Button());
+			this->dgvGrades = (gcnew System::Windows::Forms::DataGridView());
+			this->lb4 = (gcnew System::Windows::Forms::Label());
+			this->txtGradeID = (gcnew System::Windows::Forms::TextBox());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->txtRegistrationID = (gcnew System::Windows::Forms::TextBox());
+			this->btnSelectRegistration = (gcnew System::Windows::Forms::Label());
+			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->BeginInit();
+			this->SuspendLayout();
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Location = System::Drawing::Point(12, 31);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(124, 16);
+			this->label1->TabIndex = 0;
+			this->label1->Text = L"Registration Details";
+			// 
+			// txtStudentID
+			// 
+			this->txtStudentID->Location = System::Drawing::Point(159, 28);
+			this->txtStudentID->Name = L"txtStudentID";
+			this->txtStudentID->ReadOnly = true;
+			this->txtStudentID->Size = System::Drawing::Size(288, 22);
+			this->txtStudentID->TabIndex = 1;
+			// 
+			// btnCourseCode
+			// 
+			this->btnCourseCode->AutoSize = true;
+			this->btnCourseCode->Location = System::Drawing::Point(12, 71);
+			this->btnCourseCode->Name = L"btnCourseCode";
+			this->btnCourseCode->Size = System::Drawing::Size(85, 16);
+			this->btnCourseCode->TabIndex = 2;
+			this->btnCourseCode->Text = L"Grade Points";
+			// 
+			// txtGradePoints
+			// 
+			this->txtGradePoints->Location = System::Drawing::Point(159, 65);
+			this->txtGradePoints->Name = L"txtGradePoints";
+			this->txtGradePoints->Size = System::Drawing::Size(288, 22);
+			this->txtGradePoints->TabIndex = 3;
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Location = System::Drawing::Point(12, 109);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(43, 16);
+			this->label2->TabIndex = 4;
+			this->label2->Text = L"Score";
+			// 
+			// txtScore
+			// 
+			this->txtScore->Location = System::Drawing::Point(159, 106);
+			this->txtScore->Name = L"txtScore";
+			this->txtScore->Size = System::Drawing::Size(288, 22);
+			this->txtScore->TabIndex = 5;
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Location = System::Drawing::Point(12, 153);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(81, 16);
+			this->label3->TabIndex = 6;
+			this->label3->Text = L"Letter Grade";
+			// 
+			// txtLetterGrade
+			// 
+			this->txtLetterGrade->Location = System::Drawing::Point(159, 153);
+			this->txtLetterGrade->Name = L"txtLetterGrade";
+			this->txtLetterGrade->Size = System::Drawing::Size(288, 22);
+			this->txtLetterGrade->TabIndex = 7;
+			// 
+			// btnAdd
+			// 
+			this->btnAdd->Location = System::Drawing::Point(15, 298);
+			this->btnAdd->Name = L"btnAdd";
+			this->btnAdd->Size = System::Drawing::Size(108, 35);
+			this->btnAdd->TabIndex = 8;
+			this->btnAdd->Text = L"Add";
+			this->btnAdd->UseVisualStyleBackColor = true;
+			this->btnAdd->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnAdd_Click);
+			// 
+			// btnView
+			// 
+			this->btnView->Location = System::Drawing::Point(147, 298);
+			this->btnView->Name = L"btnView";
+			this->btnView->Size = System::Drawing::Size(108, 35);
+			this->btnView->TabIndex = 9;
+			this->btnView->Text = L"View";
+			this->btnView->UseVisualStyleBackColor = true;
+			this->btnView->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnView_Click);
+			// 
+			// btnUpdate
+			// 
+			this->btnUpdate->Location = System::Drawing::Point(292, 298);
+			this->btnUpdate->Name = L"btnUpdate";
+			this->btnUpdate->Size = System::Drawing::Size(108, 35);
+			this->btnUpdate->TabIndex = 11;
+			this->btnUpdate->Text = L"Update";
+			this->btnUpdate->UseVisualStyleBackColor = true;
+			this->btnUpdate->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnUpdate_Click);
+			// 
+			// btnDelete
+			// 
+			this->btnDelete->Location = System::Drawing::Point(429, 298);
+			this->btnDelete->Name = L"btnDelete";
+			this->btnDelete->Size = System::Drawing::Size(108, 35);
+			this->btnDelete->TabIndex = 12;
+			this->btnDelete->Text = L"Delete";
+			this->btnDelete->UseVisualStyleBackColor = true;
+			this->btnDelete->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnDelete_Click);
+			// 
+			// dgvGrades
+			// 
+			this->dgvGrades->AllowUserToAddRows = false;
+			this->dgvGrades->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvGrades->Location = System::Drawing::Point(15, 349);
+			this->dgvGrades->MultiSelect = false;
+			this->dgvGrades->Name = L"dgvGrades";
+			this->dgvGrades->ReadOnly = true;
+			this->dgvGrades->RowHeadersWidth = 51;
+			this->dgvGrades->RowTemplate->Height = 24;
+			this->dgvGrades->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvGrades->Size = System::Drawing::Size(571, 150);
+			this->dgvGrades->TabIndex = 13;
+			this->dgvGrades->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &GradeManagementForm::dgvGrades_CellClick);
+			// 
+			// lb4
+			// 
+			this->lb4->AutoSize = true;
+			this->lb4->Location = System::Drawing::Point(12, 197);
+			this->lb4->Name = L"lb4";
+			this->lb4->Size = System::Drawing::Size(96, 16);
+			this->lb4->TabIndex = 14;
+			this->lb4->Text = L"Grade ID(Auto)";
+			// 
+			// txtGradeID
+			// 
+			this->txtGradeID->Location = System::Drawing::Point(159, 191);
+			this->txtGradeID->Name = L"txtGradeID";
+			this->txtGradeID->ReadOnly = true;
+			this->txtGradeID->Size = System::Drawing::Size(288, 22);
+			this->txtGradeID->TabIndex = 15;
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->Location = System::Drawing::Point(12, 239);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(95, 16);
+			this->label4->TabIndex = 16;
+			this->label4->Text = L"Registration ID";
+			// 
+			// txtRegistrationID
+			// 
+			this->txtRegistrationID->Location = System::Drawing::Point(159, 233);
+			this->txtRegistrationID->Name = L"txtRegistrationID";
+			this->txtRegistrationID->ReadOnly = true;
+			this->txtRegistrationID->Size = System::Drawing::Size(288, 22);
+			this->txtRegistrationID->TabIndex = 17;
+			// 
+			// btnSelectRegistration
+			// 
+			this->btnSelectRegistration->AutoSize = true;
+			this->btnSelectRegistration->Location = System::Drawing::Point(14, 279);
+			this->btnSelectRegistration->Name = L"btnSelectRegistration";
+			this->btnSelectRegistration->Size = System::Drawing::Size(120, 16);
+			this->btnSelectRegistration->TabIndex = 18;
+			this->btnSelectRegistration->Text = L"Select Registration";
+			this->btnSelectRegistration->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnSelectRegistration_Click);
+			// 
+			// textBox1
+			// 
+			this->textBox1->Location = System::Drawing::Point(159, 273);
+			this->textBox1->Name = L"textBox1";
+			this->textBox1->ReadOnly = true;
+			this->textBox1->Size = System::Drawing::Size(288, 22);
+			this->textBox1->TabIndex = 19;
+			// 
+			// GradeManagementForm
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->ClientSize = System::Drawing::Size(882, 553);
+			this->Controls->Add(this->textBox1);
+			this->Controls->Add(this->btnSelectRegistration);
+			this->Controls->Add(this->txtRegistrationID);
+			this->Controls->Add(this->label4);
+			this->Controls->Add(this->txtGradeID);
+			this->Controls->Add(this->lb4);
+			this->Controls->Add(this->dgvGrades);
+			this->Controls->Add(this->btnDelete);
+			this->Controls->Add(this->btnUpdate);
+			this->Controls->Add(this->btnView);
+			this->Controls->Add(this->btnAdd);
+			this->Controls->Add(this->txtLetterGrade);
+			this->Controls->Add(this->label3);
+			this->Controls->Add(this->txtScore);
+			this->Controls->Add(this->label2);
+			this->Controls->Add(this->txtGradePoints);
+			this->Controls->Add(this->btnCourseCode);
+			this->Controls->Add(this->txtStudentID);
+			this->Controls->Add(this->label1);
+			this->Name = L"GradeManagementForm";
+			this->Text = L"GradeManagement";
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->EndInit();
+			this->ResumeLayout(false);
+			this->PerformLayout();
+
+		}
+#pragma endregion
+	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e) {
+
+		try
+		{
+			if (String::IsNullOrWhiteSpace(txtRegistrationID->Text))
+			{
+				MessageBox::Show("Please select a course registration first.");
+				return;
+			}
+
+			if (String::IsNullOrWhiteSpace(txtScore->Text) ||
+				String::IsNullOrWhiteSpace(txtLetterGrade->Text) ||
+				String::IsNullOrWhiteSpace(txtGradePoints->Text))
+			{
+				MessageBox::Show("Please enter the score, letter grade and grade points.");
+				return;
+			}
+
+			int registrationID = Convert::ToInt32(txtRegistrationID->Text);
+			System::Decimal score = Convert::ToDecimal(txtScore->Text);
+			String^ letterGrade = txtLetterGrade->Text;
+			System::Decimal gradePoints = Convert::ToDecimal(txtGradePoints->Text);
+
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
+
+			String^ query =
+				"INSERT INTO grades "
+				"(registrationID, score, letterGrade, gradePoints) "
+				"VALUES (@registrationID, @score, @letterGrade, @gradePoints)";
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+			cmd->Parameters->AddWithValue("@registrationID", registrationID);
+			cmd->Parameters->AddWithValue("@score", score);
+			cmd->Parameters->AddWithValue("@letterGrade", letterGrade);
+			cmd->Parameters->AddWithValue("@gradePoints", gradePoints);
+
+			cmd->ExecuteNonQuery();
+
+			conn->Close();
+
+			MessageBox::Show("Grade added successfully!");
+
+			btnView_Click(sender, e);
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show("Error adding grade: " + ex->Message);
+		}
+
+	}
+
+	private: System::Void dgvGrades_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
+		{
+			if (e->RowIndex < 0)
+			{
+				return;
+			}
+
+			DataGridViewRow^ row = dgvGrades->Rows[e->RowIndex];
+
+			txtGradeID->Text =
+				row->Cells["gradeID"]->Value->ToString();
+
+			txtRegistrationID->Text =
+				row->Cells["registrationID"]->Value->ToString();
+
+			txtStudentID->Text =
+				row->Cells["studentID"]->Value->ToString();
+
+			txtScore->Text =
+				row->Cells["score"]->Value->ToString();
+
+			txtLetterGrade->Text =
+				row->Cells["letterGrade"]->Value->ToString();
+
+			txtGradePoints->Text =
+				row->Cells["gradePoints"]->Value->ToString();
+		}
+	}
+
+private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e)
+{
+	try
+	{
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
+
+		String^ query =
+			"SELECT g.gradeID, g.registrationID, s.studentID, "
+			"g.score, g.letterGrade, g.gradePoints "
+			"FROM grades g "
+			"INNER JOIN courseRegistrations r "
+			"ON g.registrationID = r.registrationID "
+			"INNER JOIN students s "
+			"ON r.studentID = s.studentID";
+
+		MySqlDataAdapter^ adapter =
+			gcnew MySqlDataAdapter(query, conn);
+
+		DataTable^ table = gcnew DataTable();
+		adapter->Fill(table);
+
+		dgvGrades->DataSource = table;
+	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show("Error loading grades: " + ex->Message);
+	}
+}
+
+	private: System::Void btnSelectRegistration_Click(System::Object^ sender, System::EventArgs^ e) {
+		RegistrationSelectionForm^ selectionForm =
+			gcnew RegistrationSelectionForm();
+
+		if (selectionForm->ShowDialog() ==
+			System::Windows::Forms::DialogResult::OK)
+		{
+			txtRegistrationID->Text =
+				selectionForm->SelectedRegistrationID.ToString();
+		}
+
+		delete selectionForm;
+	}
+private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	try
+	{
+		if (String::IsNullOrWhiteSpace(txtGradeID->Text))
+		{
+			MessageBox::Show("Please select a grade from the table first.");
+			return;
+		}
+
+		if (String::IsNullOrWhiteSpace(txtScore->Text) ||
+			String::IsNullOrWhiteSpace(txtLetterGrade->Text) ||
+			String::IsNullOrWhiteSpace(txtGradePoints->Text))
+		{
+			MessageBox::Show("Please enter the score, letter grade and grade points.");
+			return;
+		}
+
+		int gradeID = Convert::ToInt32(txtGradeID->Text);
+		System::Decimal score = Convert::ToDecimal(txtScore->Text);
+		String^ letterGrade = txtLetterGrade->Text;
+		System::Decimal gradePoints = Convert::ToDecimal(txtGradePoints->Text);
+
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
+
+		String^ query =
+			"UPDATE grades SET "
+			"score = @score, "
+			"letterGrade = @letterGrade, "
+			"gradePoints = @gradePoints "
+			"WHERE gradeID = @gradeID";
+
+		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+		cmd->Parameters->AddWithValue("@score", score);
+		cmd->Parameters->AddWithValue("@letterGrade", letterGrade);
+		cmd->Parameters->AddWithValue("@gradePoints", gradePoints);
+		cmd->Parameters->AddWithValue("@gradeID", gradeID);
+
+		int rowsAffected = cmd->ExecuteNonQuery();
+
+		conn->Close();
+
+		if (rowsAffected > 0)
+		{
+			MessageBox::Show("Grade updated successfully!");
+			btnView_Click(sender, e);
+		}
+		else
+		{
+			MessageBox::Show("No grade was updated. Please check the selected Grade ID.");
+		}
+	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show("Error updating grade: " + ex->Message);
+	}
+
+}
+private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	try
+	{
+		if (String::IsNullOrWhiteSpace(txtGradeID->Text))
+		{
+			MessageBox::Show("Please select a grade from the table first.");
+			return;
+		}
+
+		int gradeID = Convert::ToInt32(txtGradeID->Text);
+
+		System::Windows::Forms::DialogResult result =
+			System::Windows::Forms::MessageBox::Show(
+				"Are you sure you want to delete this grade?",
+				"Confirm Delete",
+				System::Windows::Forms::MessageBoxButtons::YesNo,
+				System::Windows::Forms::MessageBoxIcon::Warning
+			);
+
+		if (result != System::Windows::Forms::DialogResult::Yes)
+		{
+			return;
+		}
+
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
+
+		String^ query =
+			"DELETE FROM grades WHERE gradeID = @gradeID";
+
+		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+		cmd->Parameters->AddWithValue("@gradeID", gradeID);
+
+		int rowsAffected = cmd->ExecuteNonQuery();
+
+		conn->Close();
+
+		if (rowsAffected > 0)
+		{
+			MessageBox::Show("Grade deleted successfully!");
+
+			txtGradeID->Clear();
+			txtRegistrationID->Clear();
+			txtStudentID->Clear();
+			txtScore->Clear();
+			txtLetterGrade->Clear();
+			txtGradePoints->Clear();
+
+			btnView_Click(sender, e);
+		}
+		else
+		{
+			MessageBox::Show("No grade was deleted. Please check the selected Grade ID.");
+		}
+	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show("Error deleting grade: " + ex->Message);
+	}
+
+}
+};
+	}

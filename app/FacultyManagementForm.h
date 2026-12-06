@@ -2,7 +2,7 @@
 #include "Database.h"
 #include "course.h"
 #include "GradeManagementForm.h"
-namespace AshesiFinalProject {
+namespace UARMSProject {
 
 	using namespace System;
 	using namespace System::ComponentModel;
@@ -308,16 +308,19 @@ namespace AshesiFinalProject {
 
 		try
 		{
-			DatabaseConnection db;
-			MySqlConnection^ connection = db.GetConnection();
+			try
+			{
+				MySqlConnection^ conn = Database::GetConnection();
+				conn->Open();
 
-			connection->Open();
+				String^ query =
+					"INSERT INTO faculty (facultyID, personID, departmentID) "
+					"VALUES(@facultyID, @personID, @departmentID)";
 
-			String^ query =
-				"INSERT INTO faculty (facultyID, personID, departmentID) "
-				"VALUES (@facultyID, @personID, @departmentID)";
+				MySqlCommand^ command = gcnew MySqlCommand(query, conn);
 
-			MySqlCommand^ command = gcnew MySqlCommand(query, connection);
+				// Keep your existing parameter lines and execution code here.
+			}
 
 			command->Parameters->AddWithValue("@facultyID", facultyID);
 			command->Parameters->AddWithValue("@personID", personID);
@@ -331,7 +334,7 @@ namespace AshesiFinalProject {
 			txtPersonID->Clear();
 			txtDepartmentID->Clear();
 
-			connection->Close();
+			conn->Close();
 		}
 		catch (System::Exception^ ex)
 		{
@@ -360,15 +363,14 @@ namespace AshesiFinalProject {
 		}
 
 		try {
-			DatabaseConnection db;
-			MySqlConnection^ connection = db.GetConnection();
-			connection->Open();
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
 
 			String^ query =
 				"UPDATE faculty SET personID = @personID, departmentID = @departmentID "
 				"WHERE facultyID = @facultyID";
 
-			MySqlCommand^ command = gcnew MySqlCommand(query, connection);
+			MySqlCommand^ command = gcnew MySqlCommand(query, conn);
 			command->Parameters->AddWithValue("@personID", personID);
 			command->Parameters->AddWithValue("@departmentID", departmentID);
 			command->Parameters->AddWithValue("@facultyID", facultyID);
@@ -388,13 +390,12 @@ namespace AshesiFinalProject {
 private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e) {
 	try
 	{
-		DatabaseConnection db;
-		MySqlConnection^ connection = db.GetConnection();
-		connection->Open();
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
 
 		String^ query = "SELECT facultyID, personID, departmentID FROM faculty";
 
-		MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(query, connection);
+		MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(query, conn);
 		DataTable^ table = gcnew DataTable();
 
 		adapter->Fill(table);
@@ -428,13 +429,12 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 		return;
 
 	try {
-		DatabaseConnection db;
-		MySqlConnection^ connection = db.GetConnection();
-		connection->Open();
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
 
 		String^ query = "DELETE FROM faculty WHERE facultyID = @facultyID";
 
-		MySqlCommand^ command = gcnew MySqlCommand(query, connection);
+		MySqlCommand^ command = gcnew MySqlCommand(query, conn);
 		command->Parameters->AddWithValue("@facultyID", facultyID);
 
 		int rows = command->ExecuteNonQuery();

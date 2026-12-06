@@ -1,7 +1,9 @@
 #pragma once
 
+#pragma once
+
 using namespace System;
-using namespace MySqlConnector;
+using namespace MySql::Data::MySqlClient;
 
 namespace UARMSProject
 {
@@ -9,7 +11,7 @@ namespace UARMSProject
     {
     public:
         static String^ connectionString =
-            "Server=localhost;Port=3306;Database=uarmsg2_db;Uid=root;Pwd=;";
+            "Server=localhost;Port=3306;Database=uarmsg2_db;Uid=root;Pwd=mysql;";
 
         static MySqlConnection^ GetConnection()
         {

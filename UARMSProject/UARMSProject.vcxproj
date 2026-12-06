@@ -144,12 +144,16 @@
     <ClCompile Include="..\src\Fees.cpp" />
     <ClCompile Include="..\src\Programme.cpp" />
     <ClCompile Include="AdminManagementForm.cpp" />
+    <ClCompile Include="course.cpp" />
     <ClCompile Include="CourseManagementForm.cpp" />
     <ClCompile Include="DepartmentManagementForm.cpp" />
+    <ClCompile Include="FacultyManagementForm.cpp" />
+    <ClCompile Include="GradeManagementForm.cpp" />
     <ClCompile Include="LoginForm.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MainDashboardForm.cpp" />
     <ClCompile Include="ProgrammeManagementForm.cpp" />
+    <ClCompile Include="RegistrationSelectionForm.cpp" />
     <ClCompile Include="ReportsForm.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -164,6 +168,7 @@
     <ClInclude Include="AdminManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="course.h" />
     <ClInclude Include="CourseManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -171,6 +176,8 @@
     <ClInclude Include="DepartmentManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="FacultyManagementForm.h" />
+    <ClInclude Include="GradeManagementForm.h" />
     <ClInclude Include="LoginForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -181,6 +188,7 @@
     <ClInclude Include="ProgrammeManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="RegistrationSelectionForm.h" />
     <ClInclude Include="ReportsForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
