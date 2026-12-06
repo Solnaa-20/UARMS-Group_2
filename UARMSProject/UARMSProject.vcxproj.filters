@@ -95,16 +95,10 @@
     <ClInclude Include="Person.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+	 <ClInclude Include="GradeManagementForm.h">
+	   <Filter>Header Files</Filter>
+	  </ClInclude>
     <ClInclude Include="MainDashboardForm.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\include\Reports.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Database.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="FeesManagementForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,4 +1,5 @@
 #pragma once
+#include "MainDashboardForm.h"
 
 namespace UARMSProject {
 
@@ -233,7 +234,10 @@ namespace UARMSProject {
 		// Temporary test login
 		if (email == "admin@uarms.com" && password == "admin123")
 		{
-			MessageBox::Show("Login successful!", "Welcome");
+			MainDashboardForm^ dashboard = gcnew MainDashboardForm();
+			this->Hide();
+			dashboard->ShowDialog();
+			this->Close();
 		}
 		else
 		{

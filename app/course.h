@@ -1,7 +1,7 @@
 #pragma once
 #include "Database.h"
 
-namespace AshesiFinalProject {
+namespace UARMSProject {
 
 	using namespace System;
 	using namespace System::ComponentModel;
