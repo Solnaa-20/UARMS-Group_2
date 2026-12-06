@@ -146,6 +146,7 @@
     <ClCompile Include="AdminManagementForm.cpp" />
     <ClCompile Include="course.cpp" />
     <ClCompile Include="CourseManagementForm.cpp" />
+    <ClCompile Include="CourseRegistrationForm.cpp" />
     <ClCompile Include="DepartmentManagementForm.cpp" />
     <ClCompile Include="FacultyManagementForm.cpp" />
     <ClCompile Include="GradeManagementForm.cpp" />
@@ -155,7 +156,6 @@
     <ClCompile Include="ProgrammeManagementForm.cpp" />
     <ClCompile Include="RegistrationSelectionForm.cpp" />
     <ClCompile Include="ReportsForm.cpp" />
-    
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\Admin.h" />
@@ -173,6 +173,9 @@
     <ClInclude Include="CourseManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="CourseRegistrationForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Database.h" />
     <ClInclude Include="DepartmentManagementForm.h">
       <FileType>CppForm</FileType>
@@ -187,32 +190,33 @@
     <ClInclude Include="ProgrammeManagementForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-	<ClInclude Include="FacultyManagementForm.h">
-	  <FileType>CppForm</FileType>
-	</ClInclude>
-
-	<ClInclude Include="GradeManagementForm.h">
-	  <FileType>CppForm</FileType>
-	</ClInclude>
-	<ClInclude Include="RegistrationSelectionForm.h">
-	  <FileType>CppForm</FileType>
-	</ClInclude>
+    <ClInclude Include="FacultyManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GradeManagementForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="RegistrationSelectionForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="ReportsForm.h">
-       <FileType>CppForm</FileType>
+      <FileType>CppForm</FileType>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-	 <EmbeddedResource Include="GradeManagementForm.resx">
-		 <DependentUpon>GradeManagementForm.h</DependentUpon>
-	 </EmbeddedResource>
-
-	 <EmbeddedResource Include="RegistrationSelectionForm.resx">
-	     <DependentUpon>RegistrationSelectionForm.h</DependentUpon>
-	 </EmbeddedResource>
-	 <EmbeddedResource Include="FacultyManagementForm.resx">
-		 <DependentUpon>FacultyManagementForm.h</DependentUpon>
-	 </EmbeddedResource>
-     <EmbeddedResource Include="..\include\StudentManagementForm.resx">
+    <EmbeddedResource Include="CourseRegistrationForm.resx">
+      <DependentUpon>CourseRegistrationForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GradeManagementForm.resx">
+      <DependentUpon>GradeManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RegistrationSelectionForm.resx">
+      <DependentUpon>RegistrationSelectionForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyManagementForm.resx">
+      <DependentUpon>FacultyManagementForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\include\StudentManagementForm.resx">
       <DependentUpon>..\include\StudentManagementForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminManagementForm.resx">
