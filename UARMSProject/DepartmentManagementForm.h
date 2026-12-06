@@ -384,7 +384,7 @@ namespace UARMSProject {
 
 		void LoadAllDepartments()
 		{
-			LoadDepartmentsQuery("SELECT department_id, department_name, department_code, office_location, description FROM departments ORDER BY department_id ASC", nullptr);
+			LoadDepartmentsQuery("SELECT departmentID, departmentName, departmentCode, officeLocation, description FROM departments ORDER BY departmentID ASC", nullptr);
 		}
 
 		void LoadDepartmentsQuery(String^ query, String^ searchPattern)
@@ -404,10 +404,10 @@ namespace UARMSProject {
 				while (reader->Read())
 				{
 					dgvDepartments->Rows->Add(
-						reader["department_id"]->ToString(),
-						reader["department_name"]->ToString(),
-						reader["department_code"]->ToString(),
-						reader["office_location"]->ToString(),
+						reader["departmentID"]->ToString(),
+						reader["departmentName"]->ToString(),
+						reader["departmentCode"]->ToString(),
+						reader["officeLocation"]->ToString(),
 						reader["description"] == DBNull::Value ? L"" : reader["description"]->ToString()
 					);
 				}
@@ -429,8 +429,8 @@ namespace UARMSProject {
 		{
 			txtId->Clear();
 			txtName->Clear();
-			textBox3->Clear(); // Department Code
-			textBox4->Clear(); // Office Location
+			textBox3->Clear();
+			textBox4->Clear();
 			txtDescription->Clear();
 			txtName->Focus();
 		}
@@ -456,7 +456,7 @@ namespace UARMSProject {
 			try
 			{
 				conn = Database::GetConnection();
-				String^ query = "INSERT INTO departments (department_name, department_code, office_location, description) VALUES (@name, @code, @office, @desc)";
+				String^ query = "INSERT INTO departments (departmentName, departmentCode, officeLocation, description) VALUES (@name, @code, @office, @desc)";
 				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 
 				cmd->Parameters->AddWithValue("@name", txtName->Text->Trim());
@@ -473,7 +473,7 @@ namespace UARMSProject {
 			}
 			catch (MySqlException^ ex)
 			{
-				if (ex->Number == 1062) // Duplicate entry for UNIQUE department_code
+				if (ex->Number == 1062)
 				{
 					MessageBox::Show(L"A department with that code already exists.", L"Duplicate Code",
 						MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -506,7 +506,7 @@ namespace UARMSProject {
 			try
 			{
 				conn = Database::GetConnection();
-				String^ query = "UPDATE departments SET department_name = @name, department_code = @code, office_location = @office, description = @desc WHERE department_id = @id";
+				String^ query = "UPDATE departments SET departmentName = @name, departmentCode = @code, officeLocation = @office, description = @desc WHERE departmentID = @id";
 				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 
 				cmd->Parameters->AddWithValue("@name", txtName->Text->Trim());
@@ -515,8 +515,7 @@ namespace UARMSProject {
 				cmd->Parameters->AddWithValue("@desc", txtDescription->Text->Trim());
 				cmd->Parameters->AddWithValue("@id", Int32::Parse(txtId->Text));
 
-				int rowsAffected = cmd->ExecuteNonQuery();
-				if (rowsAffected > 0)
+				if (cmd->ExecuteNonQuery() > 0)
 				{
 					MessageBox::Show(L"Department updated successfully!", L"Updated",
 						MessageBoxButtons::OK, MessageBoxIcon::Information);
@@ -563,7 +562,7 @@ namespace UARMSProject {
 				try
 				{
 					conn = Database::GetConnection();
-					String^ query = "DELETE FROM departments WHERE department_id = @id";
+					String^ query = "DELETE FROM departments WHERE departmentID = @id";
 					MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 					cmd->Parameters->AddWithValue("@id", Int32::Parse(txtId->Text));
 
@@ -604,10 +603,10 @@ namespace UARMSProject {
 				return;
 			}
 
-			String^ query = "SELECT department_id, department_name, department_code, office_location, description "
+			String^ query = "SELECT departmentID, departmentName, departmentCode, officeLocation, description "
 				"FROM departments "
-				"WHERE department_name LIKE @kw OR department_code LIKE @kw OR office_location LIKE @kw "
-				"ORDER BY department_id ASC";
+				"WHERE departmentName LIKE @kw OR departmentCode LIKE @kw OR officeLocation LIKE @kw "
+				"ORDER BY departmentID ASC";
 			LoadDepartmentsQuery(query, "%" + kw + "%");
 		}
 
