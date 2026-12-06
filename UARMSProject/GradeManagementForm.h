@@ -56,8 +56,10 @@ namespace UARMSProject {
 	private: System::Windows::Forms::Label^ label4;
 	private: System::Windows::Forms::TextBox^ txtRegistrationID;
 	private: System::Windows::Forms::Label^ btnSelectRegistration;
+	private: System::Windows::Forms::Button^ btnSelect;
+	private: System::Windows::Forms::Button^ btnCalculateGPA;
 
-	private: System::Windows::Forms::TextBox^ textBox1;
+
 
 
 
@@ -92,14 +94,15 @@ namespace UARMSProject {
 			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->txtRegistrationID = (gcnew System::Windows::Forms::TextBox());
 			this->btnSelectRegistration = (gcnew System::Windows::Forms::Label());
-			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
+			this->btnSelect = (gcnew System::Windows::Forms::Button());
+			this->btnCalculateGPA = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(12, 31);
+			this->label1->Location = System::Drawing::Point(10, 28);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(124, 16);
 			this->label1->TabIndex = 0;
@@ -107,7 +110,7 @@ namespace UARMSProject {
 			// 
 			// txtStudentID
 			// 
-			this->txtStudentID->Location = System::Drawing::Point(159, 28);
+			this->txtStudentID->Location = System::Drawing::Point(159, 22);
 			this->txtStudentID->Name = L"txtStudentID";
 			this->txtStudentID->ReadOnly = true;
 			this->txtStudentID->Size = System::Drawing::Size(288, 22);
@@ -116,7 +119,7 @@ namespace UARMSProject {
 			// btnCourseCode
 			// 
 			this->btnCourseCode->AutoSize = true;
-			this->btnCourseCode->Location = System::Drawing::Point(12, 71);
+			this->btnCourseCode->Location = System::Drawing::Point(14, 65);
 			this->btnCourseCode->Name = L"btnCourseCode";
 			this->btnCourseCode->Size = System::Drawing::Size(85, 16);
 			this->btnCourseCode->TabIndex = 2;
@@ -124,7 +127,7 @@ namespace UARMSProject {
 			// 
 			// txtGradePoints
 			// 
-			this->txtGradePoints->Location = System::Drawing::Point(159, 65);
+			this->txtGradePoints->Location = System::Drawing::Point(159, 59);
 			this->txtGradePoints->Name = L"txtGradePoints";
 			this->txtGradePoints->Size = System::Drawing::Size(288, 22);
 			this->txtGradePoints->TabIndex = 3;
@@ -132,7 +135,7 @@ namespace UARMSProject {
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(12, 109);
+			this->label2->Location = System::Drawing::Point(14, 93);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(43, 16);
 			this->label2->TabIndex = 4;
@@ -140,7 +143,7 @@ namespace UARMSProject {
 			// 
 			// txtScore
 			// 
-			this->txtScore->Location = System::Drawing::Point(159, 106);
+			this->txtScore->Location = System::Drawing::Point(159, 87);
 			this->txtScore->Name = L"txtScore";
 			this->txtScore->Size = System::Drawing::Size(288, 22);
 			this->txtScore->TabIndex = 5;
@@ -148,7 +151,7 @@ namespace UARMSProject {
 			// label3
 			// 
 			this->label3->AutoSize = true;
-			this->label3->Location = System::Drawing::Point(12, 153);
+			this->label3->Location = System::Drawing::Point(14, 123);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(81, 16);
 			this->label3->TabIndex = 6;
@@ -156,7 +159,7 @@ namespace UARMSProject {
 			// 
 			// txtLetterGrade
 			// 
-			this->txtLetterGrade->Location = System::Drawing::Point(159, 153);
+			this->txtLetterGrade->Location = System::Drawing::Point(159, 120);
 			this->txtLetterGrade->Name = L"txtLetterGrade";
 			this->txtLetterGrade->Size = System::Drawing::Size(288, 22);
 			this->txtLetterGrade->TabIndex = 7;
@@ -219,7 +222,7 @@ namespace UARMSProject {
 			// lb4
 			// 
 			this->lb4->AutoSize = true;
-			this->lb4->Location = System::Drawing::Point(12, 197);
+			this->lb4->Location = System::Drawing::Point(14, 159);
 			this->lb4->Name = L"lb4";
 			this->lb4->Size = System::Drawing::Size(96, 16);
 			this->lb4->TabIndex = 14;
@@ -227,7 +230,7 @@ namespace UARMSProject {
 			// 
 			// txtGradeID
 			// 
-			this->txtGradeID->Location = System::Drawing::Point(159, 191);
+			this->txtGradeID->Location = System::Drawing::Point(159, 153);
 			this->txtGradeID->Name = L"txtGradeID";
 			this->txtGradeID->ReadOnly = true;
 			this->txtGradeID->Size = System::Drawing::Size(288, 22);
@@ -236,7 +239,7 @@ namespace UARMSProject {
 			// label4
 			// 
 			this->label4->AutoSize = true;
-			this->label4->Location = System::Drawing::Point(12, 239);
+			this->label4->Location = System::Drawing::Point(14, 191);
 			this->label4->Name = L"label4";
 			this->label4->Size = System::Drawing::Size(95, 16);
 			this->label4->TabIndex = 16;
@@ -244,7 +247,7 @@ namespace UARMSProject {
 			// 
 			// txtRegistrationID
 			// 
-			this->txtRegistrationID->Location = System::Drawing::Point(159, 233);
+			this->txtRegistrationID->Location = System::Drawing::Point(159, 191);
 			this->txtRegistrationID->Name = L"txtRegistrationID";
 			this->txtRegistrationID->ReadOnly = true;
 			this->txtRegistrationID->Size = System::Drawing::Size(288, 22);
@@ -253,27 +256,39 @@ namespace UARMSProject {
 			// btnSelectRegistration
 			// 
 			this->btnSelectRegistration->AutoSize = true;
-			this->btnSelectRegistration->Location = System::Drawing::Point(14, 279);
+			this->btnSelectRegistration->Location = System::Drawing::Point(14, 225);
 			this->btnSelectRegistration->Name = L"btnSelectRegistration";
 			this->btnSelectRegistration->Size = System::Drawing::Size(120, 16);
 			this->btnSelectRegistration->TabIndex = 18;
 			this->btnSelectRegistration->Text = L"Select Registration";
 			this->btnSelectRegistration->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnSelectRegistration_Click);
 			// 
-			// textBox1
+			// btnSelect
 			// 
-			this->textBox1->Location = System::Drawing::Point(159, 273);
-			this->textBox1->Name = L"textBox1";
-			this->textBox1->ReadOnly = true;
-			this->textBox1->Size = System::Drawing::Size(288, 22);
-			this->textBox1->TabIndex = 19;
+			this->btnSelect->Location = System::Drawing::Point(17, 254);
+			this->btnSelect->Name = L"btnSelect";
+			this->btnSelect->Size = System::Drawing::Size(198, 38);
+			this->btnSelect->TabIndex = 20;
+			this->btnSelect->Text = L"Select Registration";
+			this->btnSelect->UseVisualStyleBackColor = true;
+			// 
+			// btnCalculateGPA
+			// 
+			this->btnCalculateGPA->Location = System::Drawing::Point(373, 254);
+			this->btnCalculateGPA->Name = L"btnCalculateGPA";
+			this->btnCalculateGPA->Size = System::Drawing::Size(164, 38);
+			this->btnCalculateGPA->TabIndex = 21;
+			this->btnCalculateGPA->Text = L"Calculate GPA";
+			this->btnCalculateGPA->UseVisualStyleBackColor = true;
+			this->btnCalculateGPA->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnCalculateGPA_Click);
 			// 
 			// GradeManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(882, 553);
-			this->Controls->Add(this->textBox1);
+			this->Controls->Add(this->btnCalculateGPA);
+			this->Controls->Add(this->btnSelect);
 			this->Controls->Add(this->btnSelectRegistration);
 			this->Controls->Add(this->txtRegistrationID);
 			this->Controls->Add(this->label4);
@@ -294,6 +309,7 @@ namespace UARMSProject {
 			this->Controls->Add(this->label1);
 			this->Name = L"GradeManagementForm";
 			this->Text = L"GradeManagement";
+			this->Load += gcnew System::EventHandler(this, &GradeManagementForm::GradeManagementForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
@@ -547,5 +563,72 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 	}
 
 }
+private: System::Void GradeManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
+}
+
+private: System::Void btnCalculateGPA_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	String^ studentID = txtStudentID->Text->Trim();
+
+	if (String::IsNullOrWhiteSpace(studentID))
+	{
+		MessageBox::Show(
+			"Select a student's grade record first.",
+			"GPA Calculation"
+		);
+		return;
+	}
+
+	try
+	{
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
+
+		String^ query =
+			"SELECT "
+			"SUM(g.gradePoints * c.credits) / SUM(c.credits) "
+			"FROM grades g "
+			"INNER JOIN courseRegistrations r "
+			"ON g.registrationID = r.registrationID "
+			"INNER JOIN courses c "
+			"ON r.courseCode = c.courseCode "
+			"WHERE r.studentID = @studentID "
+			"AND g.gradePoints IS NOT NULL "
+			"AND c.credits IS NOT NULL";
+
+		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+		cmd->Parameters->AddWithValue("@studentID", studentID);
+
+		Object^ result = cmd->ExecuteScalar();
+
+		conn->Close();
+
+		if (result == nullptr || result == DBNull::Value)
+		{
+			MessageBox::Show(
+				"This student has no graded course registrations.",
+				"GPA Calculation"
+			);
+			return;
+		}
+
+		Decimal gpa = Convert::ToDecimal(result);
+
+		MessageBox::Show(
+			"Student ID: " + studentID +
+			"\nGPA: " + gpa.ToString("F2"),
+			"GPA Result"
+		);
+	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show(
+			"Error calculating GPA: " + ex->Message,
+			"Database Error"
+		);
+	}
+}
+
 };
 	}

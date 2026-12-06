@@ -92,8 +92,17 @@
     <ClInclude Include="Person.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+	 <ClInclude Include="GradeManagementForm.h">
+	   <Filter>Header Files</Filter>
+	  </ClInclude>
     <ClInclude Include="MainDashboardForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+	<ClInclude Include="RegistrationSelectionForm.h">
+	  <Filter>Header Files</Filter>
+	</ClInclude>
+	<ClInclude Include="FacultyManagementForm.h">
+	  <Filter>Header Files</Filter>
+	</ClInclude>
   </ItemGroup>
 </Project>
