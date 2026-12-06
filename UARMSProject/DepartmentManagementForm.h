@@ -1,6 +1,5 @@
 #pragma once
-#include "Department.h"
-#include <msclr/marshal_cppstd.h>
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -10,7 +9,7 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
-	using namespace msclr::interop;
+	using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for DepartmentManagementForm
@@ -380,21 +379,49 @@ namespace UARMSProject {
 	private:
 		void SetupForm()
 		{
-			RefreshGrid(Department::getAllDepartments());
+			LoadAllDepartments();
 		}
 
-		void RefreshGrid(const std::vector<Department>& list)
+		void LoadAllDepartments()
+		{
+			LoadDepartmentsQuery("SELECT departmentID, departmentName, departmentCode, officeLocation, description FROM departments ORDER BY departmentID ASC", nullptr);
+		}
+
+		void LoadDepartmentsQuery(String^ query, String^ searchPattern)
 		{
 			dgvDepartments->Rows->Clear();
-			for (const auto& d : list)
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				dgvDepartments->Rows->Add(
-					d.getDepartmentID().ToString(),
-					marshal_as<String^>(d.getDepartmentName()),
-					marshal_as<String^>(d.getDepartmentCode()),
-					marshal_as<String^>(d.getOfficeLocation()),
-					marshal_as<String^>(d.getDescription())
-				);
+				conn = Database::GetConnection();
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				if (searchPattern != nullptr)
+				{
+					cmd->Parameters->AddWithValue("@kw", searchPattern);
+				}
+
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+				while (reader->Read())
+				{
+					dgvDepartments->Rows->Add(
+						reader["departmentID"]->ToString(),
+						reader["departmentName"]->ToString(),
+						reader["departmentCode"]->ToString(),
+						reader["officeLocation"]->ToString(),
+						reader["description"] == DBNull::Value ? L"" : reader["description"]->ToString()
+					);
+				}
+				reader->Close();
+			}
+			catch (Exception^ ex)
+			{
+				MessageBox::Show(L"Database Load Error: " + ex->Message, L"Database Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -402,8 +429,8 @@ namespace UARMSProject {
 		{
 			txtId->Clear();
 			txtName->Clear();
-			textBox3->Clear(); // Department Code
-			textBox4->Clear(); // Office Location
+			textBox3->Clear();
+			textBox4->Clear();
 			txtDescription->Clear();
 			txtName->Focus();
 		}
@@ -425,23 +452,42 @@ namespace UARMSProject {
 		{
 			if (!ValidateInputs()) return;
 
-			Department newDept;
-			newDept.setDepartmentName(marshal_as<std::string>(txtName->Text->Trim()));
-			newDept.setDepartmentCode(marshal_as<std::string>(textBox3->Text->Trim()->ToUpper()));
-			newDept.setOfficeLocation(marshal_as<std::string>(textBox4->Text->Trim()));
-			newDept.setDescription(marshal_as<std::string>(txtDescription->Text->Trim()));
-
-			if (Department::addDepartment(newDept))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"Department added successfully!", L"Success",
+				conn = Database::GetConnection();
+				String^ query = "INSERT INTO departments (departmentName, departmentCode, officeLocation, description) VALUES (@name, @code, @office, @desc)";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+				cmd->Parameters->AddWithValue("@name", txtName->Text->Trim());
+				cmd->Parameters->AddWithValue("@code", textBox3->Text->Trim()->ToUpper());
+				cmd->Parameters->AddWithValue("@office", textBox4->Text->Trim());
+				cmd->Parameters->AddWithValue("@desc", txtDescription->Text->Trim());
+
+				cmd->ExecuteNonQuery();
+
+				MessageBox::Show(L"Department added to database successfully!", L"Success",
 					MessageBoxButtons::OK, MessageBoxIcon::Information);
 				ClearFields();
-				RefreshGrid(Department::getAllDepartments());
+				LoadAllDepartments();
 			}
-			else
+			catch (MySqlException^ ex)
 			{
-				MessageBox::Show(L"A department with that code already exists.", L"Duplicate Code",
-					MessageBoxButtons::OK, MessageBoxIcon::Error);
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"A department with that code already exists.", L"Duplicate Code",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -456,19 +502,44 @@ namespace UARMSProject {
 
 			if (!ValidateInputs()) return;
 
-			Department updated;
-			updated.setDepartmentID(Int32::Parse(txtId->Text));
-			updated.setDepartmentName(marshal_as<std::string>(txtName->Text->Trim()));
-			updated.setDepartmentCode(marshal_as<std::string>(textBox3->Text->Trim()->ToUpper()));
-			updated.setOfficeLocation(marshal_as<std::string>(textBox4->Text->Trim()));
-			updated.setDescription(marshal_as<std::string>(txtDescription->Text->Trim()));
-
-			if (Department::updateDepartment(updated))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"Department updated successfully!", L"Updated",
-					MessageBoxButtons::OK, MessageBoxIcon::Information);
-				ClearFields();
-				RefreshGrid(Department::getAllDepartments());
+				conn = Database::GetConnection();
+				String^ query = "UPDATE departments SET departmentName = @name, departmentCode = @code, officeLocation = @office, description = @desc WHERE departmentID = @id";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+				cmd->Parameters->AddWithValue("@name", txtName->Text->Trim());
+				cmd->Parameters->AddWithValue("@code", textBox3->Text->Trim()->ToUpper());
+				cmd->Parameters->AddWithValue("@office", textBox4->Text->Trim());
+				cmd->Parameters->AddWithValue("@desc", txtDescription->Text->Trim());
+				cmd->Parameters->AddWithValue("@id", Int32::Parse(txtId->Text));
+
+				if (cmd->ExecuteNonQuery() > 0)
+				{
+					MessageBox::Show(L"Department updated successfully!", L"Updated",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					LoadAllDepartments();
+				}
+			}
+			catch (MySqlException^ ex)
+			{
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"Another department already uses that code.", L"Duplicate Code",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -487,13 +558,31 @@ namespace UARMSProject {
 
 			if (confirm == System::Windows::Forms::DialogResult::Yes)
 			{
-				int id = Int32::Parse(txtId->Text);
-				if (Department::deleteDepartment(id))
+				MySqlConnection^ conn = nullptr;
+				try
 				{
-					MessageBox::Show(L"Department deleted.", L"Deleted",
-						MessageBoxButtons::OK, MessageBoxIcon::Information);
-					ClearFields();
-					RefreshGrid(Department::getAllDepartments());
+					conn = Database::GetConnection();
+					String^ query = "DELETE FROM departments WHERE departmentID = @id";
+					MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+					cmd->Parameters->AddWithValue("@id", Int32::Parse(txtId->Text));
+
+					if (cmd->ExecuteNonQuery() > 0)
+					{
+						MessageBox::Show(L"Department deleted from database.", L"Deleted",
+							MessageBoxButtons::OK, MessageBoxIcon::Information);
+						ClearFields();
+						LoadAllDepartments();
+					}
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(L"Delete Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				finally
+				{
+					if (conn != nullptr && conn->State == ConnectionState::Open)
+						conn->Close();
 				}
 			}
 		}
@@ -502,13 +591,23 @@ namespace UARMSProject {
 		{
 			ClearFields();
 			txtSearch->Clear();
-			RefreshGrid(Department::getAllDepartments());
+			LoadAllDepartments();
 		}
 
 		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
-			RefreshGrid(Department::searchDepartments(keyword));
+			String^ kw = txtSearch->Text->Trim();
+			if (String::IsNullOrWhiteSpace(kw))
+			{
+				LoadAllDepartments();
+				return;
+			}
+
+			String^ query = "SELECT departmentID, departmentName, departmentCode, officeLocation, description "
+				"FROM departments "
+				"WHERE departmentName LIKE @kw OR departmentCode LIKE @kw OR officeLocation LIKE @kw "
+				"ORDER BY departmentID ASC";
+			LoadDepartmentsQuery(query, "%" + kw + "%");
 		}
 
 		System::Void dgvDepartments_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)

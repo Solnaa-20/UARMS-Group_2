@@ -1,5 +1,4 @@
 #include "LoginForm.h"
-#include "FacultyManagementForm.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
@@ -10,8 +9,8 @@ int main(cli::array<String^>^ args)
     Application::EnableVisualStyles();
     Application::SetCompatibleTextRenderingDefault(false);
 
-    UARMSProject::LoginForm loginForm;
-    Application::Run(%loginForm);
+    UARMSProject::LoginForm^ loginForm = gcnew UARMSProject::LoginForm();
+    Application::Run(loginForm);
 
     return 0;
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include <msclr/marshal_cppstd.h>
 
 using namespace System;
 using namespace MySqlConnector;
@@ -13,7 +14,9 @@ namespace UARMSProject
 
         static MySqlConnection^ GetConnection()
         {
-            return gcnew MySqlConnection(connectionString);
+            MySqlConnection^ conn = gcnew MySqlConnection(connectionString);
+            conn->Open();
+            return conn;
         }
     };
 }
