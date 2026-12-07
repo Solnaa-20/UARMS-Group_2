@@ -207,6 +207,7 @@ namespace UARMSProject {
 			this->dgvFaculty->RowTemplate->Height = 24;
 			this->dgvFaculty->Size = System::Drawing::Size(670, 150);
 			this->dgvFaculty->TabIndex = 11;
+			this->dgvFaculty->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &FacultyManagementForm::dgvFaculty_CellContentClick);
 			// 
 			// panel1
 			// 
@@ -458,5 +459,17 @@ private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e
 	GradeManagementForm^ gradeForm = gcnew GradeManagementForm();
 	gradeForm->Show();
 }
-};
+private: System::Void dgvFaculty_CellContentClick(
+	System::Object^ sender,
+	System::Windows::Forms::DataGridViewCellEventArgs^ e)
+{
+	if (e->RowIndex < 0)
+		return;
+
+	DataGridViewRow^ row = dgvFaculty->Rows[e->RowIndex];
+
+	txtFacultyID->Text = row->Cells["facultyID"]->Value->ToString();
+	txtPersonID->Text = row->Cells["personID"]->Value->ToString();
+	txtDepartmentID->Text = row->Cells["departmentID"]->Value->ToString();
+}};
 }

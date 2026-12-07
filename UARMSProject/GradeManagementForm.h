@@ -58,6 +58,7 @@ namespace UARMSProject {
 	private: System::Windows::Forms::Label^ btnSelectRegistration;
 	private: System::Windows::Forms::Button^ btnSelect;
 	private: System::Windows::Forms::Button^ btnCalculateGPA;
+	private: System::Windows::Forms::TextBox^ textBox1;
 
 
 
@@ -96,6 +97,7 @@ namespace UARMSProject {
 			this->btnSelectRegistration = (gcnew System::Windows::Forms::Label());
 			this->btnSelect = (gcnew System::Windows::Forms::Button());
 			this->btnCalculateGPA = (gcnew System::Windows::Forms::Button());
+			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -166,9 +168,9 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			this->btnAdd->Location = System::Drawing::Point(15, 298);
+			this->btnAdd->Location = System::Drawing::Point(635, 28);
 			this->btnAdd->Name = L"btnAdd";
-			this->btnAdd->Size = System::Drawing::Size(108, 35);
+			this->btnAdd->Size = System::Drawing::Size(150, 40);
 			this->btnAdd->TabIndex = 8;
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = true;
@@ -176,9 +178,9 @@ namespace UARMSProject {
 			// 
 			// btnView
 			// 
-			this->btnView->Location = System::Drawing::Point(147, 298);
+			this->btnView->Location = System::Drawing::Point(635, 93);
 			this->btnView->Name = L"btnView";
-			this->btnView->Size = System::Drawing::Size(108, 35);
+			this->btnView->Size = System::Drawing::Size(150, 37);
 			this->btnView->TabIndex = 9;
 			this->btnView->Text = L"View";
 			this->btnView->UseVisualStyleBackColor = true;
@@ -186,9 +188,9 @@ namespace UARMSProject {
 			// 
 			// btnUpdate
 			// 
-			this->btnUpdate->Location = System::Drawing::Point(292, 298);
+			this->btnUpdate->Location = System::Drawing::Point(635, 159);
 			this->btnUpdate->Name = L"btnUpdate";
-			this->btnUpdate->Size = System::Drawing::Size(108, 35);
+			this->btnUpdate->Size = System::Drawing::Size(150, 34);
 			this->btnUpdate->TabIndex = 11;
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = true;
@@ -196,9 +198,9 @@ namespace UARMSProject {
 			// 
 			// btnDelete
 			// 
-			this->btnDelete->Location = System::Drawing::Point(429, 298);
+			this->btnDelete->Location = System::Drawing::Point(635, 225);
 			this->btnDelete->Name = L"btnDelete";
-			this->btnDelete->Size = System::Drawing::Size(108, 35);
+			this->btnDelete->Size = System::Drawing::Size(150, 37);
 			this->btnDelete->TabIndex = 12;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = true;
@@ -215,7 +217,7 @@ namespace UARMSProject {
 			this->dgvGrades->RowHeadersWidth = 51;
 			this->dgvGrades->RowTemplate->Height = 24;
 			this->dgvGrades->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvGrades->Size = System::Drawing::Size(571, 150);
+			this->dgvGrades->Size = System::Drawing::Size(758, 150);
 			this->dgvGrades->TabIndex = 13;
 			this->dgvGrades->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &GradeManagementForm::dgvGrades_CellClick);
 			// 
@@ -258,35 +260,46 @@ namespace UARMSProject {
 			this->btnSelectRegistration->AutoSize = true;
 			this->btnSelectRegistration->Location = System::Drawing::Point(14, 225);
 			this->btnSelectRegistration->Name = L"btnSelectRegistration";
-			this->btnSelectRegistration->Size = System::Drawing::Size(120, 16);
+			this->btnSelectRegistration->Size = System::Drawing::Size(68, 16);
 			this->btnSelectRegistration->TabIndex = 18;
-			this->btnSelectRegistration->Text = L"Select Registration";
+			this->btnSelectRegistration->Text = L"Student ID";
 			this->btnSelectRegistration->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnSelectRegistration_Click);
 			// 
 			// btnSelect
 			// 
-			this->btnSelect->Location = System::Drawing::Point(17, 254);
+			this->btnSelect->BackColor = System::Drawing::Color::SlateBlue;
+			this->btnSelect->Location = System::Drawing::Point(34, 282);
 			this->btnSelect->Name = L"btnSelect";
 			this->btnSelect->Size = System::Drawing::Size(198, 38);
 			this->btnSelect->TabIndex = 20;
 			this->btnSelect->Text = L"Select Registration";
-			this->btnSelect->UseVisualStyleBackColor = true;
+			this->btnSelect->UseVisualStyleBackColor = false;
 			// 
 			// btnCalculateGPA
 			// 
-			this->btnCalculateGPA->Location = System::Drawing::Point(373, 254);
+			this->btnCalculateGPA->BackColor = System::Drawing::Color::Green;
+			this->btnCalculateGPA->Location = System::Drawing::Point(377, 282);
 			this->btnCalculateGPA->Name = L"btnCalculateGPA";
-			this->btnCalculateGPA->Size = System::Drawing::Size(164, 38);
+			this->btnCalculateGPA->Size = System::Drawing::Size(221, 38);
 			this->btnCalculateGPA->TabIndex = 21;
 			this->btnCalculateGPA->Text = L"Calculate GPA";
-			this->btnCalculateGPA->UseVisualStyleBackColor = true;
+			this->btnCalculateGPA->UseVisualStyleBackColor = false;
 			this->btnCalculateGPA->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnCalculateGPA_Click);
+			// 
+			// textBox1
+			// 
+			this->textBox1->Location = System::Drawing::Point(159, 219);
+			this->textBox1->Name = L"textBox1";
+			this->textBox1->ReadOnly = true;
+			this->textBox1->Size = System::Drawing::Size(288, 22);
+			this->textBox1->TabIndex = 22;
 			// 
 			// GradeManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(882, 553);
+			this->Controls->Add(this->textBox1);
 			this->Controls->Add(this->btnCalculateGPA);
 			this->Controls->Add(this->btnSelect);
 			this->Controls->Add(this->btnSelectRegistration);

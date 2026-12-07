@@ -64,7 +64,7 @@ namespace UARMSProject {
 			// 
 			this->dgvRegistration->AllowUserToAddRows = false;
 			this->dgvRegistration->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvRegistration->Location = System::Drawing::Point(12, 107);
+			this->dgvRegistration->Location = System::Drawing::Point(12, 98);
 			this->dgvRegistration->MultiSelect = false;
 			this->dgvRegistration->Name = L"dgvRegistration";
 			this->dgvRegistration->ReadOnly = true;
@@ -78,7 +78,7 @@ namespace UARMSProject {
 			// 
 			this->btnSelect->Location = System::Drawing::Point(12, 47);
 			this->btnSelect->Name = L"btnSelect";
-			this->btnSelect->Size = System::Drawing::Size(75, 23);
+			this->btnSelect->Size = System::Drawing::Size(137, 28);
 			this->btnSelect->TabIndex = 1;
 			this->btnSelect->Text = L"Select";
 			this->btnSelect->UseVisualStyleBackColor = true;

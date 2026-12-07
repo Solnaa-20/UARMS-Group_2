@@ -294,6 +294,7 @@ namespace UARMSProject {
 			this->Controls->Add(this->label1);
 			this->Name = L"GradeManagementForm";
 			this->Text = L"GradeManagement";
+			this->Load += gcnew System::EventHandler(this, &GradeManagementForm::GradeManagementForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
@@ -549,6 +550,8 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 		MessageBox::Show("Error deleting grade: " + ex->Message);
 	}
 
+}
+private: System::Void GradeManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 	}
