@@ -1,4 +1,5 @@
 #pragma once
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -8,6 +9,7 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for StudentManagementForm
@@ -599,7 +601,9 @@ namespace UARMSProject {
 #pragma endregion
 
 
+
 	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e) {
+
 		if (String::IsNullOrWhiteSpace(txtFullName->Text) ||
 			String::IsNullOrWhiteSpace(txtEmail->Text) ||
 			String::IsNullOrWhiteSpace(txtPhone->Text) ||
@@ -607,35 +611,155 @@ namespace UARMSProject {
 			cmbProgramme->SelectedIndex == -1 ||
 			cmbAcademicStatus->SelectedIndex == -1)
 		{
-			MessageBox::Show("Please complete all required fields.", "Missing Information");
+			MessageBox::Show("Please complete all required fields.",
+				"Missing Information");
 			return;
 		}
 
 		int admissionYear;
+
 		if (!Int32::TryParse(txtAdmissionYear->Text, admissionYear))
 		{
-			MessageBox::Show("Admission year must be a number.", "Invalid Admission Year");
+			MessageBox::Show("Admission year must be a number.",
+				"Invalid Admission Year");
 			return;
 		}
 
-		DataRow^ newRow = studentsTable->NewRow();
+		MySqlConnection^ connection = Database::GetConnection();
+		MySqlTransaction^ transaction = nullptr;
 
-		newRow["StudentID"] = txtStudentID->Text;
-		newRow["FullName"] = txtFullName->Text;
-		newRow["Email"] = txtEmail->Text;
-		newRow["Phone"] = txtPhone->Text;
-		newRow["Address"] = txtAddress->Text;
-		newRow["DateOfBirth"] = dtpDateOfBirth->Value.ToShortDateString();
-		newRow["Programme"] = cmbProgramme->SelectedItem->ToString();
-		newRow["AdmissionYear"] = admissionYear.ToString();
-		newRow["AcademicStatus"] = cmbAcademicStatus->SelectedItem->ToString();
+		try
+		{
+			connection->Open();
+			transaction = connection->BeginTransaction();
 
-		studentsTable->Rows->Add(newRow);
-		nextStudentNumber++;
-		txtStudentID->Text = "ASH" + nextStudentNumber.ToString("D3");
+			int programmeID;
 
-		MessageBox::Show("Student record added successfully!", "Success");
+			String^ programmeName = cmbProgramme->SelectedItem->ToString();
+
+			MySqlCommand^ programmeCommand =
+				gcnew MySqlCommand(
+					"SELECT programmeID FROM programmes WHERE programmeName = @name",
+					connection);
+
+			programmeCommand->Transaction = transaction;
+			programmeCommand->Parameters->AddWithValue("@name", programmeName);
+
+			Object^ programmeResult = programmeCommand->ExecuteScalar();
+
+			if (programmeResult == nullptr ||
+				programmeResult == DBNull::Value)
+			{
+				throw gcnew Exception("Selected programme was not found in the database.");
+			}
+
+			programmeID = Convert::ToInt32(programmeResult);
+
+			MySqlCommand^ personCommand =
+				gcnew MySqlCommand(
+					"INSERT INTO persons "
+					"(fullName, email, phoneNo, address, dateOfBirth) "
+					"VALUES "
+					"(@fullName, @email, @phone, @address, @dob)",
+					connection);
+
+			personCommand->Transaction = transaction;
+
+			personCommand->Parameters->AddWithValue(
+				"@fullName", txtFullName->Text);
+
+			personCommand->Parameters->AddWithValue(
+				"@email", txtEmail->Text);
+
+			personCommand->Parameters->AddWithValue(
+				"@phone", txtPhone->Text);
+
+			personCommand->Parameters->AddWithValue(
+				"@address", txtAddress->Text);
+
+			personCommand->Parameters->AddWithValue(
+				"@dob", dtpDateOfBirth->Value.ToString("yyyy-MM-dd"));
+
+			personCommand->ExecuteNonQuery();
+
+			MySqlCommand^ idCommand =
+				gcnew MySqlCommand(
+					"SELECT LAST_INSERT_ID()",
+					connection);
+
+			idCommand->Transaction = transaction;
+
+			int personID = Convert::ToInt32(idCommand->ExecuteScalar());
+
+			MySqlCommand^ studentCommand =
+				gcnew MySqlCommand(
+					"INSERT INTO students "
+					"(studentID, personID, programmeID, admissionYear, academicStatus) "
+					"VALUES "
+					"(@studentID, @personID, @programmeID, @year, @status)",
+					connection);
+
+			studentCommand->Transaction = transaction;
+
+			studentCommand->Parameters->AddWithValue("@studentID", txtStudentID->Text);
+
+			studentCommand->Parameters->AddWithValue("@personID", personID);
+
+			studentCommand->Parameters->AddWithValue("@programmeID", programmeID);
+
+			studentCommand->Parameters->AddWithValue("@year", admissionYear);
+
+			studentCommand->Parameters->AddWithValue("@status", cmbAcademicStatus->SelectedItem->ToString());
+
+			studentCommand->ExecuteNonQuery();
+
+			transaction->Commit();
+
+			DataRow^ newRow = studentsTable->NewRow();
+
+			newRow["StudentID"] = txtStudentID->Text;
+			newRow["FullName"] = txtFullName->Text;
+			newRow["Email"] = txtEmail->Text;
+			newRow["Phone"] = txtPhone->Text;
+			newRow["Address"] = txtAddress->Text;
+			newRow["DateOfBirth"] =
+				dtpDateOfBirth->Value.ToString("yyyy-MM-dd");
+			newRow["Programme"] = programmeName;
+			newRow["AdmissionYear"] = admissionYear.ToString();
+			newRow["AcademicStatus"] =
+				cmbAcademicStatus->SelectedItem->ToString();
+
+			studentsTable->Rows->Add(newRow);
+
+			nextStudentNumber++;
+
+			txtStudentID->Text = "ASH" + nextStudentNumber.ToString("D3");
+
+			MessageBox::Show(
+				"Student record saved to the database successfully!",
+				"Success");
+		}
+		catch (Exception^ ex)
+		{
+			if (transaction != nullptr)
+			{
+				transaction->Rollback();
+			}
+
+			MessageBox::Show(
+				"Could not save student:\n" + ex->Message,
+				"Database Error");
+		}
+		finally
+		{
+			if (connection->State == System::Data::ConnectionState::Open)
+			{
+				connection->Close();
+			}
+		}
 	}
+
+
 
 
 	private: System::Void btnUpdate_Click(
@@ -647,54 +771,227 @@ namespace UARMSProject {
 			MessageBox::Show(
 				"Please select a student record to update.",
 				"No Student Selected");
+			return;
+		}
 
+		if (cmbProgramme->SelectedIndex == -1 ||
+			cmbAcademicStatus->SelectedIndex == -1)
+		{
+			MessageBox::Show(
+				"Please select a programme and academic status.",
+				"Missing Information");
+			return;
+		}
+
+		int admissionYear;
+
+		if (!Int32::TryParse(txtAdmissionYear->Text, admissionYear))
+		{
+			MessageBox::Show(
+				"Admission year must be a number.",
+				"Invalid Admission Year");
 			return;
 		}
 
 		int rowIndex = dgvStudents->SelectedRows[0]->Index;
-
-		// Get the selected record as a DataRow
 		DataRow^ selectedRow = studentsTable->Rows[rowIndex];
 
-		// Update the student's information
-		selectedRow["FullName"] = txtFullName->Text;
-		selectedRow["Email"] = txtEmail->Text;
-		selectedRow["Phone"] = txtPhone->Text;
-		selectedRow["Address"] = txtAddress->Text;
+		String^ studentID = selectedRow["StudentID"]->ToString();
+		String^ programmeName = cmbProgramme->SelectedItem->ToString();
 
-		selectedRow["DateOfBirth"] =
-			dtpDateOfBirth->Value.ToShortDateString();
+		MySqlConnection^ connection = Database::GetConnection();
 
-		selectedRow["Programme"] =
-			cmbProgramme->SelectedItem->ToString();
+		try
+		{
+			connection->Open();
 
-		selectedRow["AdmissionYear"] = txtAdmissionYear->Text;
+			MySqlTransaction^ transaction = connection->BeginTransaction();
 
-		selectedRow["AcademicStatus"] =
-			cmbAcademicStatus->SelectedItem->ToString();
+			try
+			{
+				MySqlCommand^ programmeCommand =
+					gcnew MySqlCommand(
+						"SELECT programmeID FROM programmes WHERE programmeName = @name",
+						connection);
 
-		MessageBox::Show(
-			"Student record updated successfully!",
-			"Success");
+				programmeCommand->Transaction = transaction;
+				programmeCommand->Parameters->AddWithValue(
+					"@name", programmeName);
+
+				Object^ programmeResult = programmeCommand->ExecuteScalar();
+
+				if (programmeResult == nullptr ||
+					programmeResult == DBNull::Value)
+				{
+					throw gcnew Exception(
+						"Selected programme was not found in the database.");
+				}
+
+				int programmeID = Convert::ToInt32(programmeResult);
+
+				MySqlCommand^ personCommand =
+					gcnew MySqlCommand(
+						"UPDATE persons SET "
+						"fullName = @fullName, "
+						"email = @email, "
+						"phoneNo = @phone, "
+						"address = @address, "
+						"dateOfBirth = @dob "
+						"WHERE personID = "
+						"(SELECT personID FROM students WHERE studentID = @studentID)",
+						connection);
+
+				personCommand->Transaction = transaction;
+
+				personCommand->Parameters->AddWithValue(
+					"@fullName", txtFullName->Text);
+				personCommand->Parameters->AddWithValue(
+					"@email", txtEmail->Text);
+				personCommand->Parameters->AddWithValue(
+					"@phone", txtPhone->Text);
+				personCommand->Parameters->AddWithValue(
+					"@address", txtAddress->Text);
+				personCommand->Parameters->AddWithValue(
+					"@dob", dtpDateOfBirth->Value.ToString("yyyy-MM-dd"));
+				personCommand->Parameters->AddWithValue(
+					"@studentID", studentID);
+
+				personCommand->ExecuteNonQuery();
+
+				MySqlCommand^ studentCommand =
+					gcnew MySqlCommand(
+						"UPDATE students SET "
+						"programmeID = @programmeID, "
+						"admissionYear = @year, "
+						"academicStatus = @status "
+						"WHERE studentID = @studentID",
+						connection);
+
+				studentCommand->Transaction = transaction;
+
+				studentCommand->Parameters->AddWithValue(
+					"@programmeID", programmeID);
+				studentCommand->Parameters->AddWithValue(
+					"@year", admissionYear);
+				studentCommand->Parameters->AddWithValue(
+					"@status", cmbAcademicStatus->SelectedItem->ToString());
+				studentCommand->Parameters->AddWithValue(
+					"@studentID", studentID);
+
+				studentCommand->ExecuteNonQuery();
+
+				transaction->Commit();
+			}
+			catch (Exception^)
+			{
+				transaction->Rollback();
+				throw;
+			}
+
+			selectedRow["FullName"] = txtFullName->Text;
+			selectedRow["Email"] = txtEmail->Text;
+			selectedRow["Phone"] = txtPhone->Text;
+			selectedRow["Address"] = txtAddress->Text;
+			selectedRow["DateOfBirth"] =dtpDateOfBirth->Value.ToString("yyyy-MM-dd");
+			selectedRow["Programme"] = programmeName;
+			selectedRow["AdmissionYear"] = admissionYear.ToString();
+			selectedRow["AcademicStatus"] =
+				cmbAcademicStatus->SelectedItem->ToString();
+
+			MessageBox::Show(
+				"Student record updated successfully!",
+				"Success");
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show(
+				"Could not update student:\n" + ex->Message,
+				"Database Error");
+		}
+		finally
+		{
+			connection->Close();
+		}
 	}
 
+
 	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+
 		if (dgvStudents->SelectedRows->Count == 0)
 		{
-			MessageBox::Show("Please select a student record to delete.", "No Student Selected");
+			MessageBox::Show(
+				"Please select a student record to delete.",
+				"No Student Selected");
 			return;
 		}
 
-		// Ask for confirmation
-		// Ask for confirmation
-		if (MessageBox::Show("Are you sure you want to delete this student?", "Confirm Delete",
-			MessageBoxButtons::YesNo, MessageBoxIcon::Warning) == System::Windows::Forms::DialogResult::Yes)
+		if (MessageBox::Show(
+			"Are you sure you want to delete this student?",
+			"Confirm Delete",
+			MessageBoxButtons::YesNo,
+			MessageBoxIcon::Warning) != System::Windows::Forms::DialogResult::Yes)
 		{
-			int rowIndex = dgvStudents->SelectedRows[0]->Index;
-			studentsTable->Rows->RemoveAt(rowIndex);
-			MessageBox::Show("Student record deleted successfully!", "Success");
+			return;
+		}
+
+		int rowIndex = dgvStudents->SelectedRows[0]->Index;
+		DataRow^ selectedRow = studentsTable->Rows[rowIndex];
+
+		String^ studentID = selectedRow["StudentID"]->ToString();
+
+		MySqlConnection^ connection = Database::GetConnection();
+
+		try
+		{
+			connection->Open();
+
+			MySqlTransaction^ transaction = connection->BeginTransaction();
+
+			try
+			{
+				MySqlCommand^ personCommand =
+					gcnew MySqlCommand(
+						"DELETE FROM persons WHERE personID = (SELECT personID FROM students WHERE studentID = @studentID)",
+						connection);
+
+				personCommand->Transaction = transaction;
+				personCommand->Parameters->AddWithValue(
+					"@studentID", studentID);
+
+				MySqlCommand^ studentCommand =
+					gcnew MySqlCommand(
+						"DELETE FROM students WHERE studentID = @studentID",
+						connection);
+
+				studentCommand->Transaction = transaction;
+				studentCommand->Parameters->AddWithValue("@studentID", studentID);
+
+				studentCommand->ExecuteNonQuery();
+				personCommand->ExecuteNonQuery();
+
+				transaction->Commit();
+			}
+			catch (Exception^)
+			{
+				transaction->Rollback();
+				throw;
+			}
+
+			studentsTable->Rows->Remove(selectedRow);
+
+			MessageBox::Show("Student record deleted successfully!","Success");
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show("Could not delete student:\n" + ex->Message,"Database Error");
+		}
+		finally
+		{
+			connection->Close();
 		}
 	}
+
+
 
 	private: System::Void btnClear_Click(
 		System::Object^ sender,
@@ -713,23 +1010,19 @@ namespace UARMSProject {
 
 		dgvStudents->ClearSelection();
 
-		// Show the next available student ID
-		txtStudentID->Text =
-			"ASH" + nextStudentNumber.ToString("D3");
+		txtStudentID->Text = "ASH" + nextStudentNumber.ToString("D3");
 	}
+
 
 	private: System::Void dgvStudents_CellContentClick(
 		System::Object^ sender,
 		System::Windows::Forms::DataGridViewCellEventArgs^ e)
 	{
-		// Ignore header clicks
 		if (e->RowIndex < 0)
 			return;
 
-		// Get the selected student's record
 		DataRow^ selectedRow = studentsTable->Rows[e->RowIndex];
 
-		// Fill the form with the selected student's details
 		txtStudentID->Text = selectedRow["StudentID"]->ToString();
 		txtFullName->Text = selectedRow["FullName"]->ToString();
 		txtEmail->Text = selectedRow["Email"]->ToString();
@@ -748,6 +1041,7 @@ namespace UARMSProject {
 		cmbAcademicStatus->SelectedItem =
 			selectedRow["AcademicStatus"]->ToString();
 	}
+
 	private: System::Void StudentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
 	};

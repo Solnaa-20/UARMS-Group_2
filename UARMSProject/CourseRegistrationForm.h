@@ -202,6 +202,26 @@ namespace UARMSProject {
 			this->colCourseName->Name = L"colCourseName";
 			this->colCourseName->ReadOnly = true;
 			// 
+			// colSelect
+			// 
+			this->colSelect->HeaderText = L"Select";
+			this->colSelect->MinimumWidth = 8;
+			this->colSelect->Name = L"colSelect";
+			// 
+			// colCourseCode
+			// 
+			this->colCourseCode->HeaderText = L"Course Code";
+			this->colCourseCode->MinimumWidth = 8;
+			this->colCourseCode->Name = L"colCourseCode";
+			this->colCourseCode->ReadOnly = true;
+			// 
+			// colCourseName
+			// 
+			this->colCourseName->HeaderText = L"Course Name";
+			this->colCourseName->MinimumWidth = 8;
+			this->colCourseName->Name = L"colCourseName";
+			this->colCourseName->ReadOnly = true;
+			// 
 			// colCredits
 			// 
 			this->colCredits->HeaderText = L"Credits";
