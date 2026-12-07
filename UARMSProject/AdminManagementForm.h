@@ -1,6 +1,7 @@
 #pragma once
-#include "Admin.h"
 #include <msclr/marshal_cppstd.h>
+#include "Admin.h"
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -11,6 +12,7 @@ namespace UARMSProject {
 	using namespace System::Data;
 	using namespace System::Drawing;
 	using namespace msclr::interop;
+	using namespace MySql::Data::MySqlClient;
 
 	public ref class AdminManagementForm : public System::Windows::Forms::Form
 	{
@@ -76,69 +78,61 @@ namespace UARMSProject {
 			this->txtSearch = (gcnew System::Windows::Forms::TextBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->BeginInit();
 			this->SuspendLayout();
-			// 
+
 			// label1
-			// 
 			this->label1->AutoSize = true;
 			this->label1->Location = System::Drawing::Point(34, 101);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(61, 16);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Admin ID";
-			// 
+
 			// label2
-			// 
 			this->label2->AutoSize = true;
 			this->label2->Location = System::Drawing::Point(312, 167);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(67, 16);
 			this->label2->TabIndex = 1;
 			this->label2->Text = L"Password";
-			// 
+
 			// label3
-			// 
 			this->label3->AutoSize = true;
 			this->label3->Location = System::Drawing::Point(312, 101);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(70, 16);
 			this->label3->TabIndex = 2;
 			this->label3->Text = L"Username";
-			// 
+
 			// label4
-			// 
 			this->label4->AutoSize = true;
 			this->label4->Location = System::Drawing::Point(34, 167);
 			this->label4->Name = L"label4";
 			this->label4->Size = System::Drawing::Size(70, 16);
 			this->label4->TabIndex = 3;
-			this->label4->Text = L"Staff Email";
-			// 
+			this->label4->Text = L"Person ID";
+
 			// txtUsername
-			// 
 			this->txtUsername->Location = System::Drawing::Point(398, 101);
 			this->txtUsername->Name = L"txtUsername";
 			this->txtUsername->Size = System::Drawing::Size(121, 22);
 			this->txtUsername->TabIndex = 5;
-			// 
+
 			// txtID
-			// 
 			this->txtID->BackColor = System::Drawing::Color::White;
 			this->txtID->Location = System::Drawing::Point(133, 101);
 			this->txtID->Name = L"txtID";
 			this->txtID->ReadOnly = true;
 			this->txtID->Size = System::Drawing::Size(118, 22);
 			this->txtID->TabIndex = 6;
-			// 
+
 			// txtPassword
-			// 
 			this->txtPassword->Location = System::Drawing::Point(398, 164);
 			this->txtPassword->Name = L"txtPassword";
 			this->txtPassword->Size = System::Drawing::Size(121, 22);
 			this->txtPassword->TabIndex = 7;
 			this->txtPassword->UseSystemPasswordChar = true;
-			// 
+
 			// btnAdd
-			// 
 			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnAdd->Location = System::Drawing::Point(59, 278);
 			this->btnAdd->Name = L"btnAdd";
@@ -147,9 +141,8 @@ namespace UARMSProject {
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = false;
 			this->btnAdd->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnAdd_Click);
-			// 
+
 			// btnupdate
-			// 
 			this->btnupdate->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnupdate->Location = System::Drawing::Point(176, 278);
 			this->btnupdate->Name = L"btnupdate";
@@ -158,9 +151,8 @@ namespace UARMSProject {
 			this->btnupdate->Text = L"Update";
 			this->btnupdate->UseVisualStyleBackColor = false;
 			this->btnupdate->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnupdate_Click);
-			// 
+
 			// btnDelete
-			// 
 			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnDelete->Location = System::Drawing::Point(292, 278);
 			this->btnDelete->Name = L"btnDelete";
@@ -169,9 +161,8 @@ namespace UARMSProject {
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
 			this->btnDelete->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnDelete_Click);
-			// 
+
 			// btnClear
-			// 
 			this->btnClear->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
 			this->btnClear->Location = System::Drawing::Point(408, 278);
 			this->btnClear->Name = L"btnClear";
@@ -180,9 +171,8 @@ namespace UARMSProject {
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
 			this->btnClear->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnClear_Click);
-			// 
+
 			// label5
-			// 
 			this->label5->AutoSize = true;
 			this->label5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point, 0));
 			this->label5->Location = System::Drawing::Point(171, 28);
@@ -190,18 +180,16 @@ namespace UARMSProject {
 			this->label5->Size = System::Drawing::Size(227, 29);
 			this->label5->TabIndex = 12;
 			this->label5->Text = L"Admin Management";
-			// 
+
 			// label6
-			// 
 			this->label6->AutoSize = true;
 			this->label6->Location = System::Drawing::Point(34, 352);
 			this->label6->Name = L"label6";
 			this->label6->Size = System::Drawing::Size(100, 16);
 			this->label6->TabIndex = 13;
 			this->label6->Text = L"Admin Records";
-			// 
+
 			// dataGridView1
-			// 
 			this->dataGridView1->AllowUserToAddRows = false;
 			this->dataGridView1->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dataGridView1->BackgroundColor = System::Drawing::Color::White;
@@ -216,9 +204,8 @@ namespace UARMSProject {
 			this->dataGridView1->Size = System::Drawing::Size(471, 150);
 			this->dataGridView1->TabIndex = 14;
 			this->dataGridView1->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &AdminManagementForm::dataGridView1_CellClick);
-			// 
+
 			// btnSearch
-			// 
 			this->btnSearch->Location = System::Drawing::Point(433, 345);
 			this->btnSearch->Name = L"btnSearch";
 			this->btnSearch->Size = System::Drawing::Size(75, 23);
@@ -226,41 +213,36 @@ namespace UARMSProject {
 			this->btnSearch->Text = L"Search";
 			this->btnSearch->UseVisualStyleBackColor = true;
 			this->btnSearch->Click += gcnew System::EventHandler(this, &AdminManagementForm::btnSearch_Click);
-			// 
+
 			// txtEmail
-			// 
 			this->txtEmail->Location = System::Drawing::Point(133, 167);
 			this->txtEmail->Name = L"txtEmail";
 			this->txtEmail->Size = System::Drawing::Size(121, 22);
 			this->txtEmail->TabIndex = 16;
-			// 
+
 			// label7
-			// 
 			this->label7->AutoSize = true;
 			this->label7->Location = System::Drawing::Point(34, 239);
 			this->label7->Name = L"label7";
 			this->label7->Size = System::Drawing::Size(36, 16);
 			this->label7->TabIndex = 17;
 			this->label7->Text = L"Role";
-			// 
+
 			// cmbRole
-			// 
 			this->cmbRole->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbRole->FormattingEnabled = true;
 			this->cmbRole->Location = System::Drawing::Point(133, 231);
 			this->cmbRole->Name = L"cmbRole";
 			this->cmbRole->Size = System::Drawing::Size(121, 24);
 			this->cmbRole->TabIndex = 18;
-			// 
+
 			// txtSearch
-			// 
 			this->txtSearch->Location = System::Drawing::Point(176, 346);
 			this->txtSearch->Name = L"txtSearch";
 			this->txtSearch->Size = System::Drawing::Size(239, 22);
 			this->txtSearch->TabIndex = 19;
-			// 
+
 			// AdminManagementForm
-			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(247, 245, 250);
@@ -295,34 +277,61 @@ namespace UARMSProject {
 	private:
 		void SetupForm()
 		{
-			// Populate Role dropdown
 			cmbRole->Items->Clear();
 			cmbRole->Items->Add(L"Super Admin");
 			cmbRole->Items->Add(L"Registrar");
 			cmbRole->Items->Add(L"Finance Officer");
 			cmbRole->Items->Add(L"Department Admin");
 
-			// Configure DataGridView columns
 			dataGridView1->Columns->Clear();
 			dataGridView1->Columns->Add(L"colID", L"Admin ID");
+			dataGridView1->Columns->Add(L"colPersonID", L"Person ID");
 			dataGridView1->Columns->Add(L"colUsername", L"Username");
-			dataGridView1->Columns->Add(L"colEmail", L"Staff Email");
 			dataGridView1->Columns->Add(L"colRole", L"Role");
 
-			RefreshGrid(Admin::getAllAdmins());
+			LoadAllAdmins();
 		}
 
-		void RefreshGrid(const std::vector<Admin>& list)
+		void LoadAllAdmins()
+		{
+			LoadAdminsQuery("SELECT adminID, personID, username, role FROM admins ORDER BY adminID ASC", nullptr);
+		}
+
+		void LoadAdminsQuery(String^ query, String^ searchPattern)
 		{
 			dataGridView1->Rows->Clear();
-			for (const auto& a : list)
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				dataGridView1->Rows->Add(
-					a.getAdminID().ToString(),
-					marshal_as<String^>(a.getUsername()),
-					marshal_as<String^>(a.getStaffEmail()),
-					marshal_as<String^>(a.getRole())
-				);
+				conn = Database::GetConnection();
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				if (searchPattern != nullptr)
+				{
+					cmd->Parameters->AddWithValue("@kw", searchPattern);
+				}
+
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+				while (reader->Read())
+				{
+					String^ pidStr = reader["personID"] == DBNull::Value ? L"" : reader["personID"]->ToString();
+					dataGridView1->Rows->Add(
+						reader["adminID"]->ToString(),
+						pidStr,
+						reader["username"]->ToString(),
+						reader["role"]->ToString()
+					);
+				}
+				reader->Close();
+			}
+			catch (Exception^ ex)
+			{
+				MessageBox::Show(L"Database Load Error: " + ex->Message, L"Database Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -336,23 +345,26 @@ namespace UARMSProject {
 			txtUsername->Focus();
 		}
 
-		bool ValidateInputs(bool requirePassword)
+		bool ValidateInputs(bool requirePassword, int% personIDOut)
 		{
 			if (String::IsNullOrWhiteSpace(txtUsername->Text) ||
-				String::IsNullOrWhiteSpace(txtEmail->Text) ||
 				cmbRole->SelectedIndex == -1 ||
 				(requirePassword && String::IsNullOrWhiteSpace(txtPassword->Text)))
 			{
-				MessageBox::Show(L"Please fill in all required fields.", L"Validation Error",
+				MessageBox::Show(L"Please fill in Username, Role, and Password.", L"Validation Error",
 					MessageBoxButtons::OK, MessageBoxIcon::Warning);
 				return false;
 			}
 
-			if (!txtEmail->Text->Contains(L"@") || !txtEmail->Text->Contains(L"."))
+			personIDOut = 0;
+			if (!String::IsNullOrWhiteSpace(txtEmail->Text))
 			{
-				MessageBox::Show(L"Please enter a valid staff email address.", L"Invalid Email",
-					MessageBoxButtons::OK, MessageBoxIcon::Warning);
-				return false;
+				if (!Int32::TryParse(txtEmail->Text->Trim(), personIDOut) || personIDOut <= 0)
+				{
+					MessageBox::Show(L"Person ID must be a valid positive number (or leave blank).", L"Invalid Person ID",
+						MessageBoxButtons::OK, MessageBoxIcon::Warning);
+					return false;
+				}
 			}
 
 			return true;
@@ -360,25 +372,51 @@ namespace UARMSProject {
 
 		System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			if (!ValidateInputs(true)) return;
+			int personID = 0;
+			if (!ValidateInputs(true, personID)) return;
 
-			Admin newAdmin;
-			newAdmin.setUsername(marshal_as<std::string>(txtUsername->Text->Trim()));
-			newAdmin.setStaffEmail(marshal_as<std::string>(txtEmail->Text->Trim()));
-			newAdmin.setRole(marshal_as<std::string>(cmbRole->SelectedItem->ToString()));
-			newAdmin.setPasswordHash(Admin::simpleHash(marshal_as<std::string>(txtPassword->Text)));
+			std::string hashedPwd = Admin::simpleHash(marshal_as<std::string>(txtPassword->Text));
 
-			if (Admin::addAdmin(newAdmin))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"Admin record added successfully!", L"Success",
+				conn = Database::GetConnection();
+				String^ query = "INSERT INTO admins (personID, username, passwordHash, role) VALUES (@pid, @user, @pwd, @role)";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+				if (personID > 0)
+					cmd->Parameters->AddWithValue("@pid", personID);
+				else
+					cmd->Parameters->AddWithValue("@pid", DBNull::Value);
+
+				cmd->Parameters->AddWithValue("@user", txtUsername->Text->Trim());
+				cmd->Parameters->AddWithValue("@pwd", marshal_as<String^>(hashedPwd));
+				cmd->Parameters->AddWithValue("@role", cmbRole->SelectedItem->ToString());
+
+				cmd->ExecuteNonQuery();
+
+				MessageBox::Show(L"Admin record added to database successfully!", L"Success",
 					MessageBoxButtons::OK, MessageBoxIcon::Information);
 				ClearFields();
-				RefreshGrid(Admin::getAllAdmins());
+				LoadAllAdmins();
 			}
-			else
+			catch (MySqlException^ ex)
 			{
-				MessageBox::Show(L"Username already exists. Choose a different username.", L"Duplicate Entry",
-					MessageBoxButtons::OK, MessageBoxIcon::Error);
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"Username already exists. Choose a different username.", L"Duplicate Entry",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -391,25 +429,60 @@ namespace UARMSProject {
 				return;
 			}
 
-			if (!ValidateInputs(false)) return;
+			int personID = 0;
+			if (!ValidateInputs(false, personID)) return;
 
-			Admin updated;
-			updated.setAdminID(Int32::Parse(txtID->Text));
-			updated.setUsername(marshal_as<std::string>(txtUsername->Text->Trim()));
-			updated.setStaffEmail(marshal_as<std::string>(txtEmail->Text->Trim()));
-			updated.setRole(marshal_as<std::string>(cmbRole->SelectedItem->ToString()));
-
-			if (!String::IsNullOrWhiteSpace(txtPassword->Text))
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				updated.setPasswordHash(Admin::simpleHash(marshal_as<std::string>(txtPassword->Text)));
+				conn = Database::GetConnection();
+				bool updatePassword = !String::IsNullOrWhiteSpace(txtPassword->Text);
+
+				String^ query = updatePassword
+					? "UPDATE admins SET personID = @pid, username = @user, passwordHash = @pwd, role = @role WHERE adminID = @id"
+					: "UPDATE admins SET personID = @pid, username = @user, role = @role WHERE adminID = @id";
+
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				if (personID > 0)
+					cmd->Parameters->AddWithValue("@pid", personID);
+				else
+					cmd->Parameters->AddWithValue("@pid", DBNull::Value);
+
+				cmd->Parameters->AddWithValue("@user", txtUsername->Text->Trim());
+				cmd->Parameters->AddWithValue("@role", cmbRole->SelectedItem->ToString());
+				cmd->Parameters->AddWithValue("@id", Int32::Parse(txtID->Text));
+
+				if (updatePassword)
+				{
+					std::string hashedPwd = Admin::simpleHash(marshal_as<std::string>(txtPassword->Text));
+					cmd->Parameters->AddWithValue("@pwd", marshal_as<String^>(hashedPwd));
+				}
+
+				if (cmd->ExecuteNonQuery() > 0)
+				{
+					MessageBox::Show(L"Admin record updated in database!", L"Updated",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					ClearFields();
+					LoadAllAdmins();
+				}
 			}
-
-			if (Admin::updateAdmin(updated))
+			catch (MySqlException^ ex)
 			{
-				MessageBox::Show(L"Admin record updated!", L"Updated",
-					MessageBoxButtons::OK, MessageBoxIcon::Information);
-				ClearFields();
-				RefreshGrid(Admin::getAllAdmins());
+				if (ex->Number == 1062)
+				{
+					MessageBox::Show(L"Another admin already uses that username.", L"Duplicate Entry",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				else
+				{
+					MessageBox::Show(L"MySQL Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
 			}
 		}
 
@@ -428,13 +501,31 @@ namespace UARMSProject {
 
 			if (confirm == System::Windows::Forms::DialogResult::Yes)
 			{
-				int id = Int32::Parse(txtID->Text);
-				if (Admin::deleteAdmin(id))
+				MySqlConnection^ conn = nullptr;
+				try
 				{
-					MessageBox::Show(L"Admin deleted.", L"Deleted",
-						MessageBoxButtons::OK, MessageBoxIcon::Information);
-					ClearFields();
-					RefreshGrid(Admin::getAllAdmins());
+					conn = Database::GetConnection();
+					String^ query = "DELETE FROM admins WHERE adminID = @id";
+					MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+					cmd->Parameters->AddWithValue("@id", Int32::Parse(txtID->Text));
+
+					if (cmd->ExecuteNonQuery() > 0)
+					{
+						MessageBox::Show(L"Admin deleted from database.", L"Deleted",
+							MessageBoxButtons::OK, MessageBoxIcon::Information);
+						ClearFields();
+						LoadAllAdmins();
+					}
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(L"Delete Error: " + ex->Message, L"Database Error",
+						MessageBoxButtons::OK, MessageBoxIcon::Error);
+				}
+				finally
+				{
+					if (conn != nullptr && conn->State == ConnectionState::Open)
+						conn->Close();
 				}
 			}
 		}
@@ -443,13 +534,23 @@ namespace UARMSProject {
 		{
 			ClearFields();
 			txtSearch->Clear();
-			RefreshGrid(Admin::getAllAdmins());
+			LoadAllAdmins();
 		}
 
 		System::Void btnSearch_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			std::string keyword = marshal_as<std::string>(txtSearch->Text->Trim());
-			RefreshGrid(Admin::searchAdmins(keyword));
+			String^ kw = txtSearch->Text->Trim();
+			if (String::IsNullOrWhiteSpace(kw))
+			{
+				LoadAllAdmins();
+				return;
+			}
+
+			String^ query = "SELECT adminID, personID, username, role "
+				"FROM admins "
+				"WHERE username LIKE @kw OR role LIKE @kw OR CAST(personID AS CHAR) LIKE @kw "
+				"ORDER BY adminID ASC";
+			LoadAdminsQuery(query, "%" + kw + "%");
 		}
 
 		System::Void dataGridView1_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e)
@@ -458,8 +559,8 @@ namespace UARMSProject {
 			{
 				DataGridViewRow^ row = dataGridView1->Rows[e->RowIndex];
 				txtID->Text = row->Cells[0]->Value->ToString();
-				txtUsername->Text = row->Cells[1]->Value->ToString();
-				txtEmail->Text = row->Cells[2]->Value->ToString();
+				txtEmail->Text = row->Cells[1]->Value->ToString();
+				txtUsername->Text = row->Cells[2]->Value->ToString();
 				cmbRole->SelectedItem = row->Cells[3]->Value->ToString();
 				txtPassword->Clear();
 			}

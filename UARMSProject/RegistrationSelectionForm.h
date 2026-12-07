@@ -16,6 +16,7 @@ namespace UARMSProject {
 	{
 	public:
 		property int SelectedRegistrationID;
+		property int SelectedStudentID;
 	public:
 		RegistrationSelectionForm(void)
 		{
@@ -78,7 +79,7 @@ namespace UARMSProject {
 			// 
 			this->btnSelect->Location = System::Drawing::Point(12, 47);
 			this->btnSelect->Name = L"btnSelect";
-			this->btnSelect->Size = System::Drawing::Size(137, 28);
+			this->btnSelect->Size = System::Drawing::Size(175, 28);
 			this->btnSelect->TabIndex = 1;
 			this->btnSelect->Text = L"Select";
 			this->btnSelect->UseVisualStyleBackColor = true;
@@ -140,6 +141,10 @@ namespace UARMSProject {
 		SelectedRegistrationID =
 			Convert::ToInt32(
 				row->Cells["registrationID"]->Value
+			);
+		SelectedStudentID =
+			Convert::ToInt32(
+				row->Cells["studentID"]->Value
 			);
 
 		this->DialogResult = System::Windows::Forms::DialogResult::OK;

@@ -2,6 +2,7 @@
 #include "Database.h"
 #include "course.h"
 #include "GradeManagementForm.h"
+
 namespace UARMSProject {
 
 	using namespace System;
@@ -59,8 +60,8 @@ namespace UARMSProject {
 	private: System::Windows::Forms::DataGridView^ dgvFaculty;
 
 	private: System::Windows::Forms::Panel^ panel1;
-	private: System::Windows::Forms::Button^ btnCourseManagement;
-	private: System::Windows::Forms::Button^ gradeForm;
+
+
 
 
 	private:
@@ -89,8 +90,6 @@ namespace UARMSProject {
 			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->dgvFaculty = (gcnew System::Windows::Forms::DataGridView());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
-			this->btnCourseManagement = (gcnew System::Windows::Forms::Button());
-			this->gradeForm = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFaculty))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -217,34 +216,12 @@ namespace UARMSProject {
 			this->panel1->Size = System::Drawing::Size(868, 61);
 			this->panel1->TabIndex = 12;
 			// 
-			// btnCourseManagement
-			// 
-			this->btnCourseManagement->Location = System::Drawing::Point(331, 244);
-			this->btnCourseManagement->Name = L"btnCourseManagement";
-			this->btnCourseManagement->Size = System::Drawing::Size(104, 23);
-			this->btnCourseManagement->TabIndex = 13;
-			this->btnCourseManagement->Text = L"Course Management";
-			this->btnCourseManagement->UseVisualStyleBackColor = true;
-			this->btnCourseManagement->Click += gcnew System::EventHandler(this, &FacultyManagementForm::btnCourseManagement_Click);
-			// 
-			// gradeForm
-			// 
-			this->gradeForm->Location = System::Drawing::Point(466, 242);
-			this->gradeForm->Name = L"gradeForm";
-			this->gradeForm->Size = System::Drawing::Size(75, 23);
-			this->gradeForm->TabIndex = 14;
-			this->gradeForm->Text = L"Grade Management";
-			this->gradeForm->UseVisualStyleBackColor = true;
-			this->gradeForm->Click += gcnew System::EventHandler(this, &FacultyManagementForm::button1_Click);
-			// 
 			// FacultyManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
 			this->ClientSize = System::Drawing::Size(912, 529);
-			this->Controls->Add(this->gradeForm);
-			this->Controls->Add(this->btnCourseManagement);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->dgvFaculty);
 			this->Controls->Add(this->label4);

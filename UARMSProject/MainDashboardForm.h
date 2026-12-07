@@ -4,6 +4,8 @@
 #include "ProgrammeManagementForm.h"
 #include "DepartmentManagementForm.h"
 #include "AdminManagementForm.h"
+#include "FacultyManagementForm.h"
+#include "GradeManagementForm.h"
 #include "ReportsForm.h"
 #include "Database.h"
 
@@ -31,6 +33,8 @@ namespace UARMSProject {
 			btnProgrammeManagement->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnProgrammeManagement_Click);
 			btnAdminManagement->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnAdminManagement_Click);
 			btnReports->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnReports_Click);
+			btnFacultyManagement->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnFacultyManagement_Click);
+			btnGradeManagement->Click += gcnew System::EventHandler(this, &MainDashboardForm::btnGradeManagement_Click);
 			
 		}
 
@@ -56,6 +60,10 @@ namespace UARMSProject {
 	private: System::Windows::Forms::Button^ btnAdminManagement;
 	private: System::Windows::Forms::Button^ btnReports;
 	private: System::Windows::Forms::Button^ btnLogout;
+	private: System::Windows::Forms::Button^ btnGradeManagement;
+
+	private: System::Windows::Forms::Button^ btnFacultyManagement;
+
 
 	protected:
 
@@ -91,6 +99,8 @@ namespace UARMSProject {
 			this->btnAdminManagement = (gcnew System::Windows::Forms::Button());
 			this->btnReports = (gcnew System::Windows::Forms::Button());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
+			this->btnGradeManagement = (gcnew System::Windows::Forms::Button());
+			this->btnFacultyManagement = (gcnew System::Windows::Forms::Button());
 			this->SuspendLayout();
 			// 
 			// lblTitle
@@ -99,9 +109,9 @@ namespace UARMSProject {
 			this->lblTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 24, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblTitle->ForeColor = System::Drawing::Color::DarkBlue;
-			this->lblTitle->Location = System::Drawing::Point(392, 37);
+			this->lblTitle->Location = System::Drawing::Point(340, 7);
 			this->lblTitle->Name = L"lblTitle";
-			this->lblTitle->Size = System::Drawing::Size(200, 65);
+			this->lblTitle->Size = System::Drawing::Size(165, 54);
 			this->lblTitle->TabIndex = 0;
 			this->lblTitle->Text = L"UARMS";
 			// 
@@ -110,9 +120,9 @@ namespace UARMSProject {
 			this->lblDashboard->AutoSize = true;
 			this->lblDashboard->Font = (gcnew System::Drawing::Font(L"Segoe UI", 16, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblDashboard->Location = System::Drawing::Point(145, 103);
+			this->lblDashboard->Location = System::Drawing::Point(140, 59);
 			this->lblDashboard->Name = L"lblDashboard";
-			this->lblDashboard->Size = System::Drawing::Size(184, 45);
+			this->lblDashboard->Size = System::Drawing::Size(157, 37);
 			this->lblDashboard->TabIndex = 1;
 			this->lblDashboard->Text = L"Dashboard";
 			// 
@@ -121,9 +131,9 @@ namespace UARMSProject {
 			this->lblWelcome->AutoSize = true;
 			this->lblWelcome->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10, static_cast<System::Drawing::FontStyle>((System::Drawing::FontStyle::Bold | System::Drawing::FontStyle::Italic)),
 				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-			this->lblWelcome->Location = System::Drawing::Point(148, 148);
+			this->lblWelcome->Location = System::Drawing::Point(143, 102);
 			this->lblWelcome->Name = L"lblWelcome";
-			this->lblWelcome->Size = System::Drawing::Size(298, 28);
+			this->lblWelcome->Size = System::Drawing::Size(260, 23);
 			this->lblWelcome->TabIndex = 2;
 			this->lblWelcome->Text = L"Welcome User! Select a module ";
 			// 
@@ -134,9 +144,10 @@ namespace UARMSProject {
 			this->btnStudentManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnStudentManagement->ForeColor = System::Drawing::Color::White;
-			this->btnStudentManagement->Location = System::Drawing::Point(166, 221);
+			this->btnStudentManagement->Location = System::Drawing::Point(148, 145);
+			this->btnStudentManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnStudentManagement->Name = L"btnStudentManagement";
-			this->btnStudentManagement->Size = System::Drawing::Size(280, 75);
+			this->btnStudentManagement->Size = System::Drawing::Size(249, 60);
 			this->btnStudentManagement->TabIndex = 3;
 			this->btnStudentManagement->Text = L"Student Management";
 			this->btnStudentManagement->UseVisualStyleBackColor = false;
@@ -148,9 +159,10 @@ namespace UARMSProject {
 			this->btnCourseManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnCourseManagement->ForeColor = System::Drawing::Color::White;
-			this->btnCourseManagement->Location = System::Drawing::Point(166, 322);
+			this->btnCourseManagement->Location = System::Drawing::Point(148, 230);
+			this->btnCourseManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnCourseManagement->Name = L"btnCourseManagement";
-			this->btnCourseManagement->Size = System::Drawing::Size(280, 75);
+			this->btnCourseManagement->Size = System::Drawing::Size(249, 60);
 			this->btnCourseManagement->TabIndex = 4;
 			this->btnCourseManagement->Text = L"Course Management";
 			this->btnCourseManagement->UseVisualStyleBackColor = false;
@@ -162,9 +174,10 @@ namespace UARMSProject {
 			this->btnDepartmentManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnDepartmentManagement->ForeColor = System::Drawing::Color::White;
-			this->btnDepartmentManagement->Location = System::Drawing::Point(166, 422);
+			this->btnDepartmentManagement->Location = System::Drawing::Point(148, 313);
+			this->btnDepartmentManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnDepartmentManagement->Name = L"btnDepartmentManagement";
-			this->btnDepartmentManagement->Size = System::Drawing::Size(280, 75);
+			this->btnDepartmentManagement->Size = System::Drawing::Size(249, 66);
 			this->btnDepartmentManagement->TabIndex = 5;
 			this->btnDepartmentManagement->Text = L"Department Management";
 			this->btnDepartmentManagement->UseVisualStyleBackColor = false;
@@ -176,9 +189,10 @@ namespace UARMSProject {
 			this->btnProgrammeManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnProgrammeManagement->ForeColor = System::Drawing::Color::White;
-			this->btnProgrammeManagement->Location = System::Drawing::Point(552, 221);
+			this->btnProgrammeManagement->Location = System::Drawing::Point(491, 145);
+			this->btnProgrammeManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnProgrammeManagement->Name = L"btnProgrammeManagement";
-			this->btnProgrammeManagement->Size = System::Drawing::Size(280, 75);
+			this->btnProgrammeManagement->Size = System::Drawing::Size(249, 69);
 			this->btnProgrammeManagement->TabIndex = 6;
 			this->btnProgrammeManagement->Text = L"Programme Management";
 			this->btnProgrammeManagement->UseVisualStyleBackColor = false;
@@ -190,9 +204,10 @@ namespace UARMSProject {
 			this->btnAdminManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnAdminManagement->ForeColor = System::Drawing::Color::White;
-			this->btnAdminManagement->Location = System::Drawing::Point(552, 322);
+			this->btnAdminManagement->Location = System::Drawing::Point(491, 230);
+			this->btnAdminManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnAdminManagement->Name = L"btnAdminManagement";
-			this->btnAdminManagement->Size = System::Drawing::Size(280, 75);
+			this->btnAdminManagement->Size = System::Drawing::Size(249, 60);
 			this->btnAdminManagement->TabIndex = 7;
 			this->btnAdminManagement->Text = L"Admin Management";
 			this->btnAdminManagement->UseVisualStyleBackColor = false;
@@ -204,9 +219,10 @@ namespace UARMSProject {
 			this->btnReports->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnReports->ForeColor = System::Drawing::Color::White;
-			this->btnReports->Location = System::Drawing::Point(552, 422);
+			this->btnReports->Location = System::Drawing::Point(491, 406);
+			this->btnReports->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnReports->Name = L"btnReports";
-			this->btnReports->Size = System::Drawing::Size(280, 75);
+			this->btnReports->Size = System::Drawing::Size(249, 60);
 			this->btnReports->TabIndex = 8;
 			this->btnReports->Text = L"Reports";
 			this->btnReports->UseVisualStyleBackColor = false;
@@ -218,19 +234,52 @@ namespace UARMSProject {
 			this->btnLogout->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnLogout->ForeColor = System::Drawing::Color::White;
-			this->btnLogout->Location = System::Drawing::Point(779, 583);
+			this->btnLogout->Location = System::Drawing::Point(785, 486);
+			this->btnLogout->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnLogout->Name = L"btnLogout";
-			this->btnLogout->Size = System::Drawing::Size(169, 38);
+			this->btnLogout->Size = System::Drawing::Size(150, 30);
 			this->btnLogout->TabIndex = 9;
 			this->btnLogout->Text = L"Logout";
 			this->btnLogout->UseVisualStyleBackColor = false;
 			// 
+			// btnGradeManagement
+			// 
+			this->btnGradeManagement->BackColor = System::Drawing::Color::Crimson;
+			this->btnGradeManagement->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnGradeManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->btnGradeManagement->ForeColor = System::Drawing::Color::White;
+			this->btnGradeManagement->Location = System::Drawing::Point(491, 313);
+			this->btnGradeManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->btnGradeManagement->Name = L"btnGradeManagement";
+			this->btnGradeManagement->Size = System::Drawing::Size(249, 60);
+			this->btnGradeManagement->TabIndex = 10;
+			this->btnGradeManagement->Text = L"Grades Management";
+			this->btnGradeManagement->UseVisualStyleBackColor = false;
+			// 
+			// btnFacultyManagement
+			// 
+			this->btnFacultyManagement->BackColor = System::Drawing::Color::Navy;
+			this->btnFacultyManagement->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnFacultyManagement->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->btnFacultyManagement->ForeColor = System::Drawing::Color::White;
+			this->btnFacultyManagement->Location = System::Drawing::Point(148, 406);
+			this->btnFacultyManagement->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->btnFacultyManagement->Name = L"btnFacultyManagement";
+			this->btnFacultyManagement->Size = System::Drawing::Size(249, 60);
+			this->btnFacultyManagement->TabIndex = 11;
+			this->btnFacultyManagement->Text = L"Faculty Management";
+			this->btnFacultyManagement->UseVisualStyleBackColor = false;
+			// 
 			// MainDashboardForm
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::WhiteSmoke;
-			this->ClientSize = System::Drawing::Size(978, 644);
+			this->ClientSize = System::Drawing::Size(993, 548);
+			this->Controls->Add(this->btnFacultyManagement);
+			this->Controls->Add(this->btnGradeManagement);
 			this->Controls->Add(this->btnLogout);
 			this->Controls->Add(this->btnReports);
 			this->Controls->Add(this->btnAdminManagement);
@@ -242,10 +291,12 @@ namespace UARMSProject {
 			this->Controls->Add(this->lblDashboard);
 			this->Controls->Add(this->lblTitle);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->MaximizeBox = false;
 			this->Name = L"MainDashboardForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Main Dashboard";
+			this->Load += gcnew System::EventHandler(this, &MainDashboardForm::MainDashboardForm_Load);
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -277,6 +328,8 @@ namespace UARMSProject {
 		{
 			MessageBox::Show(ex->Message);
 		}
+		CourseManagementForm^ form = gcnew CourseManagementForm();
+		form->ShowDialog();
 	}
 
 	private: System::Void btnDepartmentManagement_Click(System::Object^ sender, System::EventArgs^ e)
@@ -302,5 +355,20 @@ namespace UARMSProject {
 		ReportsForm^ form = gcnew ReportsForm();
 		form->ShowDialog();
 	}
+	
+	private: System::Void btnFacultyManagement_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		FacultyManagementForm^ form = gcnew FacultyManagementForm();
+		form->ShowDialog();
+	}
+
+	private: System::Void btnGradeManagement_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		GradeManagementForm^ form = gcnew GradeManagementForm();
+		form->ShowDialog();
+	}
+
+private: System::Void MainDashboardForm_Load(System::Object^ sender, System::EventArgs^ e) {
+}
 };
 }

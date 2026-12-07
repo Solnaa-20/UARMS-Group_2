@@ -346,7 +346,6 @@ private: System::Void btnClear_Click(System::Object^ sender, System::EventArgs^ 
 	txtPhone->Clear();
 	txtAddress->Clear();
 
-	cmbGender->SelectedIndex = -1;
 	cmbProgramme->SelectedIndex = -1;
 	cmbDepartment->SelectedIndex = -1;
 
@@ -362,7 +361,6 @@ private: System::Void btnSubmit_Click(System::Object^ sender, System::EventArgs^
 		txtEmail->Text->Trim() == "" ||
 		txtPhone->Text->Trim() == "" ||
 		txtAddress->Text->Trim() == "" ||
-		cmbGender->SelectedIndex == -1 ||
 		cmbProgramme->SelectedIndex == -1 ||
 		cmbDepartment->SelectedIndex == -1)
 	{

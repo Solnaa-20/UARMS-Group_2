@@ -274,6 +274,7 @@ namespace UARMSProject {
 			this->btnSelect->TabIndex = 20;
 			this->btnSelect->Text = L"Select Registration";
 			this->btnSelect->UseVisualStyleBackColor = false;
+			this->btnSelect->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnSelectRegistration_Click);
 			// 
 			// btnCalculateGPA
 			// 
@@ -441,19 +442,7 @@ private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e
 	}
 }
 
-	private: System::Void btnSelectRegistration_Click(System::Object^ sender, System::EventArgs^ e) {
-		RegistrationSelectionForm^ selectionForm =
-			gcnew RegistrationSelectionForm();
-
-		if (selectionForm->ShowDialog() ==
-			System::Windows::Forms::DialogResult::OK)
-		{
-			txtRegistrationID->Text =
-				selectionForm->SelectedRegistrationID.ToString();
-		}
-
-		delete selectionForm;
-	}
+	
 private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
 
 	try
@@ -643,5 +632,22 @@ private: System::Void btnCalculateGPA_Click(System::Object^ sender, System::Even
 	}
 }
 
+private: System::Void btnSelectRegistration_Click(
+	System::Object^ sender,
+	System::EventArgs^ e)
+{
+	RegistrationSelectionForm^ selectionForm =
+		gcnew RegistrationSelectionForm();
+
+	if (selectionForm->ShowDialog() ==
+		System::Windows::Forms::DialogResult::OK)
+	{
+		txtRegistrationID->Text =
+			selectionForm->SelectedRegistrationID.ToString();
+
+		txtStudentID->Text =
+			selectionForm->SelectedStudentID.ToString();
+	}
+}
 };
 	}

@@ -1,7 +1,8 @@
 #pragma once
-#include "Reports.h"
-#include "Programme.h"
 #include <msclr/marshal_cppstd.h>
+#include "Reports.h"
+#include "Database.h"
+
 
 namespace UARMSProject {
 
@@ -13,6 +14,7 @@ namespace UARMSProject {
 	using namespace System::Drawing;
 	using namespace System::Drawing::Printing;
 	using namespace msclr::interop;
+	using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for ReportsForm
@@ -253,15 +255,27 @@ namespace UARMSProject {
 			cmbProgramme->Items->Clear();
 			cmbProgramme->Items->Add(L"All Programmes");
 
-			std::vector<Programme> liveProgs = Programme::getAllProgrammes();
-			if (!liveProgs.empty())
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				for (const auto& p : liveProgs)
+				conn = Database::GetConnection();
+				MySqlCommand^ cmd = gcnew MySqlCommand("SELECT programme_name FROM programmes ORDER BY programme_name ASC", conn);
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+				while (reader->Read())
 				{
-					cmbProgramme->Items->Add(marshal_as<String^>(p.getProgrammeName()));
+					cmbProgramme->Items->Add(reader["programme_name"]->ToString());
 				}
+				reader->Close();
 			}
-			else
+			catch (Exception^) {}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
+			}
+
+			// Fallback defaults if programmes table is empty
+			if (cmbProgramme->Items->Count == 1)
 			{
 				cmbProgramme->Items->Add(L"BSc Computer Science");
 				cmbProgramme->Items->Add(L"BSc Information Technology");
@@ -280,39 +294,71 @@ namespace UARMSProject {
 				return;
 			}
 
-			std::vector<TranscriptRecord> records = Reports::getTranscriptByStudentID(studentID);
-			if (records.empty())
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				MessageBox::Show(L"No transcript records found for Student ID " + studentID + L".", L"No Records",
-					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				conn = Database::GetConnection();
+				String^ query = "SELECT student_name, courseCode, course_title, credits, grade, grade_point "
+					"FROM transcripts WHERE student_id = @sid ORDER BY courseCode ASC";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				cmd->Parameters->AddWithValue("@sid", studentID);
+
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+
 				dgvReportResults->Columns->Clear();
-				label4->Text = L"Report Results";
-				return;
+				dgvReportResults->Rows->Clear();
+				dgvReportResults->Columns->Add(L"colCode", L"Course Code");
+				dgvReportResults->Columns->Add(L"colTitle", L"Course Title");
+				dgvReportResults->Columns->Add(L"colCredits", L"Credits");
+				dgvReportResults->Columns->Add(L"colGrade", L"Grade");
+				dgvReportResults->Columns->Add(L"colGP", L"Grade Point");
+
+				String^ studentName = L"";
+				double totalPoints = 0.0;
+				int totalCredits = 0;
+
+				while (reader->Read())
+				{
+					studentName = reader["student_name"]->ToString();
+					int credits = Convert::ToInt32(reader["credits"]);
+					double gp = Convert::ToDouble(reader["grade_point"]);
+
+					totalCredits += credits;
+					totalPoints += (gp * credits);
+
+					dgvReportResults->Rows->Add(
+						reader["courseCode"]->ToString(),
+						reader["course_title"]->ToString(),
+						credits.ToString(),
+						reader["grade"]->ToString(),
+						gp.ToString(L"F2")
+					);
+				}
+				reader->Close();
+
+				if (dgvReportResults->Rows->Count == 0)
+				{
+					MessageBox::Show(L"No transcript records found for Student ID " + studentID + L".", L"No Records",
+						MessageBoxButtons::OK, MessageBoxIcon::Information);
+					dgvReportResults->Columns->Clear();
+					label4->Text = L"Report Results";
+					return;
+				}
+
+				double gpa = (totalCredits > 0) ? (totalPoints / totalCredits) : 0.0;
+				currentReportTitle = String::Format(L"Transcript: {0} (ID: {1}) | GPA: {2:F2}", studentName, studentID, gpa);
+				label4->Text = currentReportTitle;
 			}
-
-			dgvReportResults->Columns->Clear();
-			dgvReportResults->Rows->Clear();
-			dgvReportResults->Columns->Add(L"colCode", L"Course Code");
-			dgvReportResults->Columns->Add(L"colTitle", L"Course Title");
-			dgvReportResults->Columns->Add(L"colCredits", L"Credits");
-			dgvReportResults->Columns->Add(L"colGrade", L"Grade");
-			dgvReportResults->Columns->Add(L"colGP", L"Grade Point");
-
-			for (const auto& r : records)
+			catch (Exception^ ex)
 			{
-				dgvReportResults->Rows->Add(
-					marshal_as<String^>(r.courseCode),
-					marshal_as<String^>(r.courseTitle),
-					r.credits.ToString(),
-					marshal_as<String^>(r.grade),
-					r.gradePoint.ToString(L"F2")
-				);
+				MessageBox::Show(L"Database Error: " + ex->Message, L"Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
-
-			double gpa = Reports::calculateGPA(records);
-			String^ studentName = marshal_as<String^>(records[0].studentName);
-			currentReportTitle = String::Format(L"Transcript: {0} (ID: {1}) | GPA: {2:F2}", studentName, studentID, gpa);
-			label4->Text = currentReportTitle;
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
+			}
 		}
 
 		System::Void btnGenerateGraduatingList_Click(System::Object^ sender, System::EventArgs^ e)
@@ -321,33 +367,58 @@ namespace UARMSProject {
 				? cmbProgramme->SelectedItem->ToString()
 				: L"All Programmes";
 
-			std::vector<GraduatingStudentRecord> list = Reports::getGraduatingListByProgramme(
-				marshal_as<std::string>(selectedProg)
-			);
-
-			dgvReportResults->Columns->Clear();
-			dgvReportResults->Rows->Clear();
-			dgvReportResults->Columns->Add(L"colSID", L"Student ID");
-			dgvReportResults->Columns->Add(L"colName", L"Student Name");
-			dgvReportResults->Columns->Add(L"colProg", L"Programme");
-			dgvReportResults->Columns->Add(L"colCGPA", L"CGPA");
-			dgvReportResults->Columns->Add(L"colClass", L"Classification");
-			dgvReportResults->Columns->Add(L"colFees", L"Fee Status");
-
-			for (const auto& s : list)
+			MySqlConnection^ conn = nullptr;
+			try
 			{
-				dgvReportResults->Rows->Add(
-					s.studentID.ToString(),
-					marshal_as<String^>(s.studentName),
-					marshal_as<String^>(s.programmeName),
-					s.cgpa.ToString(L"F2"),
-					marshal_as<String^>(s.honorsClass),
-					marshal_as<String^>(s.feeClearance)
-				);
-			}
+				conn = Database::GetConnection();
+				String^ query = (selectedProg == L"All Programmes")
+					? "SELECT student_id, student_name, programme_name, cgpa, honors_class, fee_clearance FROM graduating_students ORDER BY cgpa DESC"
+					: "SELECT student_id, student_name, programme_name, cgpa, honors_class, fee_clearance FROM graduating_students WHERE programme_name = @prog ORDER BY cgpa DESC";
 
-			currentReportTitle = String::Format(L"Graduating List ({0}) - {1} Student(s)", selectedProg, list.size());
-			label4->Text = currentReportTitle;
+				MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+				if (selectedProg != L"All Programmes")
+				{
+					cmd->Parameters->AddWithValue("@prog", selectedProg);
+				}
+
+				MySqlDataReader^ reader = cmd->ExecuteReader();
+
+				dgvReportResults->Columns->Clear();
+				dgvReportResults->Rows->Clear();
+				dgvReportResults->Columns->Add(L"colSID", L"Student ID");
+				dgvReportResults->Columns->Add(L"colName", L"Student Name");
+				dgvReportResults->Columns->Add(L"colProg", L"Programme");
+				dgvReportResults->Columns->Add(L"colCGPA", L"CGPA");
+				dgvReportResults->Columns->Add(L"colClass", L"Classification");
+				dgvReportResults->Columns->Add(L"colFees", L"Fee Status");
+
+				while (reader->Read())
+				{
+					double cgpa = Convert::ToDouble(reader["cgpa"]);
+					dgvReportResults->Rows->Add(
+						reader["student_id"]->ToString(),
+						reader["student_name"]->ToString(),
+						reader["programme_name"]->ToString(),
+						cgpa.ToString(L"F2"),
+						reader["honors_class"]->ToString(),
+						reader["fee_clearance"]->ToString()
+					);
+				}
+				reader->Close();
+
+				currentReportTitle = String::Format(L"Graduating List ({0}) - {1} Student(s)", selectedProg, dgvReportResults->Rows->Count);
+				label4->Text = currentReportTitle;
+			}
+			catch (Exception^ ex)
+			{
+				MessageBox::Show(L"Database Error: " + ex->Message, L"Error",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+			finally
+			{
+				if (conn != nullptr && conn->State == ConnectionState::Open)
+					conn->Close();
+			}
 		}
 
 		System::Void btnExport_Click(System::Object^ sender, System::EventArgs^ e)

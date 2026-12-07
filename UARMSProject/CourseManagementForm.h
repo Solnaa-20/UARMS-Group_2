@@ -1,4 +1,5 @@
 #pragma once
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -8,6 +9,9 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace System::Data;
+	using namespace System::Windows::Forms;
+	using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for CourseManagementForm
@@ -356,47 +360,100 @@ namespace UARMSProject {
 
 		}
 #pragma endregion
-	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
+
+private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
+{
+	int credits;
+
+	if (txtCourseCode->Text->Trim() == "" ||
+		txtCourseName->Text->Trim() == "" ||
+		txtCreditHours->Text->Trim() == "")
 	{
-		int credits;
-		if (txtCourseCode->Text->Trim() == "" ||
-			txtCourseName->Text->Trim() == "" ||
-			txtCreditHours->Text->Trim() == "")
+		MessageBox::Show("Please fill in the course details.");
+		return;
+	}
+
+	if (!Int32::TryParse(txtCreditHours->Text, credits) || credits <= 0)
+	{
+		MessageBox::Show("Enter valid credit hours.");
+		return;
+	}
+
+	if (cmbDepartment->SelectedValue == nullptr)
+	{
+		MessageBox::Show("Please select a department.");
+		return;
+	}
+
+	String^ courseCode = txtCourseCode->Text->Trim();
+	String^ courseName = txtCourseName->Text->Trim();
+
+	try
+	{
+		int departmentID =
+			Convert::ToInt32(cmbDepartment->SelectedValue);
+
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
+
+		// Check whether the course code already exists
+		String^ checkQuery =
+			"SELECT COUNT(*) FROM courses WHERE courseCode = @code";
+
+		MySqlCommand^ checkCmd =
+			gcnew MySqlCommand(checkQuery, conn);
+
+		checkCmd->Parameters->AddWithValue("@code", courseCode);
+
+		int existing =
+			Convert::ToInt32(checkCmd->ExecuteScalar());
+
+		if (existing > 0)
 		{
-			MessageBox::Show("Please fill in the course details.");
+			conn->Close();
+			MessageBox::Show("This course code already exists.");
 			return;
 		}
 
-		if (!Int32::TryParse(txtCreditHours->Text, credits) || credits <= 0)
-		{
-			MessageBox::Show("Enter valid credit hours.");
-			return;
-		}
+		// Save the course into the database
+		String^ insertQuery =
+			"INSERT INTO courses "
+			"(courseCode, courseName, credits, departmentID) "
+			"VALUES (@code, @name, @credits, @departmentID)";
 
-		for each (DataGridViewRow ^ row in dvgCourses->Rows)
-		{
-			if (Convert::ToString(row->Cells[1]->Value)->ToUpper() ==
-				txtCourseCode->Text->Trim()->ToUpper())
-			{
-				MessageBox::Show("This course code already exists.");
-				return;
-			}
-		}
+		MySqlCommand^ insertCmd =
+			gcnew MySqlCommand(insertQuery, conn);
 
+		insertCmd->Parameters->AddWithValue("@code", courseCode);
+		insertCmd->Parameters->AddWithValue("@name", courseName);
+		insertCmd->Parameters->AddWithValue("@credits", credits);
+		insertCmd->Parameters->AddWithValue("@departmentID", departmentID);
+
+		insertCmd->ExecuteNonQuery();
+
+		conn->Close();
+
+		// Add to the grid only after the database insert succeeds
 		dvgCourses->Rows->Add(
-			nextCourseID,
-			txtCourseCode->Text->Trim(),
-			txtCourseName->Text->Trim(),
+			courseCode,
+			courseName,
 			credits,
-			cmbDepartment->Text,
-			cmbProgramme->Text
+			cmbDepartment->Text
 		);
 
-		nextCourseID++;
-		MessageBox::Show("Course added successfully.");
+		
+
+		MessageBox::Show("Course saved to the database successfully.");
 
 		btnClear_Click(sender, e);
 	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show(
+			"Error saving course: " + ex->Message);
+	}
+}
+
 
 	private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e)
 	{
@@ -477,19 +534,71 @@ namespace UARMSProject {
 		cmbProgramme->Text = Convert::ToString(row->Cells[5]->Value);
 	}
 
-	private: System::Void CourseManagementForm_Load(System::Object^ sender, System::EventArgs^ e)
+
+private: System::Void CourseManagementForm_Load(
+	System::Object^ sender,
+	System::EventArgs^ e)
+{
+	cmbDepartment->DropDownStyle =
+		ComboBoxStyle::DropDownList;
+
+	cmbProgramme->DropDownStyle =
+		ComboBoxStyle::DropDownList;
+
+	try
 	{
-		cmbDepartment->Items->Add("Computer Science");
-		cmbDepartment->Items->Add("Business Administration");
-		cmbDepartment->Items->Add("Engineering");
+		MySqlConnection^ conn = Database::GetConnection();
+		conn->Open();
+		// Load departments
+		String^ departmentQuery =
+			"SELECT departmentID, departmentName FROM departments";
 
-		cmbProgramme->Items->Add("BSc Computer Science");
-		cmbProgramme->Items->Add("BSc Business Administration");
-		cmbProgramme->Items->Add("BSc Engineering");
+		MySqlCommand^ departmentCmd =
+			gcnew MySqlCommand(departmentQuery, conn);
 
-		cmbDepartment->DropDownStyle = ComboBoxStyle::DropDownList;
-		cmbProgramme->DropDownStyle = ComboBoxStyle::DropDownList;
+		MySqlDataReader^ departmentReader =
+			departmentCmd->ExecuteReader();
+
+		DataTable^ departmentTable = gcnew DataTable();
+		departmentTable->Load(departmentReader);
+		MessageBox::Show(
+			"Departments loaded: " + departmentTable->Rows->Count.ToString()
+		);
+
+		cmbDepartment->DataSource = departmentTable;
+		cmbDepartment->DisplayMember = "departmentName";
+		cmbDepartment->ValueMember = "departmentID";
+
+		departmentReader->Close();
+
+		// Load programmes
+		String^ programmeQuery =
+			"SELECT programmeID, programmeName FROM programmes";
+
+		MySqlCommand^ programmeCmd =
+			gcnew MySqlCommand(programmeQuery, conn);
+
+		MySqlDataReader^ programmeReader =
+			programmeCmd->ExecuteReader();
+
+		DataTable^ programmeTable = gcnew DataTable();
+		programmeTable->Load(programmeReader);
+
+		cmbProgramme->DataSource = programmeTable;
+		cmbProgramme->DisplayMember = "programmeName";
+		cmbProgramme->ValueMember = "programmeID";
+
+		programmeReader->Close();
+		conn->Close();
 	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show(
+			"Error loading departments and programmes: " +
+			ex->Message);
+	}
+}
+
 	private: System::Void textBox2_TextChanged(System::Object^ sender, System::EventArgs^ e)
 	{
 	}

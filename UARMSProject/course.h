@@ -207,7 +207,7 @@ namespace UARMSProject {
 			MySqlConnection^ conn = Database::GetConnection();
 			conn->Open();
 
-			String^ query = "SELECT course_code, course_name, credits FROM courses";
+			String^ query = "SELECT courseCode, courseName, credits FROM courses";
 
 			MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(query, conn);
 			DataTable^ table = gcnew DataTable();
@@ -246,7 +246,7 @@ private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
 		MySqlConnection^ conn = Database::GetConnection();
 		conn->Open();
 
-		String^ query = "INSERT INTO courses (course_code, course_name, credits) VALUES (@code, @name, @credits)";
+		String^ query = "INSERT INTO courses (courseCode, courseName, credits) VALUES (@code, @name, @credits)";
 
 		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 		cmd->Parameters->AddWithValue("@code", code);
@@ -291,7 +291,7 @@ private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^
 		MySqlConnection^ conn = Database::GetConnection();
 		conn->Open();
 
-		String^ query = "UPDATE courses SET course_name = @name, credits = @credits WHERE course_code = @code";
+		String^ query = "UPDATE courses SET courseName = @name, credits = @credits WHERE courseCode = @code";
 
 		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 		cmd->Parameters->AddWithValue("@name", name);
@@ -335,7 +335,7 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 		MySqlConnection^ conn = Database::GetConnection();
 		conn->Open();
 
-		String^ query = "DELETE FROM courses WHERE course_code = @code";
+		String^ query = "DELETE FROM courses WHERE courseCode = @code";
 
 		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 		cmd->Parameters->AddWithValue("@code", code);
