@@ -97,6 +97,8 @@ namespace UARMSProject {
 			// label1
 			// 
 			this->label1->AutoSize = true;
+			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label1->Location = System::Drawing::Point(25, 106);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(66, 16);
@@ -106,6 +108,8 @@ namespace UARMSProject {
 			// label2
 			// 
 			this->label2->AutoSize = true;
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label2->Location = System::Drawing::Point(310, 106);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(93, 16);
@@ -115,6 +119,9 @@ namespace UARMSProject {
 			// 
 			// txtFacultyID
 			// 
+			this->txtFacultyID->BackColor = System::Drawing::Color::White;
+			this->txtFacultyID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtFacultyID->Location = System::Drawing::Point(28, 134);
 			this->txtFacultyID->Name = L"txtFacultyID";
 			this->txtFacultyID->Size = System::Drawing::Size(228, 22);
@@ -123,6 +130,9 @@ namespace UARMSProject {
 			// 
 			// txtDepartmentID
 			// 
+			this->txtDepartmentID->BackColor = System::Drawing::Color::White;
+			this->txtDepartmentID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtDepartmentID->Location = System::Drawing::Point(313, 134);
 			this->txtDepartmentID->Name = L"txtDepartmentID";
 			this->txtDepartmentID->Size = System::Drawing::Size(228, 22);
@@ -132,6 +142,8 @@ namespace UARMSProject {
 			// label3
 			// 
 			this->label3->AutoSize = true;
+			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label3->Location = System::Drawing::Point(25, 200);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(69, 16);
@@ -140,6 +152,9 @@ namespace UARMSProject {
 			// 
 			// txtPersonID
 			// 
+			this->txtPersonID->BackColor = System::Drawing::Color::White;
+			this->txtPersonID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtPersonID->Location = System::Drawing::Point(28, 243);
 			this->txtPersonID->Name = L"txtPersonID";
 			this->txtPersonID->Size = System::Drawing::Size(228, 22);
@@ -147,7 +162,10 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			this->btnAdd->BackColor = System::Drawing::Color::Green;
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->btnAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAdd->ForeColor = System::Drawing::Color::White;
 			this->btnAdd->Location = System::Drawing::Point(28, 295);
 			this->btnAdd->Name = L"btnAdd";
 			this->btnAdd->Size = System::Drawing::Size(152, 38);
@@ -158,7 +176,10 @@ namespace UARMSProject {
 			// 
 			// btnUpdate
 			// 
-			this->btnUpdate->BackColor = System::Drawing::Color::Teal;
+			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->btnUpdate->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnUpdate->ForeColor = System::Drawing::Color::White;
 			this->btnUpdate->Location = System::Drawing::Point(203, 295);
 			this->btnUpdate->Name = L"btnUpdate";
 			this->btnUpdate->Size = System::Drawing::Size(141, 38);
@@ -169,7 +190,10 @@ namespace UARMSProject {
 			// 
 			// btnView
 			// 
-			this->btnView->BackColor = System::Drawing::Color::Yellow;
+			this->btnView->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->btnView->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnView->ForeColor = System::Drawing::Color::White;
 			this->btnView->Location = System::Drawing::Point(378, 295);
 			this->btnView->Name = L"btnView";
 			this->btnView->Size = System::Drawing::Size(137, 38);
@@ -180,7 +204,10 @@ namespace UARMSProject {
 			// 
 			// btnDelete
 			// 
-			this->btnDelete->BackColor = System::Drawing::Color::Red;
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(115)), static_cast<System::Int32>(static_cast<System::Byte>(44)),
+				static_cast<System::Int32>(static_cast<System::Byte>(44)));
+			this->btnDelete->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnDelete->ForeColor = System::Drawing::Color::White;
 			this->btnDelete->Location = System::Drawing::Point(552, 295);
 			this->btnDelete->Name = L"btnDelete";
 			this->btnDelete->Size = System::Drawing::Size(146, 38);
@@ -192,6 +219,8 @@ namespace UARMSProject {
 			// label4
 			// 
 			this->label4->AutoSize = true;
+			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label4->Location = System::Drawing::Point(25, 376);
 			this->label4->Name = L"label4";
 			this->label4->Size = System::Drawing::Size(105, 16);
@@ -200,9 +229,25 @@ namespace UARMSProject {
 			// 
 			// dgvFaculty
 			// 
+			this->dgvFaculty->BackgroundColor = System::Drawing::Color::White;
+			this->dgvFaculty->ColumnHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->dgvFaculty->ColumnHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
 			this->dgvFaculty->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvFaculty->DefaultCellStyle->BackColor = System::Drawing::Color::White;
+			this->dgvFaculty->DefaultCellStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->dgvFaculty->DefaultCellStyle->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->dgvFaculty->DefaultCellStyle->SelectionForeColor = System::Drawing::Color::White;
+			this->dgvFaculty->EnableHeadersVisualStyles = false;
+			this->dgvFaculty->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->dgvFaculty->Location = System::Drawing::Point(28, 410);
 			this->dgvFaculty->Name = L"dgvFaculty";
+			this->dgvFaculty->RowHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->dgvFaculty->RowHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
 			this->dgvFaculty->RowHeadersWidth = 51;
 			this->dgvFaculty->RowTemplate->Height = 24;
 			this->dgvFaculty->Size = System::Drawing::Size(670, 150);
@@ -210,7 +255,8 @@ namespace UARMSProject {
 			// 
 			// panel1
 			// 
-			this->panel1->BackColor = System::Drawing::Color::Silver;
+			this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->panel1->Location = System::Drawing::Point(32, 22);
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(868, 61);
@@ -218,29 +264,38 @@ namespace UARMSProject {
 			// 
 			// btnCourseManagement
 			// 
+			this->btnCourseManagement->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->btnCourseManagement->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnCourseManagement->ForeColor = System::Drawing::Color::White;
 			this->btnCourseManagement->Location = System::Drawing::Point(331, 244);
 			this->btnCourseManagement->Name = L"btnCourseManagement";
 			this->btnCourseManagement->Size = System::Drawing::Size(104, 23);
 			this->btnCourseManagement->TabIndex = 13;
 			this->btnCourseManagement->Text = L"Course Management";
-			this->btnCourseManagement->UseVisualStyleBackColor = true;
+			this->btnCourseManagement->UseVisualStyleBackColor = false;
 			this->btnCourseManagement->Click += gcnew System::EventHandler(this, &FacultyManagementForm::btnCourseManagement_Click);
 			// 
 			// gradeForm
 			// 
+			this->gradeForm->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->gradeForm->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->gradeForm->ForeColor = System::Drawing::Color::White;
 			this->gradeForm->Location = System::Drawing::Point(466, 242);
 			this->gradeForm->Name = L"gradeForm";
 			this->gradeForm->Size = System::Drawing::Size(75, 23);
 			this->gradeForm->TabIndex = 14;
 			this->gradeForm->Text = L"Grade Management";
-			this->gradeForm->UseVisualStyleBackColor = true;
+			this->gradeForm->UseVisualStyleBackColor = false;
 			this->gradeForm->Click += gcnew System::EventHandler(this, &FacultyManagementForm::button1_Click);
 			// 
 			// FacultyManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::WhiteSmoke;
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)));
 			this->ClientSize = System::Drawing::Size(912, 529);
 			this->Controls->Add(this->gradeForm);
 			this->Controls->Add(this->btnCourseManagement);
@@ -383,80 +438,80 @@ namespace UARMSProject {
 			MessageBox::Show("Error updating faculty: " + ex->Message);
 		}
 	}
-private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e) {
-	try
-	{
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+	private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e) {
+		try
+		{
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
 
-		String^ query = "SELECT facultyID, personID, departmentID FROM faculty";
+			String^ query = "SELECT facultyID, personID, departmentID FROM faculty";
 
-		MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(query, conn);
-		DataTable^ table = gcnew DataTable();
+			MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(query, conn);
+			DataTable^ table = gcnew DataTable();
 
-		adapter->Fill(table);
+			adapter->Fill(table);
 
-		dgvFaculty->DataSource = table;
+			dgvFaculty->DataSource = table;
 
-		conn->Close();
-	}
-	catch (System::Exception^ ex)
-	{
-		MessageBox::Show("Error viewing faculty: " + ex->Message);
-	}
-}
-private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ facultyID = txtFacultyID->Text->Trim();
-
-	if (facultyID == "") {
-		MessageBox::Show("Please enter or select a Faculty ID.");
-		return;
-	}
-
-	System::Windows::Forms::DialogResult result =
-		MessageBox::Show(
-			"Are you sure you want to delete this faculty record?",
-			"Confirm Delete",
-			MessageBoxButtons::YesNo,
-			MessageBoxIcon::Warning
-		);
-
-	if (result != System::Windows::Forms::DialogResult::Yes)
-		return;
-
-	try {
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
-
-		String^ query = "DELETE FROM faculty WHERE facultyID = @facultyID";
-
-		MySqlCommand^ command = gcnew MySqlCommand(query, conn);
-		command->Parameters->AddWithValue("@facultyID", facultyID);
-
-		int rows = command->ExecuteNonQuery();
-		conn->Close();
-
-		if (rows > 0) {
-			MessageBox::Show("Faculty deleted successfully!");
-			txtFacultyID->Clear();
-			txtPersonID->Clear();
-			txtDepartmentID->Clear();
+			conn->Close();
 		}
-		else {
-			MessageBox::Show("No matching faculty record found.");
+		catch (System::Exception^ ex)
+		{
+			MessageBox::Show("Error viewing faculty: " + ex->Message);
 		}
 	}
-	catch (System::Exception^ ex) {
-		MessageBox::Show("Error deleting faculty: " + ex->Message);
+	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ facultyID = txtFacultyID->Text->Trim();
+
+		if (facultyID == "") {
+			MessageBox::Show("Please enter or select a Faculty ID.");
+			return;
+		}
+
+		System::Windows::Forms::DialogResult result =
+			MessageBox::Show(
+				"Are you sure you want to delete this faculty record?",
+				"Confirm Delete",
+				MessageBoxButtons::YesNo,
+				MessageBoxIcon::Warning
+			);
+
+		if (result != System::Windows::Forms::DialogResult::Yes)
+			return;
+
+		try {
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
+
+			String^ query = "DELETE FROM faculty WHERE facultyID = @facultyID";
+
+			MySqlCommand^ command = gcnew MySqlCommand(query, conn);
+			command->Parameters->AddWithValue("@facultyID", facultyID);
+
+			int rows = command->ExecuteNonQuery();
+			conn->Close();
+
+			if (rows > 0) {
+				MessageBox::Show("Faculty deleted successfully!");
+				txtFacultyID->Clear();
+				txtPersonID->Clear();
+				txtDepartmentID->Clear();
+			}
+			else {
+				MessageBox::Show("No matching faculty record found.");
+			}
+		}
+		catch (System::Exception^ ex) {
+			MessageBox::Show("Error deleting faculty: " + ex->Message);
+		}
 	}
-}
-private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e) {
-	course^ courseForm = gcnew course();
-	courseForm->Show();
-}
-private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
-	GradeManagementForm^ gradeForm = gcnew GradeManagementForm();
-	gradeForm->Show();
-}
-};
+	private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e) {
+		course^ courseForm = gcnew course();
+		courseForm->Show();
+	}
+	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+		GradeManagementForm^ gradeForm = gcnew GradeManagementForm();
+		gradeForm->Show();
+	}
+	};
 }

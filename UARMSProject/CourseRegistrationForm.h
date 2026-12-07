@@ -81,7 +81,7 @@ namespace UARMSProject {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -97,13 +97,13 @@ namespace UARMSProject {
 			this->cmbSemester = (gcnew System::Windows::Forms::ComboBox());
 			this->lblAvailableCourses = (gcnew System::Windows::Forms::Label());
 			this->dgvAvailableCourses = (gcnew System::Windows::Forms::DataGridView());
-			this->lblSelectedCredits = (gcnew System::Windows::Forms::Label());
-			this->btnRegister = (gcnew System::Windows::Forms::Button());
-			this->btnClear = (gcnew System::Windows::Forms::Button());
 			this->colSelect = (gcnew System::Windows::Forms::DataGridViewCheckBoxColumn());
 			this->colCourseCode = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCourseName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCredits = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->lblSelectedCredits = (gcnew System::Windows::Forms::Label());
+			this->btnRegister = (gcnew System::Windows::Forms::Button());
+			this->btnClear = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvAvailableCourses))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -182,43 +182,6 @@ namespace UARMSProject {
 			this->dgvAvailableCourses->Size = System::Drawing::Size(666, 229);
 			this->dgvAvailableCourses->TabIndex = 6;
 			// 
-			// lblSelectedCredits
-			// 
-			this->lblSelectedCredits->AutoSize = true;
-			this->lblSelectedCredits->Location = System::Drawing::Point(64, 501);
-			this->lblSelectedCredits->Name = L"lblSelectedCredits";
-			this->lblSelectedCredits->Size = System::Drawing::Size(130, 20);
-			this->lblSelectedCredits->TabIndex = 7;
-			this->lblSelectedCredits->Text = L"Selected Credits:";
-			// 
-			// btnRegister
-			// 
-			this->btnRegister->BackColor = System::Drawing::Color::SteelBlue;
-			this->btnRegister->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnRegister->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->btnRegister->ForeColor = System::Drawing::Color::White;
-			this->btnRegister->Location = System::Drawing::Point(631, 150);
-			this->btnRegister->Name = L"btnRegister";
-			this->btnRegister->Size = System::Drawing::Size(145, 49);
-			this->btnRegister->TabIndex = 8;
-			this->btnRegister->Text = L"Register";
-			this->btnRegister->UseVisualStyleBackColor = false;
-			// 
-			// btnClear
-			// 
-			this->btnClear->BackColor = System::Drawing::Color::Gray;
-			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnClear->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->btnClear->ForeColor = System::Drawing::Color::White;
-			this->btnClear->Location = System::Drawing::Point(631, 65);
-			this->btnClear->Name = L"btnClear";
-			this->btnClear->Size = System::Drawing::Size(145, 52);
-			this->btnClear->TabIndex = 9;
-			this->btnClear->Text = L"Clear";
-			this->btnClear->UseVisualStyleBackColor = false;
-			// 
 			// colSelect
 			// 
 			this->colSelect->HeaderText = L"Select";
@@ -246,6 +209,43 @@ namespace UARMSProject {
 			this->colCredits->Name = L"colCredits";
 			this->colCredits->ReadOnly = true;
 			// 
+			// lblSelectedCredits
+			// 
+			this->lblSelectedCredits->AutoSize = true;
+			this->lblSelectedCredits->Location = System::Drawing::Point(64, 501);
+			this->lblSelectedCredits->Name = L"lblSelectedCredits";
+			this->lblSelectedCredits->Size = System::Drawing::Size(130, 20);
+			this->lblSelectedCredits->TabIndex = 7;
+			this->lblSelectedCredits->Text = L"Selected Credits:";
+			// 
+			// btnRegister
+			// 
+			this->btnRegister->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
+			this->btnRegister->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnRegister->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->btnRegister->ForeColor = System::Drawing::Color::White;
+			this->btnRegister->Location = System::Drawing::Point(631, 150);
+			this->btnRegister->Name = L"btnRegister";
+			this->btnRegister->Size = System::Drawing::Size(145, 49);
+			this->btnRegister->TabIndex = 8;
+			this->btnRegister->Text = L"Register";
+			this->btnRegister->UseVisualStyleBackColor = false;
+			// 
+			// btnClear
+			// 
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
+			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnClear->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->btnClear->ForeColor = System::Drawing::Color::White;
+			this->btnClear->Location = System::Drawing::Point(631, 65);
+			this->btnClear->Name = L"btnClear";
+			this->btnClear->Size = System::Drawing::Size(145, 52);
+			this->btnClear->TabIndex = 9;
+			this->btnClear->Text = L"Clear";
+			this->btnClear->UseVisualStyleBackColor = false;
+			// 
 			// CourseRegistrationForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
@@ -261,8 +261,11 @@ namespace UARMSProject {
 			this->Controls->Add(this->txtStudentID);
 			this->Controls->Add(this->lblStudentID);
 			this->Controls->Add(this->lblTitle);
+			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
+			this->lblTitle->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->Name = L"CourseRegistrationForm";
 			this->Text = L"CourseRegistrationForm";
+			this->Load += gcnew System::EventHandler(this, &CourseRegistrationForm::CourseRegistrationForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvAvailableCourses))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
@@ -287,7 +290,7 @@ namespace UARMSProject {
 				String^ courseName = reader->GetString("courseName");
 				int credits = Convert::ToInt32(reader["credits"]);
 
-				int rowIndex = dgvAvailableCourses->Rows->Add(false,courseCode,courseName,credits);
+				int rowIndex = dgvAvailableCourses->Rows->Add(false, courseCode, courseName, credits);
 				dgvAvailableCourses->Rows[rowIndex]->Tag = courseCode;
 			}
 			reader->Close();
@@ -451,6 +454,8 @@ namespace UARMSProject {
 				conn->Close();
 			}
 		}
+	}
+	private: System::Void CourseRegistrationForm_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
 	};
 }
