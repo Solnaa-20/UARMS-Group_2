@@ -58,7 +58,6 @@ namespace UARMSProject {
 	private: System::Windows::Forms::Label^ btnSelectRegistration;
 	private: System::Windows::Forms::Button^ btnSelect;
 	private: System::Windows::Forms::Button^ btnCalculateGPA;
-	private: System::Windows::Forms::TextBox^ textBox1;
 
 
 
@@ -97,13 +96,14 @@ namespace UARMSProject {
 			this->btnSelectRegistration = (gcnew System::Windows::Forms::Label());
 			this->btnSelect = (gcnew System::Windows::Forms::Button());
 			this->btnCalculateGPA = (gcnew System::Windows::Forms::Button());
-			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// label1
 			// 
 			this->label1->AutoSize = true;
+			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label1->Location = System::Drawing::Point(10, 28);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(124, 16);
@@ -112,6 +112,10 @@ namespace UARMSProject {
 			// 
 			// txtStudentID
 			// 
+			this->txtStudentID->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)));
+			this->txtStudentID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtStudentID->Location = System::Drawing::Point(159, 22);
 			this->txtStudentID->Name = L"txtStudentID";
 			this->txtStudentID->ReadOnly = true;
@@ -121,6 +125,8 @@ namespace UARMSProject {
 			// btnCourseCode
 			// 
 			this->btnCourseCode->AutoSize = true;
+			this->btnCourseCode->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->btnCourseCode->Location = System::Drawing::Point(14, 65);
 			this->btnCourseCode->Name = L"btnCourseCode";
 			this->btnCourseCode->Size = System::Drawing::Size(85, 16);
@@ -129,6 +135,9 @@ namespace UARMSProject {
 			// 
 			// txtGradePoints
 			// 
+			this->txtGradePoints->BackColor = System::Drawing::Color::White;
+			this->txtGradePoints->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtGradePoints->Location = System::Drawing::Point(159, 59);
 			this->txtGradePoints->Name = L"txtGradePoints";
 			this->txtGradePoints->Size = System::Drawing::Size(288, 22);
@@ -137,6 +146,8 @@ namespace UARMSProject {
 			// label2
 			// 
 			this->label2->AutoSize = true;
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label2->Location = System::Drawing::Point(14, 93);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(43, 16);
@@ -145,6 +156,9 @@ namespace UARMSProject {
 			// 
 			// txtScore
 			// 
+			this->txtScore->BackColor = System::Drawing::Color::White;
+			this->txtScore->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtScore->Location = System::Drawing::Point(159, 87);
 			this->txtScore->Name = L"txtScore";
 			this->txtScore->Size = System::Drawing::Size(288, 22);
@@ -153,6 +167,8 @@ namespace UARMSProject {
 			// label3
 			// 
 			this->label3->AutoSize = true;
+			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label3->Location = System::Drawing::Point(14, 123);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(81, 16);
@@ -161,6 +177,9 @@ namespace UARMSProject {
 			// 
 			// txtLetterGrade
 			// 
+			this->txtLetterGrade->BackColor = System::Drawing::Color::White;
+			this->txtLetterGrade->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtLetterGrade->Location = System::Drawing::Point(159, 120);
 			this->txtLetterGrade->Name = L"txtLetterGrade";
 			this->txtLetterGrade->Size = System::Drawing::Size(288, 22);
@@ -173,7 +192,7 @@ namespace UARMSProject {
 			this->btnAdd->Size = System::Drawing::Size(150, 40);
 			this->btnAdd->TabIndex = 8;
 			this->btnAdd->Text = L"Add";
-			this->btnAdd->UseVisualStyleBackColor = true;
+			this->btnAdd->UseVisualStyleBackColor = false;
 			this->btnAdd->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnAdd_Click);
 			// 
 			// btnView
@@ -183,7 +202,7 @@ namespace UARMSProject {
 			this->btnView->Size = System::Drawing::Size(150, 37);
 			this->btnView->TabIndex = 9;
 			this->btnView->Text = L"View";
-			this->btnView->UseVisualStyleBackColor = true;
+			this->btnView->UseVisualStyleBackColor = false;
 			this->btnView->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnView_Click);
 			// 
 			// btnUpdate
@@ -193,7 +212,7 @@ namespace UARMSProject {
 			this->btnUpdate->Size = System::Drawing::Size(150, 34);
 			this->btnUpdate->TabIndex = 11;
 			this->btnUpdate->Text = L"Update";
-			this->btnUpdate->UseVisualStyleBackColor = true;
+			this->btnUpdate->UseVisualStyleBackColor = false;
 			this->btnUpdate->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnUpdate_Click);
 			// 
 			// btnDelete
@@ -203,17 +222,33 @@ namespace UARMSProject {
 			this->btnDelete->Size = System::Drawing::Size(150, 37);
 			this->btnDelete->TabIndex = 12;
 			this->btnDelete->Text = L"Delete";
-			this->btnDelete->UseVisualStyleBackColor = true;
+			this->btnDelete->UseVisualStyleBackColor = false;
 			this->btnDelete->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnDelete_Click);
 			// 
 			// dgvGrades
 			// 
 			this->dgvGrades->AllowUserToAddRows = false;
+			this->dgvGrades->BackgroundColor = System::Drawing::Color::White;
+			this->dgvGrades->ColumnHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->dgvGrades->ColumnHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
 			this->dgvGrades->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvGrades->DefaultCellStyle->BackColor = System::Drawing::Color::White;
+			this->dgvGrades->DefaultCellStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->dgvGrades->DefaultCellStyle->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->dgvGrades->DefaultCellStyle->SelectionForeColor = System::Drawing::Color::White;
+			this->dgvGrades->EnableHeadersVisualStyles = false;
+			this->dgvGrades->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->dgvGrades->Location = System::Drawing::Point(15, 349);
 			this->dgvGrades->MultiSelect = false;
 			this->dgvGrades->Name = L"dgvGrades";
 			this->dgvGrades->ReadOnly = true;
+			this->dgvGrades->RowHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->dgvGrades->RowHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
 			this->dgvGrades->RowHeadersWidth = 51;
 			this->dgvGrades->RowTemplate->Height = 24;
 			this->dgvGrades->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
@@ -224,6 +259,8 @@ namespace UARMSProject {
 			// lb4
 			// 
 			this->lb4->AutoSize = true;
+			this->lb4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->lb4->Location = System::Drawing::Point(14, 159);
 			this->lb4->Name = L"lb4";
 			this->lb4->Size = System::Drawing::Size(96, 16);
@@ -232,6 +269,10 @@ namespace UARMSProject {
 			// 
 			// txtGradeID
 			// 
+			this->txtGradeID->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)));
+			this->txtGradeID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtGradeID->Location = System::Drawing::Point(159, 153);
 			this->txtGradeID->Name = L"txtGradeID";
 			this->txtGradeID->ReadOnly = true;
@@ -241,6 +282,8 @@ namespace UARMSProject {
 			// label4
 			// 
 			this->label4->AutoSize = true;
+			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label4->Location = System::Drawing::Point(14, 191);
 			this->label4->Name = L"label4";
 			this->label4->Size = System::Drawing::Size(95, 16);
@@ -249,6 +292,10 @@ namespace UARMSProject {
 			// 
 			// txtRegistrationID
 			// 
+			this->txtRegistrationID->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)));
+			this->txtRegistrationID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtRegistrationID->Location = System::Drawing::Point(159, 191);
 			this->txtRegistrationID->Name = L"txtRegistrationID";
 			this->txtRegistrationID->ReadOnly = true;
@@ -258,6 +305,8 @@ namespace UARMSProject {
 			// btnSelectRegistration
 			// 
 			this->btnSelectRegistration->AutoSize = true;
+			this->btnSelectRegistration->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->btnSelectRegistration->Location = System::Drawing::Point(14, 225);
 			this->btnSelectRegistration->Name = L"btnSelectRegistration";
 			this->btnSelectRegistration->Size = System::Drawing::Size(68, 16);
@@ -287,20 +336,13 @@ namespace UARMSProject {
 			this->btnCalculateGPA->UseVisualStyleBackColor = false;
 			this->btnCalculateGPA->Click += gcnew System::EventHandler(this, &GradeManagementForm::btnCalculateGPA_Click);
 			// 
-			// textBox1
-			// 
-			this->textBox1->Location = System::Drawing::Point(159, 219);
-			this->textBox1->Name = L"textBox1";
-			this->textBox1->ReadOnly = true;
-			this->textBox1->Size = System::Drawing::Size(288, 22);
-			this->textBox1->TabIndex = 22;
-			// 
 			// GradeManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)));
 			this->ClientSize = System::Drawing::Size(882, 553);
-			this->Controls->Add(this->textBox1);
 			this->Controls->Add(this->btnCalculateGPA);
 			this->Controls->Add(this->btnSelect);
 			this->Controls->Add(this->btnSelectRegistration);
@@ -412,225 +454,224 @@ namespace UARMSProject {
 		}
 	}
 
-private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e)
-{
-	try
+	private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e)
 	{
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
-
-		String^ query =
-			"SELECT g.gradeID, g.registrationID, s.studentID, "
-			"g.score, g.letterGrade, g.gradePoints "
-			"FROM grades g "
-			"INNER JOIN courseRegistrations r "
-			"ON g.registrationID = r.registrationID "
-			"INNER JOIN students s "
-			"ON r.studentID = s.studentID";
-
-		MySqlDataAdapter^ adapter =
-			gcnew MySqlDataAdapter(query, conn);
-
-		DataTable^ table = gcnew DataTable();
-		adapter->Fill(table);
-
-		dgvGrades->DataSource = table;
-	}
-	catch (Exception^ ex)
-	{
-		MessageBox::Show("Error loading grades: " + ex->Message);
-	}
-}
-
-	
-private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
-
-	try
-	{
-		if (String::IsNullOrWhiteSpace(txtGradeID->Text))
+		try
 		{
-			MessageBox::Show("Please select a grade from the table first.");
-			return;
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
+
+			String^ query =
+				"SELECT g.gradeID, g.registrationID, s.studentID, "
+				"g.score, g.letterGrade, g.gradePoints "
+				"FROM grades g "
+				"INNER JOIN courseRegistrations r "
+				"ON g.registrationID = r.registrationID "
+				"INNER JOIN students s "
+				"ON r.studentID = s.studentID";
+
+			MySqlDataAdapter^ adapter =
+				gcnew MySqlDataAdapter(query, conn);
+
+			DataTable^ table = gcnew DataTable();
+			adapter->Fill(table);
+
+			dgvGrades->DataSource = table;
 		}
-
-		if (String::IsNullOrWhiteSpace(txtScore->Text) ||
-			String::IsNullOrWhiteSpace(txtLetterGrade->Text) ||
-			String::IsNullOrWhiteSpace(txtGradePoints->Text))
+		catch (Exception^ ex)
 		{
-			MessageBox::Show("Please enter the score, letter grade and grade points.");
-			return;
-		}
-
-		int gradeID = Convert::ToInt32(txtGradeID->Text);
-		System::Decimal score = Convert::ToDecimal(txtScore->Text);
-		String^ letterGrade = txtLetterGrade->Text;
-		System::Decimal gradePoints = Convert::ToDecimal(txtGradePoints->Text);
-
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
-
-		String^ query =
-			"UPDATE grades SET "
-			"score = @score, "
-			"letterGrade = @letterGrade, "
-			"gradePoints = @gradePoints "
-			"WHERE gradeID = @gradeID";
-
-		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
-
-		cmd->Parameters->AddWithValue("@score", score);
-		cmd->Parameters->AddWithValue("@letterGrade", letterGrade);
-		cmd->Parameters->AddWithValue("@gradePoints", gradePoints);
-		cmd->Parameters->AddWithValue("@gradeID", gradeID);
-
-		int rowsAffected = cmd->ExecuteNonQuery();
-
-		conn->Close();
-
-		if (rowsAffected > 0)
-		{
-			MessageBox::Show("Grade updated successfully!");
-			btnView_Click(sender, e);
-		}
-		else
-		{
-			MessageBox::Show("No grade was updated. Please check the selected Grade ID.");
+			MessageBox::Show("Error loading grades: " + ex->Message);
 		}
 	}
-	catch (Exception^ ex)
-	{
-		MessageBox::Show("Error updating grade: " + ex->Message);
-	}
 
-}
-private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+		private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
 
-	try
-	{
-		if (String::IsNullOrWhiteSpace(txtGradeID->Text))
+		try
 		{
-			MessageBox::Show("Please select a grade from the table first.");
-			return;
+			if (String::IsNullOrWhiteSpace(txtGradeID->Text))
+			{
+				MessageBox::Show("Please select a grade from the table first.");
+				return;
+			}
+
+			if (String::IsNullOrWhiteSpace(txtScore->Text) ||
+				String::IsNullOrWhiteSpace(txtLetterGrade->Text) ||
+				String::IsNullOrWhiteSpace(txtGradePoints->Text))
+			{
+				MessageBox::Show("Please enter the score, letter grade and grade points.");
+				return;
+			}
+
+			int gradeID = Convert::ToInt32(txtGradeID->Text);
+			System::Decimal score = Convert::ToDecimal(txtScore->Text);
+			String^ letterGrade = txtLetterGrade->Text;
+			System::Decimal gradePoints = Convert::ToDecimal(txtGradePoints->Text);
+
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
+
+			String^ query =
+				"UPDATE grades SET "
+				"score = @score, "
+				"letterGrade = @letterGrade, "
+				"gradePoints = @gradePoints "
+				"WHERE gradeID = @gradeID";
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+			cmd->Parameters->AddWithValue("@score", score);
+			cmd->Parameters->AddWithValue("@letterGrade", letterGrade);
+			cmd->Parameters->AddWithValue("@gradePoints", gradePoints);
+			cmd->Parameters->AddWithValue("@gradeID", gradeID);
+
+			int rowsAffected = cmd->ExecuteNonQuery();
+
+			conn->Close();
+
+			if (rowsAffected > 0)
+			{
+				MessageBox::Show("Grade updated successfully!");
+				btnView_Click(sender, e);
+			}
+			else
+			{
+				MessageBox::Show("No grade was updated. Please check the selected Grade ID.");
+			}
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show("Error updating grade: " + ex->Message);
 		}
 
-		int gradeID = Convert::ToInt32(txtGradeID->Text);
+	}
+	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
 
-		System::Windows::Forms::DialogResult result =
-			System::Windows::Forms::MessageBox::Show(
-				"Are you sure you want to delete this grade?",
-				"Confirm Delete",
-				System::Windows::Forms::MessageBoxButtons::YesNo,
-				System::Windows::Forms::MessageBoxIcon::Warning
-			);
-
-		if (result != System::Windows::Forms::DialogResult::Yes)
+		try
 		{
-			return;
+			if (String::IsNullOrWhiteSpace(txtGradeID->Text))
+			{
+				MessageBox::Show("Please select a grade from the table first.");
+				return;
+			}
+
+			int gradeID = Convert::ToInt32(txtGradeID->Text);
+
+			System::Windows::Forms::DialogResult result =
+				System::Windows::Forms::MessageBox::Show(
+					"Are you sure you want to delete this grade?",
+					"Confirm Delete",
+					System::Windows::Forms::MessageBoxButtons::YesNo,
+					System::Windows::Forms::MessageBoxIcon::Warning
+				);
+
+			if (result != System::Windows::Forms::DialogResult::Yes)
+			{
+				return;
+			}
+
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
+
+			String^ query =
+				"DELETE FROM grades WHERE gradeID = @gradeID";
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+			cmd->Parameters->AddWithValue("@gradeID", gradeID);
+
+			int rowsAffected = cmd->ExecuteNonQuery();
+
+			conn->Close();
+
+			if (rowsAffected > 0)
+			{
+				MessageBox::Show("Grade deleted successfully!");
+
+				txtGradeID->Clear();
+				txtRegistrationID->Clear();
+				txtStudentID->Clear();
+				txtScore->Clear();
+				txtLetterGrade->Clear();
+				txtGradePoints->Clear();
+
+				btnView_Click(sender, e);
+			}
+			else
+			{
+				MessageBox::Show("No grade was deleted. Please check the selected Grade ID.");
+			}
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show("Error deleting grade: " + ex->Message);
 		}
 
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
-
-		String^ query =
-			"DELETE FROM grades WHERE gradeID = @gradeID";
-
-		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
-		cmd->Parameters->AddWithValue("@gradeID", gradeID);
-
-		int rowsAffected = cmd->ExecuteNonQuery();
-
-		conn->Close();
-
-		if (rowsAffected > 0)
-		{
-			MessageBox::Show("Grade deleted successfully!");
-
-			txtGradeID->Clear();
-			txtRegistrationID->Clear();
-			txtStudentID->Clear();
-			txtScore->Clear();
-			txtLetterGrade->Clear();
-			txtGradePoints->Clear();
-
-			btnView_Click(sender, e);
-		}
-		else
-		{
-			MessageBox::Show("No grade was deleted. Please check the selected Grade ID.");
-		}
 	}
-	catch (Exception^ ex)
-	{
-		MessageBox::Show("Error deleting grade: " + ex->Message);
+	private: System::Void GradeManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
 
-}
-private: System::Void GradeManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
-}
+	private: System::Void btnCalculateGPA_Click(System::Object^ sender, System::EventArgs^ e) {
 
-private: System::Void btnCalculateGPA_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ studentID = txtStudentID->Text->Trim();
 
-	String^ studentID = txtStudentID->Text->Trim();
-
-	if (String::IsNullOrWhiteSpace(studentID))
-	{
-		MessageBox::Show(
-			"Select a student's grade record first.",
-			"GPA Calculation"
-		);
-		return;
-	}
-
-	try
-	{
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
-
-		String^ query =
-			"SELECT "
-			"SUM(g.gradePoints * c.credits) / SUM(c.credits) "
-			"FROM grades g "
-			"INNER JOIN courseRegistrations r "
-			"ON g.registrationID = r.registrationID "
-			"INNER JOIN courses c "
-			"ON r.courseCode = c.courseCode "
-			"WHERE r.studentID = @studentID "
-			"AND g.gradePoints IS NOT NULL "
-			"AND c.credits IS NOT NULL";
-
-		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
-
-		cmd->Parameters->AddWithValue("@studentID", studentID);
-
-		Object^ result = cmd->ExecuteScalar();
-
-		conn->Close();
-
-		if (result == nullptr || result == DBNull::Value)
+		if (String::IsNullOrWhiteSpace(studentID))
 		{
 			MessageBox::Show(
-				"This student has no graded course registrations.",
+				"Select a student's grade record first.",
 				"GPA Calculation"
 			);
 			return;
 		}
 
-		Decimal gpa = Convert::ToDecimal(result);
+		try
+		{
+			MySqlConnection^ conn = Database::GetConnection();
+			conn->Open();
 
-		MessageBox::Show(
-			"Student ID: " + studentID +
-			"\nGPA: " + gpa.ToString("F2"),
-			"GPA Result"
-		);
+			String^ query =
+				"SELECT "
+				"SUM(g.gradePoints * c.credits) / SUM(c.credits) "
+				"FROM grades g "
+				"INNER JOIN courseRegistrations r "
+				"ON g.registrationID = r.registrationID "
+				"INNER JOIN courses c "
+				"ON r.courseCode = c.courseCode "
+				"WHERE r.studentID = @studentID "
+				"AND g.gradePoints IS NOT NULL "
+				"AND c.credits IS NOT NULL";
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+
+			cmd->Parameters->AddWithValue("@studentID", studentID);
+
+			Object^ result = cmd->ExecuteScalar();
+
+			conn->Close();
+
+			if (result == nullptr || result == DBNull::Value)
+			{
+				MessageBox::Show(
+					"This student has no graded course registrations.",
+					"GPA Calculation"
+				);
+				return;
+			}
+
+			Decimal gpa = Convert::ToDecimal(result);
+
+			MessageBox::Show(
+				"Student ID: " + studentID +
+				"\nGPA: " + gpa.ToString("F2"),
+				"GPA Result"
+			);
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show(
+				"Error calculating GPA: " + ex->Message,
+				"Database Error"
+			);
+		}
 	}
-	catch (Exception^ ex)
-	{
-		MessageBox::Show(
-			"Error calculating GPA: " + ex->Message,
-			"Database Error"
-		);
-	}
-}
 
 private: System::Void btnSelectRegistration_Click(
 	System::Object^ sender,
@@ -648,6 +689,9 @@ private: System::Void btnSelectRegistration_Click(
 		txtStudentID->Text =
 			selectionForm->SelectedStudentID.ToString();
 	}
+
+	delete selectionForm;
 }
-};
-	}
+
+	};
+}

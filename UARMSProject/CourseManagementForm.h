@@ -90,7 +90,7 @@ namespace UARMSProject {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 	private:
@@ -203,7 +203,7 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			this->btnAdd->BackColor = System::Drawing::Color::SeaGreen;
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->btnAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAdd->ForeColor = System::Drawing::Color::White;
 			this->btnAdd->Location = System::Drawing::Point(795, 24);
@@ -215,7 +215,7 @@ namespace UARMSProject {
 			// 
 			// btnUpdate
 			// 
-			this->btnUpdate->BackColor = System::Drawing::Color::SteelBlue;
+			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
 			this->btnUpdate->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnUpdate->ForeColor = System::Drawing::Color::White;
 			this->btnUpdate->Location = System::Drawing::Point(795, 100);
@@ -227,7 +227,7 @@ namespace UARMSProject {
 			// 
 			// btnDelete
 			// 
-			this->btnDelete->BackColor = System::Drawing::Color::Firebrick;
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(115, 44, 44);
 			this->btnDelete->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnDelete->ForeColor = System::Drawing::Color::White;
 			this->btnDelete->Location = System::Drawing::Point(795, 184);
@@ -239,7 +239,7 @@ namespace UARMSProject {
 			// 
 			// btnClear
 			// 
-			this->btnClear->BackColor = System::Drawing::Color::SlateGray;
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
 			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnClear->ForeColor = System::Drawing::Color::White;
 			this->btnClear->Location = System::Drawing::Point(795, 275);
@@ -349,6 +349,8 @@ namespace UARMSProject {
 			this->Controls->Add(this->lblCreditHours);
 			this->Controls->Add(this->lblCourseCode);
 			this->Controls->Add(this->lblCourseName);
+			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
+			this->groupBox1->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->Name = L"CourseManagementForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Course Management";
@@ -603,5 +605,5 @@ private: System::Void CourseManagementForm_Load(
 	{
 	}
 
-};
+	};
 }

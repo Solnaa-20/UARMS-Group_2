@@ -1,5 +1,6 @@
 #pragma once
 #include "MainDashboardForm.h"
+#include "Database.h"
 
 namespace UARMSProject {
 
@@ -9,6 +10,9 @@ namespace UARMSProject {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace MySql::Data::MySqlClient;
+	using namespace System::Security::Cryptography;
+	using namespace System::Text;
 
 	/// <summary>
 	/// Summary for LoginForm
@@ -35,6 +39,7 @@ namespace UARMSProject {
 				delete components;
 			}
 		}
+
 	private: System::Windows::Forms::Panel^ pnlBrand;
 	private: System::Windows::Forms::Label^ lblTitle;
 
@@ -45,15 +50,8 @@ namespace UARMSProject {
 	private: System::Windows::Forms::LinkLabel^ ForgotPassword;
 	private: System::Windows::Forms::Button^ btnLogin;
 	private: System::Windows::Forms::PictureBox^ picLogin;
+
 	protected:
-
-
-
-
-
-
-
-
 
 	protected:
 
@@ -61,7 +59,7 @@ namespace UARMSProject {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -71,6 +69,7 @@ namespace UARMSProject {
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(LoginForm::typeid));
+
 			this->pnlBrand = (gcnew System::Windows::Forms::Panel());
 			this->picLogin = (gcnew System::Windows::Forms::PictureBox());
 			this->lblTitle = (gcnew System::Windows::Forms::Label());
@@ -80,12 +79,14 @@ namespace UARMSProject {
 			this->txtPassword = (gcnew System::Windows::Forms::TextBox());
 			this->ForgotPassword = (gcnew System::Windows::Forms::LinkLabel());
 			this->btnLogin = (gcnew System::Windows::Forms::Button());
+
 			this->pnlBrand->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picLogin))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pnlBrand
 			// 
+			this->pnlBrand->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
 			this->pnlBrand->Controls->Add(this->picLogin);
 			this->pnlBrand->Location = System::Drawing::Point(1, 0);
 			this->pnlBrand->Name = L"pnlBrand";
@@ -107,9 +108,9 @@ namespace UARMSProject {
 			// lblTitle
 			// 
 			this->lblTitle->AutoSize = true;
-			this->lblTitle->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 22, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblTitle->ForeColor = System::Drawing::Color::DarkBlue;
+			this->lblTitle->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 22, System::Drawing::FontStyle::Bold));
+			this->lblTitle->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->lblTitle->Location = System::Drawing::Point(387, 36);
 			this->lblTitle->Name = L"lblTitle";
 			this->lblTitle->Size = System::Drawing::Size(361, 52);
@@ -120,8 +121,9 @@ namespace UARMSProject {
 			// lblEmail
 			// 
 			this->lblEmail->AutoSize = true;
-			this->lblEmail->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->lblEmail->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 9, System::Drawing::FontStyle::Regular));
+			this->lblEmail->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
 			this->lblEmail->Location = System::Drawing::Point(377, 128);
 			this->lblEmail->Name = L"lblEmail";
 			this->lblEmail->Size = System::Drawing::Size(59, 22);
@@ -130,18 +132,22 @@ namespace UARMSProject {
 			// 
 			// txtEmail
 			// 
-			this->txtEmail->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->txtEmail->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 11, System::Drawing::FontStyle::Regular));
 			this->txtEmail->Location = System::Drawing::Point(381, 166);
 			this->txtEmail->Name = L"txtEmail";
 			this->txtEmail->Size = System::Drawing::Size(350, 37);
 			this->txtEmail->TabIndex = 4;
+			this->txtEmail->BackColor = System::Drawing::Color::White;
+			this->txtEmail->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
+			this->txtEmail->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			// 
 			// lblPassword
 			// 
 			this->lblPassword->AutoSize = true;
-			this->lblPassword->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->lblPassword->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 9, System::Drawing::FontStyle::Regular));
+			this->lblPassword->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
 			this->lblPassword->Location = System::Drawing::Point(377, 242);
 			this->lblPassword->Name = L"lblPassword";
 			this->lblPassword->Size = System::Drawing::Size(99, 22);
@@ -150,20 +156,23 @@ namespace UARMSProject {
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->txtPassword->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 11, System::Drawing::FontStyle::Regular));
 			this->txtPassword->Location = System::Drawing::Point(381, 282);
 			this->txtPassword->Name = L"txtPassword";
 			this->txtPassword->PasswordChar = '*';
 			this->txtPassword->Size = System::Drawing::Size(350, 37);
 			this->txtPassword->TabIndex = 6;
+			this->txtPassword->BackColor = System::Drawing::Color::White;
+			this->txtPassword->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
+			this->txtPassword->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			// 
 			// ForgotPassword
 			// 
 			this->ForgotPassword->AutoSize = true;
-			this->ForgotPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->ForgotPassword->LinkColor = System::Drawing::Color::RoyalBlue;
+			this->ForgotPassword->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 9, System::Drawing::FontStyle::Regular));
+			this->ForgotPassword->LinkColor = System::Drawing::Color::FromArgb(115, 44, 44);
 			this->ForgotPassword->Location = System::Drawing::Point(664, 349);
 			this->ForgotPassword->Name = L"ForgotPassword";
 			this->ForgotPassword->Size = System::Drawing::Size(156, 25);
@@ -173,10 +182,12 @@ namespace UARMSProject {
 			// 
 			// btnLogin
 			// 
-			this->btnLogin->BackColor = System::Drawing::Color::DarkBlue;
+			this->btnLogin->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->btnLogin->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnLogin->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->btnLogin->FlatAppearance->BorderColor =
+				System::Drawing::Color::FromArgb(107, 39, 55);
+			this->btnLogin->Font = (gcnew System::Drawing::Font(
+				L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
 			this->btnLogin->ForeColor = System::Drawing::Color::White;
 			this->btnLogin->Location = System::Drawing::Point(381, 427);
 			this->btnLogin->Name = L"btnLogin";
@@ -188,6 +199,7 @@ namespace UARMSProject {
 			// 
 			// LoginForm
 			// 
+			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(876, 520);
@@ -203,7 +215,8 @@ namespace UARMSProject {
 			this->MaximizeBox = false;
 			this->Name = L"LoginForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			this->Text = L"Login";
+			this->Text = L"UARMS - Login";
+
 			this->pnlBrand->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picLogin))->EndInit();
 			this->ResumeLayout(false);
@@ -211,10 +224,32 @@ namespace UARMSProject {
 
 		}
 #pragma endregion
-	
 
-	private: System::Void btnLogin_Click(System::Object^ sender, System::EventArgs^ e) {
-		String^ email = txtEmail->Text;
+	private: String^ HashPassword(String^ password)
+	{
+		System::Security::Cryptography::SHA256^ sha =
+			System::Security::Cryptography::SHA256::Create();
+
+		cli::array<System::Byte>^ passwordBytes =
+			System::Text::Encoding::UTF8->GetBytes(password);
+
+		cli::array<System::Byte>^ hashBytes =
+			sha->ComputeHash(passwordBytes);
+
+		System::Text::StringBuilder^ hashString =
+			gcnew System::Text::StringBuilder();
+
+		for each (System::Byte hashByte in hashBytes)
+		{
+			hashString->Append(hashByte.ToString("x2"));
+		}
+
+		return hashString->ToString();
+	}
+
+	private: System::Void btnLogin_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		String^ email = txtEmail->Text->Trim();
 		String^ password = txtPassword->Text;
 
 		if (String::IsNullOrWhiteSpace(email))
@@ -231,23 +266,85 @@ namespace UARMSProject {
 			return;
 		}
 
-		// Temporary test login
-		if (email == "admin@uarms.com" && password == "admin123")
+		MySqlConnection^ conn = nullptr;
+
+		try
 		{
-			MainDashboardForm^ dashboard = gcnew MainDashboardForm();
-			this->Hide();
-			dashboard->ShowDialog();
-			this->Close();
+			conn = Database::GetConnection();
+			conn->Open();
+
+			String^ query =
+				"SELECT adminstaff.passwordHash, adminstaff.role "
+				"FROM adminstaff "
+				"INNER JOIN persons "
+				"ON adminstaff.personID = persons.personID "
+				"WHERE persons.email = @email";
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+			cmd->Parameters->AddWithValue("@email", email);
+
+			MySqlDataReader^ reader = cmd->ExecuteReader();
+
+			if (reader->Read())
+			{
+				String^ storedHash = reader["passwordHash"]->ToString();
+				String^ userRole = reader["role"]->ToString();
+
+				reader->Close();
+				conn->Close();
+
+				String^ enteredHash = HashPassword(password);
+
+				if (String::Equals(
+					enteredHash,
+					storedHash,
+					StringComparison::OrdinalIgnoreCase))
+				{
+					MessageBox::Show(
+						"Login successful!\nRole: " + userRole,
+						"UARMS Login");
+
+					MainDashboardForm^ dashboard = gcnew MainDashboardForm();
+
+					this->Hide();
+					dashboard->ShowDialog();
+					this->Close();
+				}
+				else
+				{
+					MessageBox::Show(
+						"Invalid email or password.",
+						"Login Failed");
+
+					txtPassword->Clear();
+					txtPassword->Focus();
+				}
+			}
+			else
+			{
+				reader->Close();
+				conn->Close();
+
+				MessageBox::Show(
+					"Invalid email or password.",
+					"Login Failed");
+
+				txtPassword->Clear();
+				txtPassword->Focus();
+			}
 		}
-		else
+		catch (Exception^ ex)
 		{
+			if (conn != nullptr && conn->State == ConnectionState::Open)
+			{
+				conn->Close();
+			}
+
 			MessageBox::Show(
-				"Invalid email or password.",
-				"Login Failed");
+				"Login error: " + ex->Message,
+				"Database Error");
 		}
 	}
-	
 
-
-};
+	};
 }

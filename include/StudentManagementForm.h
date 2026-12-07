@@ -146,7 +146,7 @@ namespace UARMSProject {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -199,7 +199,8 @@ namespace UARMSProject {
 			// 
 			// pnlHeader
 			// 
-			this->pnlHeader->BackColor = System::Drawing::Color::SteelBlue;
+			// Header uses the main burgundy colour from the dashboard palette.
+			this->pnlHeader->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->pnlHeader->Controls->Add(this->lblSubtitle);
 			this->pnlHeader->Controls->Add(this->lblSystemName);
 			this->pnlHeader->Location = System::Drawing::Point(14, 10);
@@ -212,6 +213,7 @@ namespace UARMSProject {
 			this->lblSubtitle->AutoSize = true;
 			this->lblSubtitle->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
+			this->lblSubtitle->ForeColor = System::Drawing::Color::White;
 			this->lblSubtitle->Location = System::Drawing::Point(173, 10);
 			this->lblSubtitle->Name = L"lblSubtitle";
 			this->lblSubtitle->Size = System::Drawing::Size(651, 32);
@@ -221,6 +223,7 @@ namespace UARMSProject {
 			// lblSystemName
 			// 
 			this->lblSystemName->AutoSize = true;
+			this->lblSystemName->ForeColor = System::Drawing::Color::White;
 			this->lblSystemName->Location = System::Drawing::Point(23, 10);
 			this->lblSystemName->Name = L"lblSystemName";
 			this->lblSystemName->Size = System::Drawing::Size(0, 20);
@@ -251,6 +254,7 @@ namespace UARMSProject {
 			this->StudentInfo->Size = System::Drawing::Size(804, 434);
 			this->StudentInfo->TabIndex = 1;
 			this->StudentInfo->TabStop = false;
+			this->StudentInfo->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->StudentInfo->Text = L"Student Information";
 			// 
 			// cmbAcademicStatus
@@ -318,7 +322,7 @@ namespace UARMSProject {
 			// 
 			// txtStudentID
 			// 
-			this->txtStudentID->BackColor = System::Drawing::Color::Gainsboro;
+			this->txtStudentID->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
 			this->txtStudentID->Location = System::Drawing::Point(44, 55);
 			this->txtStudentID->Name = L"txtStudentID";
 			this->txtStudentID->ReadOnly = true;
@@ -408,7 +412,8 @@ namespace UARMSProject {
 			// 
 			// btnClear
 			// 
-			this->btnClear->BackColor = System::Drawing::Color::SlateGray;
+			// Secondary action: dashboard taupe.
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
 			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnClear->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -422,7 +427,8 @@ namespace UARMSProject {
 			// 
 			// btnDelete
 			// 
-			this->btnDelete->BackColor = System::Drawing::Color::Firebrick;
+			// Delete action: use the palette's deep red-brown accent.
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(115, 44, 44);
 			this->btnDelete->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnDelete->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -437,7 +443,8 @@ namespace UARMSProject {
 			// 
 			// btnUpdate
 			// 
-			this->btnUpdate->BackColor = System::Drawing::Color::SteelBlue;
+			// Update action: dashboard taupe.
+			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
 			this->btnUpdate->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnUpdate->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -452,7 +459,8 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			this->btnAdd->BackColor = System::Drawing::Color::SeaGreen;
+			// Primary action: dashboard burgundy.
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->btnAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAdd->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -475,6 +483,7 @@ namespace UARMSProject {
 			this->grpStudentRecords->Size = System::Drawing::Size(1048, 357);
 			this->grpStudentRecords->TabIndex = 2;
 			this->grpStudentRecords->TabStop = false;
+			this->grpStudentRecords->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->grpStudentRecords->Text = L"Student Records";
 			// 
 			// dgvStudents
@@ -484,12 +493,13 @@ namespace UARMSProject {
 			this->dgvStudents->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvStudents->BackgroundColor = System::Drawing::Color::White;
 			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::SteelBlue;
+			// Student table header matches the dashboard burgundy.
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(147, 130, 116);
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::White;
 			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
 			this->dgvStudents->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->dgvStudents->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
@@ -562,7 +572,8 @@ namespace UARMSProject {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::WhiteSmoke;
+			// Form background matches the dashboard's warm off-white workspace.
+			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
 			this->ClientSize = System::Drawing::Size(1092, 859);
 			this->Controls->Add(this->btnClear);
 			this->Controls->Add(this->grpStudentRecords);
@@ -586,7 +597,7 @@ namespace UARMSProject {
 
 		}
 #pragma endregion
-	
+
 
 	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (String::IsNullOrWhiteSpace(txtFullName->Text) ||
@@ -596,14 +607,14 @@ namespace UARMSProject {
 			cmbProgramme->SelectedIndex == -1 ||
 			cmbAcademicStatus->SelectedIndex == -1)
 		{
-			MessageBox::Show("Please complete all required fields.","Missing Information");
+			MessageBox::Show("Please complete all required fields.", "Missing Information");
 			return;
 		}
 
 		int admissionYear;
 		if (!Int32::TryParse(txtAdmissionYear->Text, admissionYear))
 		{
-			MessageBox::Show("Admission year must be a number.","Invalid Admission Year");
+			MessageBox::Show("Admission year must be a number.", "Invalid Admission Year");
 			return;
 		}
 
@@ -623,7 +634,7 @@ namespace UARMSProject {
 		nextStudentNumber++;
 		txtStudentID->Text = "ASH" + nextStudentNumber.ToString("D3");
 
-		MessageBox::Show("Student record added successfully!","Success");
+		MessageBox::Show("Student record added successfully!", "Success");
 	}
 
 
@@ -676,12 +687,12 @@ namespace UARMSProject {
 
 		// Ask for confirmation
 		// Ask for confirmation
-		if (MessageBox::Show("Are you sure you want to delete this student?","Confirm Delete",
-			MessageBoxButtons::YesNo,MessageBoxIcon::Warning)== System::Windows::Forms::DialogResult::Yes)
+		if (MessageBox::Show("Are you sure you want to delete this student?", "Confirm Delete",
+			MessageBoxButtons::YesNo, MessageBoxIcon::Warning) == System::Windows::Forms::DialogResult::Yes)
 		{
 			int rowIndex = dgvStudents->SelectedRows[0]->Index;
 			studentsTable->Rows->RemoveAt(rowIndex);
-			MessageBox::Show("Student record deleted successfully!","Success");
+			MessageBox::Show("Student record deleted successfully!", "Success");
 		}
 	}
 
@@ -737,7 +748,7 @@ namespace UARMSProject {
 		cmbAcademicStatus->SelectedItem =
 			selectedRow["AcademicStatus"]->ToString();
 	}
-private: System::Void StudentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
-}
-};
+	private: System::Void StudentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
+	};
 }

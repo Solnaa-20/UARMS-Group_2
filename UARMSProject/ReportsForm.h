@@ -86,7 +86,10 @@ namespace UARMSProject {
 			// 
 			// cmbProgramme
 			// 
+			this->cmbProgramme->BackColor = System::Drawing::Color::White;
 			this->cmbProgramme->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbProgramme->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->cmbProgramme->FormattingEnabled = true;
 			this->cmbProgramme->Location = System::Drawing::Point(349, 125);
 			this->cmbProgramme->Name = L"cmbProgramme";
@@ -95,6 +98,9 @@ namespace UARMSProject {
 			// 
 			// txtID
 			// 
+			this->txtID->BackColor = System::Drawing::Color::White;
+			this->txtID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->txtID->Location = System::Drawing::Point(51, 127);
 			this->txtID->Name = L"txtID";
 			this->txtID->Size = System::Drawing::Size(121, 22);
@@ -102,7 +108,10 @@ namespace UARMSProject {
 			// 
 			// btnGenerateTranscript
 			// 
-			this->btnGenerateTranscript->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
+			this->btnGenerateTranscript->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->btnGenerateTranscript->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnGenerateTranscript->ForeColor = System::Drawing::Color::White;
 			this->btnGenerateTranscript->Location = System::Drawing::Point(4, 15);
 			this->btnGenerateTranscript->Name = L"btnGenerateTranscript";
 			this->btnGenerateTranscript->Size = System::Drawing::Size(192, 38);
@@ -113,7 +122,10 @@ namespace UARMSProject {
 			// 
 			// btnPrint
 			// 
-			this->btnPrint->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
+			this->btnPrint->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->btnPrint->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnPrint->ForeColor = System::Drawing::Color::White;
 			this->btnPrint->Location = System::Drawing::Point(419, 465);
 			this->btnPrint->Name = L"btnPrint";
 			this->btnPrint->Size = System::Drawing::Size(75, 23);
@@ -124,7 +136,10 @@ namespace UARMSProject {
 			// 
 			// btnExport
 			// 
-			this->btnExport->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
+			this->btnExport->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->btnExport->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnExport->ForeColor = System::Drawing::Color::White;
 			this->btnExport->Location = System::Drawing::Point(51, 465);
 			this->btnExport->Name = L"btnExport";
 			this->btnExport->Size = System::Drawing::Size(75, 23);
@@ -135,7 +150,10 @@ namespace UARMSProject {
 			// 
 			// btnGenerateGraduatingList
 			// 
-			this->btnGenerateGraduatingList->BackColor = System::Drawing::Color::FromArgb(183, 161, 201);
+			this->btnGenerateGraduatingList->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->btnGenerateGraduatingList->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnGenerateGraduatingList->ForeColor = System::Drawing::Color::White;
 			this->btnGenerateGraduatingList->Location = System::Drawing::Point(0, 14);
 			this->btnGenerateGraduatingList->Name = L"btnGenerateGraduatingList";
 			this->btnGenerateGraduatingList->Size = System::Drawing::Size(191, 38);
@@ -148,6 +166,8 @@ namespace UARMSProject {
 			// 
 			this->label1->AutoSize = true;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point, 0));
+			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label1->Location = System::Drawing::Point(231, 35);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(98, 29);
@@ -159,11 +179,26 @@ namespace UARMSProject {
 			this->dgvReportResults->AllowUserToAddRows = false;
 			this->dgvReportResults->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvReportResults->BackgroundColor = System::Drawing::Color::White;
+			this->dgvReportResults->ColumnHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->dgvReportResults->ColumnHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
 			this->dgvReportResults->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvReportResults->DefaultCellStyle->BackColor = System::Drawing::Color::White;
+			this->dgvReportResults->DefaultCellStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->dgvReportResults->DefaultCellStyle->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->dgvReportResults->DefaultCellStyle->SelectionForeColor = System::Drawing::Color::White;
+			this->dgvReportResults->EnableHeadersVisualStyles = false;
+			this->dgvReportResults->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->dgvReportResults->Location = System::Drawing::Point(51, 297);
 			this->dgvReportResults->MultiSelect = false;
 			this->dgvReportResults->Name = L"dgvReportResults";
 			this->dgvReportResults->ReadOnly = true;
+			this->dgvReportResults->RowHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
+			this->dgvReportResults->RowHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
 			this->dgvReportResults->RowHeadersWidth = 51;
 			this->dgvReportResults->RowTemplate->Height = 24;
 			this->dgvReportResults->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
@@ -173,6 +208,8 @@ namespace UARMSProject {
 			// label2
 			// 
 			this->label2->AutoSize = true;
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label2->Location = System::Drawing::Point(48, 79);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(68, 16);
@@ -182,6 +219,8 @@ namespace UARMSProject {
 			// label3
 			// 
 			this->label3->AutoSize = true;
+			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label3->Location = System::Drawing::Point(346, 88);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(78, 16);
@@ -191,6 +230,8 @@ namespace UARMSProject {
 			// label4
 			// 
 			this->label4->AutoSize = true;
+			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label4->Location = System::Drawing::Point(48, 278);
 			this->label4->Name = L"label4";
 			this->label4->Size = System::Drawing::Size(96, 16);
@@ -200,6 +241,8 @@ namespace UARMSProject {
 			// grpTranscript
 			// 
 			this->grpTranscript->Controls->Add(this->btnGenerateTranscript);
+			this->grpTranscript->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->grpTranscript->Location = System::Drawing::Point(51, 166);
 			this->grpTranscript->Name = L"grpTranscript";
 			this->grpTranscript->Size = System::Drawing::Size(198, 58);
@@ -210,6 +253,8 @@ namespace UARMSProject {
 			// grpGraduatingList
 			// 
 			this->grpGraduatingList->Controls->Add(this->btnGenerateGraduatingList);
+			this->grpGraduatingList->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->grpGraduatingList->Location = System::Drawing::Point(340, 167);
 			this->grpGraduatingList->Name = L"grpGraduatingList";
 			this->grpGraduatingList->Size = System::Drawing::Size(203, 58);
@@ -221,7 +266,8 @@ namespace UARMSProject {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::FromArgb(247, 245, 250);
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(240)));
 			this->ClientSize = System::Drawing::Size(555, 510);
 			this->Controls->Add(this->grpGraduatingList);
 			this->Controls->Add(this->grpTranscript);

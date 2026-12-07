@@ -81,7 +81,7 @@ namespace UARMSProject {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -112,9 +112,9 @@ namespace UARMSProject {
 			this->lblTitle->AutoSize = true;
 			this->lblTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblTitle->Location = System::Drawing::Point(224, 14);
+			this->lblTitle->Location = System::Drawing::Point(252, 18);
 			this->lblTitle->Name = L"lblTitle";
-			this->lblTitle->Size = System::Drawing::Size(239, 32);
+			this->lblTitle->Size = System::Drawing::Size(273, 38);
 			this->lblTitle->TabIndex = 0;
 			this->lblTitle->Text = L"Course Registration";
 			// 
@@ -123,18 +123,17 @@ namespace UARMSProject {
 			this->lblStudentID->AutoSize = true;
 			this->lblStudentID->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblStudentID->Location = System::Drawing::Point(52, 66);
+			this->lblStudentID->Location = System::Drawing::Point(58, 83);
 			this->lblStudentID->Name = L"lblStudentID";
-			this->lblStudentID->Size = System::Drawing::Size(93, 20);
+			this->lblStudentID->Size = System::Drawing::Size(110, 25);
 			this->lblStudentID->TabIndex = 1;
 			this->lblStudentID->Text = L"Student ID:";
 			// 
 			// txtStudentID
 			// 
-			this->txtStudentID->Location = System::Drawing::Point(158, 66);
-			this->txtStudentID->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->txtStudentID->Location = System::Drawing::Point(178, 83);
 			this->txtStudentID->Name = L"txtStudentID";
-			this->txtStudentID->Size = System::Drawing::Size(199, 22);
+			this->txtStudentID->Size = System::Drawing::Size(223, 26);
 			this->txtStudentID->TabIndex = 2;
 			// 
 			// lblSemester
@@ -142,27 +141,26 @@ namespace UARMSProject {
 			this->lblSemester->AutoSize = true;
 			this->lblSemester->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblSemester->Location = System::Drawing::Point(56, 110);
+			this->lblSemester->Location = System::Drawing::Point(63, 138);
 			this->lblSemester->Name = L"lblSemester";
-			this->lblSemester->Size = System::Drawing::Size(86, 20);
+			this->lblSemester->Size = System::Drawing::Size(102, 25);
 			this->lblSemester->TabIndex = 3;
 			this->lblSemester->Text = L"Semester:";
 			// 
 			// cmbSemester
 			// 
 			this->cmbSemester->FormattingEnabled = true;
-			this->cmbSemester->Location = System::Drawing::Point(158, 110);
-			this->cmbSemester->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->cmbSemester->Location = System::Drawing::Point(178, 138);
 			this->cmbSemester->Name = L"cmbSemester";
-			this->cmbSemester->Size = System::Drawing::Size(199, 24);
+			this->cmbSemester->Size = System::Drawing::Size(223, 28);
 			this->cmbSemester->TabIndex = 4;
 			// 
 			// lblAvailableCourses
 			// 
 			this->lblAvailableCourses->AutoSize = true;
-			this->lblAvailableCourses->Location = System::Drawing::Point(52, 178);
+			this->lblAvailableCourses->Location = System::Drawing::Point(59, 223);
 			this->lblAvailableCourses->Name = L"lblAvailableCourses";
-			this->lblAvailableCourses->Size = System::Drawing::Size(117, 16);
+			this->lblAvailableCourses->Size = System::Drawing::Size(135, 20);
 			this->lblAvailableCourses->TabIndex = 5;
 			this->lblAvailableCourses->Text = L"Available Courses";
 			// 
@@ -175,16 +173,14 @@ namespace UARMSProject {
 				this->colSelect,
 					this->colCourseCode, this->colCourseName, this->colCredits
 			});
-			this->dgvAvailableCourses->Location = System::Drawing::Point(55, 197);
-			this->dgvAvailableCourses->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->dgvAvailableCourses->Location = System::Drawing::Point(62, 246);
 			this->dgvAvailableCourses->MultiSelect = false;
 			this->dgvAvailableCourses->Name = L"dgvAvailableCourses";
 			this->dgvAvailableCourses->RowHeadersWidth = 62;
 			this->dgvAvailableCourses->RowTemplate->Height = 28;
 			this->dgvAvailableCourses->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvAvailableCourses->Size = System::Drawing::Size(592, 183);
+			this->dgvAvailableCourses->Size = System::Drawing::Size(666, 229);
 			this->dgvAvailableCourses->TabIndex = 6;
-			this->dgvAvailableCourses->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &CourseRegistrationForm::dgvAvailableCourses_CellContentClick);
 			// 
 			// colSelect
 			// 
@@ -216,49 +212,45 @@ namespace UARMSProject {
 			// lblSelectedCredits
 			// 
 			this->lblSelectedCredits->AutoSize = true;
-			this->lblSelectedCredits->Location = System::Drawing::Point(57, 401);
+			this->lblSelectedCredits->Location = System::Drawing::Point(64, 501);
 			this->lblSelectedCredits->Name = L"lblSelectedCredits";
-			this->lblSelectedCredits->Size = System::Drawing::Size(109, 16);
+			this->lblSelectedCredits->Size = System::Drawing::Size(130, 20);
 			this->lblSelectedCredits->TabIndex = 7;
 			this->lblSelectedCredits->Text = L"Selected Credits:";
-			this->lblSelectedCredits->Click += gcnew System::EventHandler(this, &CourseRegistrationForm::lblSelectedCredits_Click);
 			// 
 			// btnRegister
 			// 
-			this->btnRegister->BackColor = System::Drawing::Color::SteelBlue;
+			this->btnRegister->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->btnRegister->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnRegister->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnRegister->ForeColor = System::Drawing::Color::White;
-			this->btnRegister->Location = System::Drawing::Point(561, 120);
-			this->btnRegister->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->btnRegister->Location = System::Drawing::Point(631, 150);
 			this->btnRegister->Name = L"btnRegister";
-			this->btnRegister->Size = System::Drawing::Size(129, 39);
+			this->btnRegister->Size = System::Drawing::Size(145, 49);
 			this->btnRegister->TabIndex = 8;
 			this->btnRegister->Text = L"Register";
 			this->btnRegister->UseVisualStyleBackColor = false;
-			this->btnRegister->Click += gcnew System::EventHandler(this, &CourseRegistrationForm::btnRegister_Click_1);
 			// 
 			// btnClear
 			// 
-			this->btnClear->BackColor = System::Drawing::Color::Gray;
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
 			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnClear->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnClear->ForeColor = System::Drawing::Color::White;
-			this->btnClear->Location = System::Drawing::Point(561, 52);
-			this->btnClear->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->btnClear->Location = System::Drawing::Point(631, 65);
 			this->btnClear->Name = L"btnClear";
-			this->btnClear->Size = System::Drawing::Size(129, 42);
+			this->btnClear->Size = System::Drawing::Size(145, 52);
 			this->btnClear->TabIndex = 9;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
 			// 
 			// CourseRegistrationForm
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(729, 508);
+			this->ClientSize = System::Drawing::Size(820, 635);
 			this->Controls->Add(this->btnClear);
 			this->Controls->Add(this->btnRegister);
 			this->Controls->Add(this->lblSelectedCredits);
@@ -269,10 +261,10 @@ namespace UARMSProject {
 			this->Controls->Add(this->txtStudentID);
 			this->Controls->Add(this->lblStudentID);
 			this->Controls->Add(this->lblTitle);
-			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
+			this->lblTitle->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->Name = L"CourseRegistrationForm";
 			this->Text = L"CourseRegistrationForm";
-			this->Load += gcnew System::EventHandler(this, &CourseRegistrationForm::CourseRegistrationForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvAvailableCourses))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
@@ -297,7 +289,7 @@ namespace UARMSProject {
 				String^ courseName = reader->GetString("courseName");
 				int credits = Convert::ToInt32(reader["credits"]);
 
-				int rowIndex = dgvAvailableCourses->Rows->Add(false,courseCode,courseName,credits);
+				int rowIndex = dgvAvailableCourses->Rows->Add(false, courseCode, courseName, credits);
 				dgvAvailableCourses->Rows[rowIndex]->Tag = courseCode;
 			}
 			reader->Close();
@@ -462,232 +454,5 @@ namespace UARMSProject {
 			}
 		}
 	}
-
-private: System::Void CourseRegistrationForm_Load(
-	System::Object^ sender,
-	System::EventArgs^ e)
-{
-	try
-	{
-		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
-
-		String^ query =
-			"SELECT courseCode, courseName, credits FROM courses";
-
-		MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
-		MySqlDataReader^ reader = cmd->ExecuteReader();
-
-		dgvAvailableCourses->Rows->Clear();
-
-		while (reader->Read())
-		{
-			dgvAvailableCourses->Rows->Add(
-				false,
-				reader["courseCode"]->ToString(),
-				reader["courseName"]->ToString(),
-				reader["credits"]->ToString()
-			);
-		}
-
-		reader->Close();
-		conn->Close();
-
-		lblSelectedCredits->Text = "0";
-	}
-	catch (Exception^ ex)
-	{
-		MessageBox::Show(
-			"Could not load courses: " + ex->Message,
-			"Database Error",
-			MessageBoxButtons::OK,
-			MessageBoxIcon::Error
-		);
-	}
-}
-
-
-private: System::Void btnRegister_Click_1(
-	System::Object^ sender,
-	System::EventArgs^ e)
-{
-	String^ studentID = txtStudentID->Text->Trim();
-	String^ semester = cmbSemester->Text->Trim();
-
-	if (studentID == "" || semester == "")
-	{
-		MessageBox::Show(
-			"Please enter the Student ID and select a semester.",
-			"Missing Information",
-			MessageBoxButtons::OK,
-			MessageBoxIcon::Warning
-		);
-		return;
-	}
-
-	dgvAvailableCourses->EndEdit();
-
-	int selectedCount = 0;
-
-	for each (DataGridViewRow ^ row in dgvAvailableCourses->Rows)
-	{
-		if (row->Cells["colSelect"]->Value != nullptr &&
-			Convert::ToBoolean(row->Cells["colSelect"]->Value))
-		{
-			selectedCount++;
-		}
-	}
-
-	if (selectedCount == 0)
-	{
-		MessageBox::Show(
-			"Please select at least one course.",
-			"No Courses Selected",
-			MessageBoxButtons::OK,
-			MessageBoxIcon::Warning
-		);
-		return;
-	}
-
-	MySqlConnection^ conn = nullptr;
-	MySqlTransaction^ transaction = nullptr;
-
-	try
-	{
-		conn = Database::GetConnection();
-		conn->Open();
-
-		// Check that the student exists
-		String^ checkStudent =
-			"SELECT COUNT(*) FROM students WHERE studentID = @studentID";
-
-		MySqlCommand^ checkCmd =
-			gcnew MySqlCommand(checkStudent, conn);
-
-		checkCmd->Parameters->AddWithValue("@studentID", studentID);
-
-		int studentExists =
-			Convert::ToInt32(checkCmd->ExecuteScalar());
-
-		if (studentExists == 0)
-		{
-			MessageBox::Show(
-				"This Student ID does not exist.",
-				"Invalid Student",
-				MessageBoxButtons::OK,
-				MessageBoxIcon::Warning
-			);
-
-			conn->Close();
-			return;
-		}
-
-		transaction = conn->BeginTransaction();
-
-		String^ insertQuery =
-			"INSERT INTO courseRegistrations "
-			"(studentID, courseCode, semester, academicYear, "
-			"registrationDate) "
-			"VALUES (@studentID, @courseCode, @semester, "
-			"@academicYear, @registrationDate)";
-
-		int academicYear = DateTime::Now.Year;
-		DateTime registrationDate = DateTime::Today;
-
-		for each (DataGridViewRow ^ row in dgvAvailableCourses->Rows)
-		{
-			if (row->Cells["colSelect"]->Value != nullptr &&
-				Convert::ToBoolean(row->Cells["colSelect"]->Value))
-			{
-				MySqlCommand^ insertCmd =
-					gcnew MySqlCommand(insertQuery, conn);
-
-				insertCmd->Transaction = transaction;
-
-				insertCmd->Parameters->AddWithValue(
-					"@studentID", studentID);
-
-				insertCmd->Parameters->AddWithValue(
-					"@courseCode",
-					row->Cells["colCourseCode"]->Value->ToString());
-
-				insertCmd->Parameters->AddWithValue(
-					"@semester", semester);
-
-				insertCmd->Parameters->AddWithValue(
-					"@academicYear", academicYear);
-
-				insertCmd->Parameters->AddWithValue(
-					"@registrationDate", registrationDate);
-
-				insertCmd->ExecuteNonQuery();
-			}
-		}
-
-		transaction->Commit();
-
-		MessageBox::Show(
-			"Course registration completed successfully!",
-			"Success",
-			MessageBoxButtons::OK,
-			MessageBoxIcon::Information
-		);
-
-		conn->Close();
-	}
-	catch (Exception^ ex)
-	{
-		if (transaction != nullptr)
-		{
-			transaction->Rollback();
-		}
-
-		if (conn != nullptr && conn->State != ConnectionState::Closed)
-		{
-			conn->Close();
-		}
-
-		MessageBox::Show(
-			"Registration failed: " + ex->Message,
-			"Database Error",
-			MessageBoxButtons::OK,
-			MessageBoxIcon::Error
-		);
-	}
-}
-
-
-private: System::Void dgvAvailableCourses_CellContentClick(
-	System::Object^ sender,
-	System::Windows::Forms::DataGridViewCellEventArgs^ e)
-{
-	// Only respond to clicks in the Select checkbox column
-	if (e->RowIndex < 0 || e->ColumnIndex != colSelect->Index)
-		return;
-
-	// Commit the checkbox change immediately
-	dgvAvailableCourses->CommitEdit(
-		System::Windows::Forms::DataGridViewDataErrorContexts::Commit
-	);
-
-	System::Decimal totalCredits = 0;
-
-	for each (DataGridViewRow ^ row in dgvAvailableCourses->Rows)
-	{
-		if (row->Cells["colSelect"]->Value != nullptr &&
-			Convert::ToBoolean(row->Cells["colSelect"]->Value))
-		{
-			totalCredits = System::Decimal::Add(
-				totalCredits,
-				Convert::ToDecimal(row->Cells["colCredits"]->Value)
-			);
-		}
-	}
-
-	lblSelectedCredits->Text = totalCredits.ToString();
-}
-
-private: System::Void lblSelectedCredits_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-};
+	};
 }
