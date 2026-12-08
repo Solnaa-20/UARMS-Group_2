@@ -605,7 +605,7 @@ private: System::Windows::Forms::Button^ btnCourseRegistration;
 		try
 		{
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			MessageBox::Show("Database connected successfully!");
 

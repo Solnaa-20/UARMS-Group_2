@@ -69,7 +69,6 @@ namespace UARMSProject {
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(LoginForm::typeid));
-
 			this->pnlBrand = (gcnew System::Windows::Forms::Panel());
 			this->picLogin = (gcnew System::Windows::Forms::PictureBox());
 			this->lblTitle = (gcnew System::Windows::Forms::Label());
@@ -79,18 +78,19 @@ namespace UARMSProject {
 			this->txtPassword = (gcnew System::Windows::Forms::TextBox());
 			this->ForgotPassword = (gcnew System::Windows::Forms::LinkLabel());
 			this->btnLogin = (gcnew System::Windows::Forms::Button());
-
 			this->pnlBrand->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picLogin))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pnlBrand
 			// 
-			this->pnlBrand->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
+			this->pnlBrand->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->pnlBrand->Controls->Add(this->picLogin);
 			this->pnlBrand->Location = System::Drawing::Point(1, 0);
+			this->pnlBrand->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->pnlBrand->Name = L"pnlBrand";
-			this->pnlBrand->Size = System::Drawing::Size(310, 551);
+			this->pnlBrand->Size = System::Drawing::Size(276, 441);
 			this->pnlBrand->TabIndex = 0;
 			// 
 			// picLogin
@@ -99,8 +99,9 @@ namespace UARMSProject {
 			this->picLogin->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->picLogin->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"picLogin.Image")));
 			this->picLogin->Location = System::Drawing::Point(0, 0);
+			this->picLogin->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->picLogin->Name = L"picLogin";
-			this->picLogin->Size = System::Drawing::Size(310, 551);
+			this->picLogin->Size = System::Drawing::Size(276, 441);
 			this->picLogin->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
 			this->picLogin->TabIndex = 0;
 			this->picLogin->TabStop = false;
@@ -108,12 +109,12 @@ namespace UARMSProject {
 			// lblTitle
 			// 
 			this->lblTitle->AutoSize = true;
-			this->lblTitle->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 22, System::Drawing::FontStyle::Bold));
-			this->lblTitle->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
-			this->lblTitle->Location = System::Drawing::Point(387, 36);
+			this->lblTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 22, System::Drawing::FontStyle::Bold));
+			this->lblTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->lblTitle->Location = System::Drawing::Point(344, 29);
 			this->lblTitle->Name = L"lblTitle";
-			this->lblTitle->Size = System::Drawing::Size(361, 52);
+			this->lblTitle->Size = System::Drawing::Size(309, 50);
 			this->lblTitle->TabIndex = 1;
 			this->lblTitle->Text = L"Login to UARMS";
 			this->lblTitle->TextAlign = System::Drawing::ContentAlignment::TopCenter;
@@ -121,77 +122,80 @@ namespace UARMSProject {
 			// lblEmail
 			// 
 			this->lblEmail->AutoSize = true;
-			this->lblEmail->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 9, System::Drawing::FontStyle::Regular));
-			this->lblEmail->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
-			this->lblEmail->Location = System::Drawing::Point(377, 128);
+			this->lblEmail->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
+			this->lblEmail->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(40)));
+			this->lblEmail->Location = System::Drawing::Point(335, 102);
 			this->lblEmail->Name = L"lblEmail";
-			this->lblEmail->Size = System::Drawing::Size(59, 22);
+			this->lblEmail->Size = System::Drawing::Size(49, 20);
 			this->lblEmail->TabIndex = 3;
 			this->lblEmail->Text = L"Email:";
 			// 
 			// txtEmail
 			// 
-			this->txtEmail->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 11, System::Drawing::FontStyle::Regular));
-			this->txtEmail->Location = System::Drawing::Point(381, 166);
-			this->txtEmail->Name = L"txtEmail";
-			this->txtEmail->Size = System::Drawing::Size(350, 37);
-			this->txtEmail->TabIndex = 4;
 			this->txtEmail->BackColor = System::Drawing::Color::White;
-			this->txtEmail->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
 			this->txtEmail->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->txtEmail->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
+			this->txtEmail->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(40)));
+			this->txtEmail->Location = System::Drawing::Point(339, 133);
+			this->txtEmail->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->txtEmail->Name = L"txtEmail";
+			this->txtEmail->Size = System::Drawing::Size(311, 32);
+			this->txtEmail->TabIndex = 4;
 			// 
 			// lblPassword
 			// 
 			this->lblPassword->AutoSize = true;
-			this->lblPassword->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 9, System::Drawing::FontStyle::Regular));
-			this->lblPassword->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
-			this->lblPassword->Location = System::Drawing::Point(377, 242);
+			this->lblPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
+			this->lblPassword->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(40)));
+			this->lblPassword->Location = System::Drawing::Point(335, 194);
 			this->lblPassword->Name = L"lblPassword";
-			this->lblPassword->Size = System::Drawing::Size(99, 22);
+			this->lblPassword->Size = System::Drawing::Size(77, 20);
 			this->lblPassword->TabIndex = 5;
 			this->lblPassword->Text = L"Password: ";
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 11, System::Drawing::FontStyle::Regular));
-			this->txtPassword->Location = System::Drawing::Point(381, 282);
+			this->txtPassword->BackColor = System::Drawing::Color::White;
+			this->txtPassword->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->txtPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
+			this->txtPassword->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(40)));
+			this->txtPassword->Location = System::Drawing::Point(339, 226);
+			this->txtPassword->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtPassword->Name = L"txtPassword";
 			this->txtPassword->PasswordChar = '*';
-			this->txtPassword->Size = System::Drawing::Size(350, 37);
+			this->txtPassword->Size = System::Drawing::Size(311, 32);
 			this->txtPassword->TabIndex = 6;
-			this->txtPassword->BackColor = System::Drawing::Color::White;
-			this->txtPassword->ForeColor = System::Drawing::Color::FromArgb(48, 40, 40);
-			this->txtPassword->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			// 
 			// ForgotPassword
 			// 
 			this->ForgotPassword->AutoSize = true;
-			this->ForgotPassword->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 9, System::Drawing::FontStyle::Regular));
-			this->ForgotPassword->LinkColor = System::Drawing::Color::FromArgb(115, 44, 44);
-			this->ForgotPassword->Location = System::Drawing::Point(664, 349);
+			this->ForgotPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
+			this->ForgotPassword->LinkColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(115)), static_cast<System::Int32>(static_cast<System::Byte>(44)),
+				static_cast<System::Int32>(static_cast<System::Byte>(44)));
+			this->ForgotPassword->Location = System::Drawing::Point(590, 279);
 			this->ForgotPassword->Name = L"ForgotPassword";
-			this->ForgotPassword->Size = System::Drawing::Size(156, 25);
+			this->ForgotPassword->Size = System::Drawing::Size(127, 20);
 			this->ForgotPassword->TabIndex = 7;
 			this->ForgotPassword->TabStop = true;
 			this->ForgotPassword->Text = L"Forgot password\?";
 			// 
 			// btnLogin
 			// 
-			this->btnLogin->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
+			this->btnLogin->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->btnLogin->FlatAppearance->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->btnLogin->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnLogin->FlatAppearance->BorderColor =
-				System::Drawing::Color::FromArgb(107, 39, 55);
-			this->btnLogin->Font = (gcnew System::Drawing::Font(
-				L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			this->btnLogin->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
 			this->btnLogin->ForeColor = System::Drawing::Color::White;
-			this->btnLogin->Location = System::Drawing::Point(381, 427);
+			this->btnLogin->Location = System::Drawing::Point(339, 342);
+			this->btnLogin->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnLogin->Name = L"btnLogin";
-			this->btnLogin->Size = System::Drawing::Size(350, 45);
+			this->btnLogin->Size = System::Drawing::Size(311, 36);
 			this->btnLogin->TabIndex = 8;
 			this->btnLogin->Text = L"LOGIN";
 			this->btnLogin->UseVisualStyleBackColor = false;
@@ -199,10 +203,11 @@ namespace UARMSProject {
 			// 
 			// LoginForm
 			// 
-			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
-			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(876, 520);
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(241)));
+			this->ClientSize = System::Drawing::Size(779, 416);
 			this->Controls->Add(this->btnLogin);
 			this->Controls->Add(this->ForgotPassword);
 			this->Controls->Add(this->txtPassword);
@@ -212,11 +217,12 @@ namespace UARMSProject {
 			this->Controls->Add(this->lblTitle);
 			this->Controls->Add(this->pnlBrand);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->MaximizeBox = false;
 			this->Name = L"LoginForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"UARMS - Login";
-
+			this->Load += gcnew System::EventHandler(this, &LoginForm::LoginForm_Load);
 			this->pnlBrand->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picLogin))->EndInit();
 			this->ResumeLayout(false);
@@ -271,7 +277,7 @@ namespace UARMSProject {
 		try
 		{
 			conn = Database::GetConnection();
-			conn->Open();
+			//conn;
 
 			String^ query =
 				"SELECT adminstaff.passwordHash, adminstaff.role "
@@ -346,5 +352,7 @@ namespace UARMSProject {
 		}
 	}
 
-	};
+	private: System::Void LoginForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }

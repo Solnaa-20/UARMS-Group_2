@@ -72,6 +72,12 @@
     <ClCompile Include="CourseRegistrationForm.cpp">
       <Filter>Header Files</Filter>
     </ClCompile>
+    <ClCompile Include="FacultyApplicationForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StudentApplicationForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\Admin.h">
@@ -132,6 +138,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CourseRegistrationForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StudentApplicationForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

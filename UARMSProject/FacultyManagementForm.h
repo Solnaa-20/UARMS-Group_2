@@ -38,14 +38,17 @@ namespace UARMSProject {
 			}
 		}
 	private: System::Windows::Forms::Label^ label1;
+	private: System::Windows::Forms::Label^ lb3;
+
 	protected:
-	private: System::Windows::Forms::Label^ label2;
+
 	private: System::Windows::Forms::TextBox^ txtFacultyID;
 
-	private: System::Windows::Forms::TextBox^ txtDepartmentID;
+
 
 	private: System::Windows::Forms::Label^ label3;
-	private: System::Windows::Forms::TextBox^ txtPersonID;
+	private: System::Windows::Forms::TextBox^ txtFullName;
+
 
 	private: System::Windows::Forms::Button^ btnAdd;
 	private: System::Windows::Forms::Button^ btnUpdate;
@@ -58,10 +61,17 @@ namespace UARMSProject {
 
 	private: System::Windows::Forms::Label^ label4;
 	private: System::Windows::Forms::DataGridView^ dgvFaculty;
+	private: System::Windows::Forms::TextBox^ txtEmail;
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::TextBox^ txtPhone;
+	private: System::Windows::Forms::Label^ label5;
 
-	private: System::Windows::Forms::Panel^ panel1;
-	private: System::Windows::Forms::Button^ btnCourseManagement;
-	private: System::Windows::Forms::Button^ gradeForm;
+	private: System::Windows::Forms::ComboBox^ cmbDepartment;
+
+
+
+
+
 
 	private:
 		/// <summary>
@@ -76,21 +86,25 @@ namespace UARMSProject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->label1 = (gcnew System::Windows::Forms::Label());
-			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->lb3 = (gcnew System::Windows::Forms::Label());
 			this->txtFacultyID = (gcnew System::Windows::Forms::TextBox());
-			this->txtDepartmentID = (gcnew System::Windows::Forms::TextBox());
 			this->label3 = (gcnew System::Windows::Forms::Label());
-			this->txtPersonID = (gcnew System::Windows::Forms::TextBox());
+			this->txtFullName = (gcnew System::Windows::Forms::TextBox());
 			this->btnAdd = (gcnew System::Windows::Forms::Button());
 			this->btnUpdate = (gcnew System::Windows::Forms::Button());
 			this->btnView = (gcnew System::Windows::Forms::Button());
 			this->btnDelete = (gcnew System::Windows::Forms::Button());
 			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->dgvFaculty = (gcnew System::Windows::Forms::DataGridView());
-			this->panel1 = (gcnew System::Windows::Forms::Panel());
-			this->btnCourseManagement = (gcnew System::Windows::Forms::Button());
-			this->gradeForm = (gcnew System::Windows::Forms::Button());
+			this->txtEmail = (gcnew System::Windows::Forms::TextBox());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->txtPhone = (gcnew System::Windows::Forms::TextBox());
+			this->label5 = (gcnew System::Windows::Forms::Label());
+			this->cmbDepartment = (gcnew System::Windows::Forms::ComboBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFaculty))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -99,66 +113,56 @@ namespace UARMSProject {
 			this->label1->AutoSize = true;
 			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->label1->Location = System::Drawing::Point(25, 106);
+			this->label1->Location = System::Drawing::Point(25, 32);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(66, 16);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Faculty ID";
 			// 
-			// label2
+			// lb3
 			// 
-			this->label2->AutoSize = true;
-			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+			this->lb3->AutoSize = true;
+			this->lb3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->label2->Location = System::Drawing::Point(310, 106);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(93, 16);
-			this->label2->TabIndex = 1;
-			this->label2->Text = L"Department ID";
-			this->label2->Click += gcnew System::EventHandler(this, &FacultyManagementForm::label2_Click);
+			this->lb3->Location = System::Drawing::Point(25, 141);
+			this->lb3->Name = L"lb3";
+			this->lb3->Size = System::Drawing::Size(41, 16);
+			this->lb3->TabIndex = 1;
+			this->lb3->Text = L"Email";
+			this->lb3->Click += gcnew System::EventHandler(this, &FacultyManagementForm::label2_Click);
 			// 
 			// txtFacultyID
 			// 
 			this->txtFacultyID->BackColor = System::Drawing::Color::White;
 			this->txtFacultyID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->txtFacultyID->Location = System::Drawing::Point(28, 134);
+			this->txtFacultyID->Location = System::Drawing::Point(28, 51);
 			this->txtFacultyID->Name = L"txtFacultyID";
 			this->txtFacultyID->Size = System::Drawing::Size(228, 22);
 			this->txtFacultyID->TabIndex = 2;
 			this->txtFacultyID->TextChanged += gcnew System::EventHandler(this, &FacultyManagementForm::textBox1_TextChanged);
-			// 
-			// txtDepartmentID
-			// 
-			this->txtDepartmentID->BackColor = System::Drawing::Color::White;
-			this->txtDepartmentID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
-				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->txtDepartmentID->Location = System::Drawing::Point(313, 134);
-			this->txtDepartmentID->Name = L"txtDepartmentID";
-			this->txtDepartmentID->Size = System::Drawing::Size(228, 22);
-			this->txtDepartmentID->TabIndex = 3;
-			this->txtDepartmentID->TextChanged += gcnew System::EventHandler(this, &FacultyManagementForm::txtDepartmentID_TextChanged);
 			// 
 			// label3
 			// 
 			this->label3->AutoSize = true;
 			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->label3->Location = System::Drawing::Point(25, 200);
+			this->label3->Location = System::Drawing::Point(25, 88);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(69, 16);
+			this->label3->Size = System::Drawing::Size(68, 16);
 			this->label3->TabIndex = 4;
-			this->label3->Text = L"Person  ID";
+			this->label3->Text = L"Full Name";
+			this->label3->Click += gcnew System::EventHandler(this, &FacultyManagementForm::label3_Click);
 			// 
-			// txtPersonID
+			// txtFullName
 			// 
-			this->txtPersonID->BackColor = System::Drawing::Color::White;
-			this->txtPersonID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+			this->txtFullName->BackColor = System::Drawing::Color::White;
+			this->txtFullName->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->txtPersonID->Location = System::Drawing::Point(28, 243);
-			this->txtPersonID->Name = L"txtPersonID";
-			this->txtPersonID->Size = System::Drawing::Size(228, 22);
-			this->txtPersonID->TabIndex = 5;
+			this->txtFullName->Location = System::Drawing::Point(28, 107);
+			this->txtFullName->Name = L"txtFullName";
+			this->txtFullName->Size = System::Drawing::Size(228, 22);
+			this->txtFullName->TabIndex = 5;
 			// 
 			// btnAdd
 			// 
@@ -230,67 +234,102 @@ namespace UARMSProject {
 			// dgvFaculty
 			// 
 			this->dgvFaculty->BackgroundColor = System::Drawing::Color::White;
-			this->dgvFaculty->ColumnHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+			dataGridViewCellStyle4->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
 				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->dgvFaculty->ColumnHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvFaculty->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
 			this->dgvFaculty->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvFaculty->DefaultCellStyle->BackColor = System::Drawing::Color::White;
-			this->dgvFaculty->DefaultCellStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle5->BackColor = System::Drawing::Color::White;
+			dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
 				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->dgvFaculty->DefaultCellStyle->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+			dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
 				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
-			this->dgvFaculty->DefaultCellStyle->SelectionForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->dgvFaculty->DefaultCellStyle = dataGridViewCellStyle5;
 			this->dgvFaculty->EnableHeadersVisualStyles = false;
 			this->dgvFaculty->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
 				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->dgvFaculty->Location = System::Drawing::Point(28, 410);
 			this->dgvFaculty->Name = L"dgvFaculty";
-			this->dgvFaculty->RowHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+			dataGridViewCellStyle6->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
 				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
-			this->dgvFaculty->RowHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle6->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle6->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle6->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle6->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvFaculty->RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
 			this->dgvFaculty->RowHeadersWidth = 51;
 			this->dgvFaculty->RowTemplate->Height = 24;
+			this->dgvFaculty->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dgvFaculty->Size = System::Drawing::Size(670, 150);
 			this->dgvFaculty->TabIndex = 11;
-			this->dgvFaculty->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &FacultyManagementForm::dgvFaculty_CellContentClick);
+			this->dgvFaculty->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &FacultyManagementForm::dgvFaculty_CellContentClick);
 			// 
-			// panel1
+			// txtEmail
 			// 
-			this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+			this->txtEmail->BackColor = System::Drawing::Color::White;
+			this->txtEmail->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->panel1->Location = System::Drawing::Point(32, 22);
-			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(868, 61);
-			this->panel1->TabIndex = 12;
-			//
-			// btnCourseManagement
-			//
-			this->btnCourseManagement->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
-				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
-			this->btnCourseManagement->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnCourseManagement->ForeColor = System::Drawing::Color::White;
-			this->btnCourseManagement->Location = System::Drawing::Point(331, 244);
-			this->btnCourseManagement->Name = L"btnCourseManagement";
-			this->btnCourseManagement->Size = System::Drawing::Size(104, 23);
-			this->btnCourseManagement->TabIndex = 13;
-			this->btnCourseManagement->Text = L"Course Management";
-			this->btnCourseManagement->UseVisualStyleBackColor = false;
-			this->btnCourseManagement->Click += gcnew System::EventHandler(this, &FacultyManagementForm::btnCourseManagement_Click);
-			//
-			// gradeForm
-			//
-			this->gradeForm->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
-				static_cast<System::Int32>(static_cast<System::Byte>(116)));
-			this->gradeForm->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->gradeForm->ForeColor = System::Drawing::Color::White;
-			this->gradeForm->Location = System::Drawing::Point(466, 242);
-			this->gradeForm->Name = L"gradeForm";
-			this->gradeForm->Size = System::Drawing::Size(75, 23);
-			this->gradeForm->TabIndex = 14;
-			this->gradeForm->Text = L"Grade Management";
-			this->gradeForm->UseVisualStyleBackColor = false;
-			this->gradeForm->Click += gcnew System::EventHandler(this, &FacultyManagementForm::button1_Click);
-			//
+			this->txtEmail->Location = System::Drawing::Point(28, 170);
+			this->txtEmail->Name = L"txtEmail";
+			this->txtEmail->Size = System::Drawing::Size(228, 22);
+			this->txtEmail->TabIndex = 12;
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->label2->Location = System::Drawing::Point(25, 205);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(97, 16);
+			this->label2->TabIndex = 13;
+			this->label2->Text = L"Phone Number";
+			// 
+			// txtPhone
+			// 
+			this->txtPhone->BackColor = System::Drawing::Color::White;
+			this->txtPhone->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->txtPhone->Location = System::Drawing::Point(28, 224);
+			this->txtPhone->Name = L"txtPhone";
+			this->txtPhone->Size = System::Drawing::Size(228, 22);
+			this->txtPhone->TabIndex = 14;
+			// 
+			// label5
+			// 
+			this->label5->AutoSize = true;
+			this->label5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->label5->Location = System::Drawing::Point(418, 32);
+			this->label5->Name = L"label5";
+			this->label5->Size = System::Drawing::Size(77, 16);
+			this->label5->TabIndex = 15;
+			this->label5->Text = L"Department";
+			// 
+			// cmbDepartment
+			// 
+			this->cmbDepartment->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbDepartment->FormattingEnabled = true;
+			this->cmbDepartment->Location = System::Drawing::Point(421, 51);
+			this->cmbDepartment->Name = L"cmbDepartment";
+			this->cmbDepartment->Size = System::Drawing::Size(227, 24);
+			this->cmbDepartment->TabIndex = 18;
+			this->cmbDepartment->SelectedIndexChanged += gcnew System::EventHandler(this, &FacultyManagementForm::cmbDepartment_SelectedIndexChanged);
+			// 
 			// FacultyManagementForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
@@ -298,20 +337,21 @@ namespace UARMSProject {
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
 				static_cast<System::Int32>(static_cast<System::Byte>(240)));
 			this->ClientSize = System::Drawing::Size(912, 529);
-			this->Controls->Add(this->gradeForm);
-			this->Controls->Add(this->btnCourseManagement);
-			this->Controls->Add(this->panel1);
+			this->Controls->Add(this->cmbDepartment);
+			this->Controls->Add(this->label5);
+			this->Controls->Add(this->txtPhone);
+			this->Controls->Add(this->label2);
+			this->Controls->Add(this->txtEmail);
 			this->Controls->Add(this->dgvFaculty);
 			this->Controls->Add(this->label4);
 			this->Controls->Add(this->btnDelete);
 			this->Controls->Add(this->btnView);
 			this->Controls->Add(this->btnUpdate);
 			this->Controls->Add(this->btnAdd);
-			this->Controls->Add(this->txtPersonID);
+			this->Controls->Add(this->txtFullName);
 			this->Controls->Add(this->label3);
-			this->Controls->Add(this->txtDepartmentID);
 			this->Controls->Add(this->txtFacultyID);
-			this->Controls->Add(this->label2);
+			this->Controls->Add(this->lb3);
 			this->Controls->Add(this->label1);
 			this->Name = L"FacultyManagementForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
@@ -330,193 +370,290 @@ namespace UARMSProject {
 	private: System::Void textBox1_TextChanged(System::Object^ sender, System::EventArgs^ e) {
 	}
 	private: System::Void FacultyManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	
+		txtFacultyID->ReadOnly = true;
+		MySqlConnection^ conn = nullptr;
+		try
+		{
+			conn = Database::GetConnection();
+			MySqlDataAdapter^ da = gcnew MySqlDataAdapter(
+				"SELECT departmentID, departmentName FROM departments ORDER BY departmentName ASC", conn);
+			DataTable^ dt = gcnew DataTable();
+			da->Fill(dt);
+
+			cmbDepartment->DataSource = dt;
+			cmbDepartment->DisplayMember = "departmentName";
+			cmbDepartment->ValueMember = "departmentID";
+			cmbDepartment->SelectedIndex = -1;
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show("Error loading departments: " + ex->Message);
+		}
+		finally
+		{
+			if (conn != nullptr && conn->State == System::Data::ConnectionState::Open)
+				conn->Close();
+		}
+
+		btnView_Click(sender, e);
 	}
 
-	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e) {
-
-		// Read the values entered in the form
-		String^ facultyID = txtFacultyID->Text->Trim();
-		String^ personIDText = txtPersonID->Text->Trim();
-		String^ departmentIDText = txtDepartmentID->Text->Trim();
-
-		// Check required fields
-		if (facultyID == "" || personIDText == "" || departmentIDText == "")
+	private: System::Void btnAdd_Click(System::Object ^ sender, System::EventArgs ^ e)
+	{
+		if (String::IsNullOrWhiteSpace(txtFullName->Text) ||
+			String::IsNullOrWhiteSpace(txtEmail->Text) ||
+			String::IsNullOrWhiteSpace(txtPhone->Text) ||
+			cmbDepartment->SelectedValue == nullptr)
 		{
-			MessageBox::Show("Please enter Faculty ID, Person ID, and Department ID.");
+			MessageBox::Show("Please fill in Full Name, Email, Phone Number, and select a Department.");
 			return;
 		}
 
-		// Validate Person ID
-		int personID;
-		if (!Int32::TryParse(personIDText, personID))
-		{
-			MessageBox::Show("Person ID must be a number.");
-			return;
-		}
-
-		// Validate Department ID
-		int departmentID;
-		if (!Int32::TryParse(departmentIDText, departmentID))
-		{
-			MessageBox::Show("Department ID must be a number.");
-			return;
-		}
+		MySqlConnection^ conn = Database::GetConnection();
+		MySqlTransaction^ tx = conn->BeginTransaction();
 
 		try
 		{
-			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			// 1. Insert into persons
+			MySqlCommand^ pCmd = gcnew MySqlCommand(
+				"INSERT INTO persons (fullName, email, phoneNo) VALUES (@name, @email, @phone)", conn);
+			pCmd->Transaction = tx;
+			pCmd->Parameters->AddWithValue("@name", txtFullName->Text->Trim());
+			pCmd->Parameters->AddWithValue("@email", txtEmail->Text->Trim());
+			pCmd->Parameters->AddWithValue("@phone", txtPhone->Text->Trim());
+			pCmd->ExecuteNonQuery();
 
+			MySqlCommand^ idCmd = gcnew MySqlCommand("SELECT LAST_INSERT_ID()", conn);
+			idCmd->Transaction = tx;
+			int personID = Convert::ToInt32(idCmd->ExecuteScalar());
+			int deptID = Convert::ToInt32(cmbDepartment->SelectedValue);
 
-			String^ query =
-				"INSERT INTO faculty (facultyID, personID, departmentID) "
-				"VALUES (@facultyID, @personID, @departmentID)";
+			// 2. Insert into faculty
+			String^ facultyID = txtFacultyID->Text->Trim();
+			MySqlCommand^ fCmd = gcnew MySqlCommand(
+				"INSERT INTO faculty (personID, departmentID) VALUES (@personID, @deptID)", conn);
+			fCmd->Transaction = tx;
+			fCmd->Parameters->AddWithValue("@personID", personID);
+			fCmd->Parameters->AddWithValue("@deptID", deptID);
+			fCmd->ExecuteNonQuery();
 
-			MySqlCommand^ command = gcnew MySqlCommand(query, conn);
-
-			command->Parameters->AddWithValue("@facultyID", facultyID);
-			command->Parameters->AddWithValue("@personID", personID);
-			command->Parameters->AddWithValue("@departmentID", departmentID);
-
-			command->ExecuteNonQuery();
-
+			tx->Commit();
 			MessageBox::Show("Faculty added successfully!");
 
 			txtFacultyID->Clear();
-			txtPersonID->Clear();
-			txtDepartmentID->Clear();
+			txtFullName->Clear();
+			txtEmail->Clear();
+			txtPhone->Clear();
+			cmbDepartment->SelectedIndex = -1;
 
-			conn->Close();
+			btnView_Click(sender, e);
+			int maxNum = 0;
+			for each (DataGridViewRow ^ r in dgvFaculty->Rows)
+			{
+				if (r->IsNewRow || r->Cells["facultyID"]->Value == nullptr) continue;
+				String^ fid = r->Cells["facultyID"]->Value->ToString();
+				if (fid->StartsWith("FAC") && fid->Length > 3)
+				{
+					int num = 0;
+					if (Int32::TryParse(fid->Substring(3), num) && num > maxNum)
+						maxNum = num;
+				}
+			}
+			txtFacultyID->Text = "FAC" + (maxNum + 1).ToString("D3");
 		}
-		catch (System::Exception^ ex)
+		catch (Exception^ ex)
 		{
+			tx->Rollback();
 			MessageBox::Show("Error adding faculty: " + ex->Message);
 		}
+		finally
+		{
+			if (conn->State == System::Data::ConnectionState::Open)
+				conn->Close();
+		}
 	}
 
+	private: System::Void btnUpdate_Click(System::Object ^ sender, System::EventArgs ^ e)
+	{
+		if (String::IsNullOrWhiteSpace(txtFacultyID->Text))
+		{
+			MessageBox::Show("Please select a faculty record from the table first.");
+			return;
+		}
 
-	private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (String::IsNullOrWhiteSpace(txtFullName->Text) ||
+			String::IsNullOrWhiteSpace(txtEmail->Text) ||
+			String::IsNullOrWhiteSpace(txtPhone->Text) ||
+			cmbDepartment->SelectedValue == nullptr)
+		{
+			MessageBox::Show("Please complete all fields before updating.");
+			return;
+		}
+
 		String^ facultyID = txtFacultyID->Text->Trim();
-		String^ personIDText = txtPersonID->Text->Trim();
-		String^ departmentIDText = txtDepartmentID->Text->Trim();
+		int deptID = Convert::ToInt32(cmbDepartment->SelectedValue);
 
-		if (facultyID == "" || personIDText == "" || departmentIDText == "") {
-			MessageBox::Show("Please select a faculty record and enter all fields.");
-			return;
-		}
+		MySqlConnection^ conn = Database::GetConnection();
+		MySqlTransaction^ tx = conn->BeginTransaction();
 
-		int personID;
-		int departmentID;
-
-		if (!Int32::TryParse(personIDText, personID) ||
-			!Int32::TryParse(departmentIDText, departmentID)) {
-			MessageBox::Show("Person ID and Department ID must be numbers.");
-			return;
-		}
-
-		try {
-			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
-
-			String^ query =
-				"UPDATE faculty SET personID = @personID, departmentID = @departmentID "
-				"WHERE facultyID = @facultyID";
-
-			MySqlCommand^ command = gcnew MySqlCommand(query, conn);
-			command->Parameters->AddWithValue("@personID", personID);
-			command->Parameters->AddWithValue("@departmentID", departmentID);
-			command->Parameters->AddWithValue("@facultyID", facultyID);
-
-			int rows = command->ExecuteNonQuery();
-			conn->Close();
-
-			if (rows > 0)
-				MessageBox::Show("Faculty updated successfully!");
-			else
-				MessageBox::Show("No matching faculty record found.");
-		}
-		catch (System::Exception^ ex) {
-			MessageBox::Show("Error updating faculty: " + ex->Message);
-		}
-	}
-	private: System::Void btnView_Click(System::Object^ sender, System::EventArgs^ e) {
 		try
 		{
-			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			MySqlCommand^ pCmd = gcnew MySqlCommand(
+				"UPDATE persons SET fullName = @name, email = @email, phoneNo = @phone "
+				"WHERE personID = (SELECT personID FROM faculty WHERE facultyID = @facultyID)", conn);
+			pCmd->Transaction = tx;
+			pCmd->Parameters->AddWithValue("@name", txtFullName->Text->Trim());
+			pCmd->Parameters->AddWithValue("@email", txtEmail->Text->Trim());
+			pCmd->Parameters->AddWithValue("@phone", txtPhone->Text->Trim());
+			pCmd->Parameters->AddWithValue("@facultyID", facultyID);
+			pCmd->ExecuteNonQuery();
 
-			String^ query = "SELECT facultyID, personID, departmentID FROM faculty";
+			MySqlCommand^ fCmd = gcnew MySqlCommand(
+				"UPDATE faculty SET departmentID = @deptID WHERE facultyID = @facultyID", conn);
+			fCmd->Transaction = tx;
+			fCmd->Parameters->AddWithValue("@deptID", deptID);
+			fCmd->Parameters->AddWithValue("@facultyID", facultyID);
+			fCmd->ExecuteNonQuery();
+
+			tx->Commit();
+			MessageBox::Show("Faculty updated successfully!");
+			btnView_Click(sender, e);
+		}
+		catch (Exception^ ex)
+		{
+			tx->Rollback();
+			MessageBox::Show("Error updating faculty: " + ex->Message);
+		}
+		finally
+		{
+			if (conn->State == System::Data::ConnectionState::Open)
+				conn->Close();
+		}
+	}
+
+	private: System::Void btnView_Click(System::Object ^ sender, System::EventArgs ^ e)
+	{
+		MySqlConnection^ conn = nullptr;
+		try
+		{
+			conn = Database::GetConnection();
+
+			String^ query =
+				"SELECT f.facultyID, p.fullName, p.email, p.phoneNo, d.departmentName "
+				"FROM faculty f "
+				"INNER JOIN persons p ON f.personID = p.personID "
+				"INNER JOIN departments d ON f.departmentID = d.departmentID "
+				"ORDER BY f.facultyID ASC";
 
 			MySqlDataAdapter^ adapter = gcnew MySqlDataAdapter(query, conn);
 			DataTable^ table = gcnew DataTable();
-
 			adapter->Fill(table);
 
 			dgvFaculty->DataSource = table;
-
-			conn->Close();
 		}
-		catch (System::Exception^ ex)
+		catch (Exception^ ex)
 		{
 			MessageBox::Show("Error viewing faculty: " + ex->Message);
 		}
+		finally
+		{
+			if (conn != nullptr && conn->State == System::Data::ConnectionState::Open)
+				conn->Close();
+		}
 	}
-	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	private: System::Void btnDelete_Click(System::Object ^ sender, System::EventArgs ^ e)
+	{
+		if (String::IsNullOrWhiteSpace(txtFacultyID->Text))
+		{
+			MessageBox::Show("Please select a faculty record to delete.");
+			return;
+		}
+
+		if (MessageBox::Show(
+			"Are you sure you want to delete this faculty record?",
+			"Confirm Delete",
+			MessageBoxButtons::YesNo,
+			MessageBoxIcon::Warning) != System::Windows::Forms::DialogResult::Yes)
+		{
+			return;
+		}
+
 		String^ facultyID = txtFacultyID->Text->Trim();
+		MySqlConnection^ conn = Database::GetConnection();
+		MySqlTransaction^ tx = conn->BeginTransaction();
 
-		if (facultyID == "") {
-			MessageBox::Show("Please enter or select a Faculty ID.");
-			return;
-		}
+		try
+		{
+			MySqlCommand^ getPersonCmd = gcnew MySqlCommand(
+				"SELECT personID FROM faculty WHERE facultyID = @facultyID", conn);
+			getPersonCmd->Transaction = tx;
+			getPersonCmd->Parameters->AddWithValue("@facultyID", facultyID);
+			int personID = Convert::ToInt32(getPersonCmd->ExecuteScalar());
 
-		System::Windows::Forms::DialogResult result =
-			MessageBox::Show(
-				"Are you sure you want to delete this faculty record?",
-				"Confirm Delete",
-				MessageBoxButtons::YesNo,
-				MessageBoxIcon::Warning
-			);
+			MySqlCommand^ delFacultyCmd = gcnew MySqlCommand(
+				"DELETE FROM faculty WHERE facultyID = @facultyID", conn);
+			delFacultyCmd->Transaction = tx;
+			delFacultyCmd->Parameters->AddWithValue("@facultyID", facultyID);
+			delFacultyCmd->ExecuteNonQuery();
 
-		if (result != System::Windows::Forms::DialogResult::Yes)
-			return;
+			MySqlCommand^ delPersonCmd = gcnew MySqlCommand(
+				"DELETE FROM persons WHERE personID = @personID", conn);
+			delPersonCmd->Transaction = tx;
+			delPersonCmd->Parameters->AddWithValue("@personID", personID);
+			delPersonCmd->ExecuteNonQuery();
 
-		try {
-			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			tx->Commit();
+			MessageBox::Show("Faculty deleted successfully!");
 
-			String^ query = "DELETE FROM faculty WHERE facultyID = @facultyID";
+			txtFacultyID->Clear();
+			txtFullName->Clear();
+			txtEmail->Clear();
+			txtPhone->Clear();
+			cmbDepartment->SelectedIndex = -1;
 
-			MySqlCommand^ command = gcnew MySqlCommand(query, conn);
-			command->Parameters->AddWithValue("@facultyID", facultyID);
+			btnView_Click(sender, e);
 
-			int rows = command->ExecuteNonQuery();
-			conn->Close();
-
-			if (rows > 0) {
-				MessageBox::Show("Faculty deleted successfully!");
-				txtFacultyID->Clear();
-				txtPersonID->Clear();
-				txtDepartmentID->Clear();
+			int maxNum = 0;
+			for each (DataGridViewRow ^ r in dgvFaculty->Rows)
+			{
+				if (r->IsNewRow || r->Cells["facultyID"]->Value == nullptr) continue;
+				String^ fid = r->Cells["facultyID"]->Value->ToString();
+				if (fid->StartsWith("FAC") && fid->Length > 3)
+				{
+					int num = 0;
+					if (Int32::TryParse(fid->Substring(3), num) && num > maxNum)
+						maxNum = num;
+				}
 			}
-			else {
-				MessageBox::Show("No matching faculty record found.");
-			}
+			txtFacultyID->Text = "FAC" + (maxNum + 1).ToString("D3");
 		}
-		catch (System::Exception^ ex) {
+		catch (Exception^ ex)
+		{
+			tx->Rollback();
 			MessageBox::Show("Error deleting faculty: " + ex->Message);
 		}
+		finally
+		{
+			if (conn->State == System::Data::ConnectionState::Open)
+				conn->Close();
+		}
 	}
-	private: System::Void btnCourseManagement_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	private: System::Void btnCourseManagement_Click(System::Object ^ sender, System::EventArgs ^ e) {
 		course^ courseForm = gcnew course();
 		courseForm->Show();
 	}
-	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	private: System::Void button1_Click(System::Object ^ sender, System::EventArgs ^ e) {
 		GradeManagementForm^ gradeForm = gcnew GradeManagementForm();
 		gradeForm->Show();
 	}
+
 	private: System::Void dgvFaculty_CellContentClick(
-		System::Object^ sender,
-		System::Windows::Forms::DataGridViewCellEventArgs^ e)
+		System::Object ^ sender,
+		System::Windows::Forms::DataGridViewCellEventArgs ^ e)
 	{
 		if (e->RowIndex < 0)
 			return;
@@ -524,8 +661,20 @@ namespace UARMSProject {
 		DataGridViewRow^ row = dgvFaculty->Rows[e->RowIndex];
 
 		txtFacultyID->Text = row->Cells["facultyID"]->Value->ToString();
-		txtPersonID->Text = row->Cells["personID"]->Value->ToString();
-		txtDepartmentID->Text = row->Cells["departmentID"]->Value->ToString();
+		txtFullName->Text = row->Cells["fullName"]->Value->ToString();
+		txtEmail->Text = row->Cells["email"]->Value->ToString();
+		txtPhone->Text = row->Cells["phoneNo"]->Value->ToString();
+		cmbDepartment->Text = row->Cells["departmentName"]->Value->ToString();
 	}
-};
+
+	private: System::Void label3_Click(System::Object ^ sender, System::EventArgs ^ e) {
+	}
+
+	private: System::Void cmbDepartment_SelectedIndexChanged(System::Object ^ sender, System::EventArgs ^ e) {
+			
+	}
+	};
 }
+	
+
+	

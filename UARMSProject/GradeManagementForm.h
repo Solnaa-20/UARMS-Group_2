@@ -20,6 +20,8 @@ namespace UARMSProject {
 		GradeManagementForm(void)
 		{
 			InitializeComponent();
+			txtScore->TextChanged += gcnew System::EventHandler(this, &GradeManagementForm::txtScore_TextChanged);
+		
 			//
 			//TODO: Add the constructor code here
 			//
@@ -371,6 +373,29 @@ namespace UARMSProject {
 			this->PerformLayout();
 
 		}
+	private: void AutoFillGradeFromScore()
+	{
+		Decimal score;
+		if (!Decimal::TryParse(txtScore->Text->Trim(), score) || score < 0 || score > 100)
+		{
+			txtLetterGrade->Clear();
+			txtGradePoints->Clear();
+			return;
+		}
+
+		if (score >= 80) { txtLetterGrade->Text = "A";  txtGradePoints->Text = "4.00"; }
+		else if (score >= 75) { txtLetterGrade->Text = "B+"; txtGradePoints->Text = "3.50"; }
+		else if (score >= 70) { txtLetterGrade->Text = "B";  txtGradePoints->Text = "3.00"; }
+		else if (score >= 65) { txtLetterGrade->Text = "C+"; txtGradePoints->Text = "2.50"; }
+		else if (score >= 60) { txtLetterGrade->Text = "C";  txtGradePoints->Text = "2.00"; }
+		else if (score >= 55) { txtLetterGrade->Text = "D+"; txtGradePoints->Text = "1.50"; }
+		else if (score >= 50) { txtLetterGrade->Text = "D";  txtGradePoints->Text = "1.00"; }
+		else { txtLetterGrade->Text = "E";  txtGradePoints->Text = "0.00"; }
+	}
+	private: System::Void txtScore_TextChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+		AutoFillGradeFromScore();
+	}
 #pragma endregion
 	private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e) {
 
@@ -396,7 +421,17 @@ namespace UARMSProject {
 			System::Decimal gradePoints = Convert::ToDecimal(txtGradePoints->Text);
 
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			MySqlCommand^ checkCmd = gcnew MySqlCommand(
+				"SELECT COUNT(*) FROM grades WHERE registrationID = @registrationID", conn);
+			checkCmd->Parameters->AddWithValue("@registrationID", registrationID);
+
+			if (Convert::ToInt32(checkCmd->ExecuteScalar()) > 0)
+			{
+				conn->Close();
+				MessageBox::Show("A grade already exists for this registration. Select it in the table and click Update instead.");
+				return;
+			}
+			conn;
 
 			String^ query =
 				"INSERT INTO grades "
@@ -459,7 +494,7 @@ namespace UARMSProject {
 		try
 		{
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			String^ query =
 				"SELECT g.gradeID, g.registrationID, s.studentID, "
@@ -508,7 +543,7 @@ namespace UARMSProject {
 			System::Decimal gradePoints = Convert::ToDecimal(txtGradePoints->Text);
 
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			String^ query =
 				"UPDATE grades SET "
@@ -570,7 +605,7 @@ namespace UARMSProject {
 			}
 
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			String^ query =
 				"DELETE FROM grades WHERE gradeID = @gradeID";
@@ -625,7 +660,7 @@ namespace UARMSProject {
 		try
 		{
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			String^ query =
 				"SELECT "
@@ -686,8 +721,7 @@ private: System::Void btnSelectRegistration_Click(
 		txtRegistrationID->Text =
 			selectionForm->SelectedRegistrationID.ToString();
 
-		txtStudentID->Text =
-			selectionForm->SelectedStudentID.ToString();
+		txtStudentID->Text = selectionForm->SelectedStudentID;
 	}
 
 	delete selectionForm;

@@ -205,7 +205,7 @@ namespace UARMSProject {
 		try
 		{
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			String^ query = "SELECT courseCode, courseName, credits FROM courses";
 
@@ -244,7 +244,7 @@ private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
 		}
 
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 
 		String^ query = "INSERT INTO courses (courseCode, courseName, credits) VALUES (@code, @name, @credits)";
 
@@ -289,7 +289,7 @@ private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^
 		}
 
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 
 		String^ query = "UPDATE courses SET courseName = @name, credits = @credits WHERE courseCode = @code";
 
@@ -333,7 +333,7 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 		}
 
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 
 		String^ query = "DELETE FROM courses WHERE courseCode = @code";
 

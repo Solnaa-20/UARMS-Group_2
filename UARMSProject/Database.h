@@ -1,5 +1,6 @@
 
 #pragma once
+#include <msclr/marshal_cppstd.h>
 
 using namespace MySql::Data::MySqlClient;
 
@@ -8,12 +9,17 @@ namespace UARMSProject
     public ref class Database
     {
     public:
-        static System::String^ connectionString =
-            "Server=localhost;Port=3306;Database=uarmsg2_db;Uid=root;Pwd=mysql;";
-
         static MySqlConnection^ GetConnection()
         {
-            return gcnew MySqlConnection(connectionString);
+            System::String^ connectionString =
+                "Server=localhost;Port=3306;Database=uarmsg2_db;User ID=root;Password=;";
+
+            MySqlConnection^ conn =
+                gcnew MySqlConnection(connectionString);
+
+            conn ->Open();
+
+            return conn;
         }
     };
 }

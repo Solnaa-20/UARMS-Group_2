@@ -15,8 +15,8 @@ namespace UARMSProject {
 	public ref class RegistrationSelectionForm : public System::Windows::Forms::Form
 	{
 	public:
-		property int SelectedRegistrationID;
-		property int SelectedStudentID;
+		int SelectedRegistrationID;
+		String^ SelectedStudentID;
 	public:
 		RegistrationSelectionForm(void)
 		{
@@ -104,7 +104,7 @@ namespace UARMSProject {
 		try
 		{
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			String^ query =
 				"SELECT registrationID, studentID, courseCode, "
@@ -135,21 +135,20 @@ namespace UARMSProject {
 			return;
 		}
 
-		DataGridViewRow^ row =
-			dgvRegistration->SelectedRows[0];
+		DataGridViewRow^ row = dgvRegistration->SelectedRows[0];
 
-		SelectedRegistrationID =
-			Convert::ToInt32(
-				row->Cells["registrationID"]->Value
-			);
-		SelectedStudentID =
-			Convert::ToInt32(
-				row->Cells["studentID"]->Value
-			);
+		if (row->Cells["registrationID"]->Value == nullptr ||
+			row->Cells["studentID"]->Value == nullptr)
+		{
+			MessageBox::Show("Selected row has missing ID values.");
+			return;
+		}
+
+		SelectedRegistrationID = Convert::ToInt32(row->Cells["registrationID"]->Value);
+		SelectedStudentID = Convert::ToString(row->Cells["studentID"]->Value);
 
 		this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		this->Close();
-
 	}
 };
 }

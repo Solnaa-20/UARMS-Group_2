@@ -47,6 +47,7 @@ namespace UARMSProject {
 
 			btnDelete->Click += gcnew System::EventHandler(
 				this, &StudentManagementForm::btnDelete_Click);
+			btnClear->Click += gcnew System::EventHandler(this, &StudentManagementForm::btnClear_Click);
 
 			// Create the student records table
 			studentsTable = gcnew DataTable();
@@ -201,13 +202,14 @@ namespace UARMSProject {
 			// 
 			// pnlHeader
 			// 
-			// Header uses the main burgundy colour from the dashboard palette.
-			this->pnlHeader->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
+			this->pnlHeader->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->pnlHeader->Controls->Add(this->lblSubtitle);
 			this->pnlHeader->Controls->Add(this->lblSystemName);
-			this->pnlHeader->Location = System::Drawing::Point(14, 10);
+			this->pnlHeader->Location = System::Drawing::Point(12, 8);
+			this->pnlHeader->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->pnlHeader->Name = L"pnlHeader";
-			this->pnlHeader->Size = System::Drawing::Size(1060, 44);
+			this->pnlHeader->Size = System::Drawing::Size(942, 35);
 			this->pnlHeader->TabIndex = 0;
 			// 
 			// lblSubtitle
@@ -216,9 +218,9 @@ namespace UARMSProject {
 			this->lblSubtitle->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblSubtitle->ForeColor = System::Drawing::Color::White;
-			this->lblSubtitle->Location = System::Drawing::Point(173, 10);
+			this->lblSubtitle->Location = System::Drawing::Point(154, 8);
 			this->lblSubtitle->Name = L"lblSubtitle";
-			this->lblSubtitle->Size = System::Drawing::Size(651, 32);
+			this->lblSubtitle->Size = System::Drawing::Size(558, 29);
 			this->lblSubtitle->TabIndex = 3;
 			this->lblSubtitle->Text = L"Add, view, update and manage student records";
 			// 
@@ -226,9 +228,9 @@ namespace UARMSProject {
 			// 
 			this->lblSystemName->AutoSize = true;
 			this->lblSystemName->ForeColor = System::Drawing::Color::White;
-			this->lblSystemName->Location = System::Drawing::Point(23, 10);
+			this->lblSystemName->Location = System::Drawing::Point(20, 8);
 			this->lblSystemName->Name = L"lblSystemName";
-			this->lblSystemName->Size = System::Drawing::Size(0, 20);
+			this->lblSystemName->Size = System::Drawing::Size(0, 16);
 			this->lblSystemName->TabIndex = 0;
 			// 
 			// StudentInfo
@@ -251,13 +253,17 @@ namespace UARMSProject {
 			this->StudentInfo->Controls->Add(this->label3);
 			this->StudentInfo->Controls->Add(this->label2);
 			this->StudentInfo->Controls->Add(this->label1);
-			this->StudentInfo->Location = System::Drawing::Point(18, 60);
+			this->StudentInfo->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->StudentInfo->Location = System::Drawing::Point(16, 48);
+			this->StudentInfo->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->StudentInfo->Name = L"StudentInfo";
-			this->StudentInfo->Size = System::Drawing::Size(804, 434);
+			this->StudentInfo->Padding = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->StudentInfo->Size = System::Drawing::Size(715, 347);
 			this->StudentInfo->TabIndex = 1;
 			this->StudentInfo->TabStop = false;
-			this->StudentInfo->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->StudentInfo->Text = L"Student Information";
+			this->StudentInfo->Enter += gcnew System::EventHandler(this, &StudentManagementForm::StudentInfo_Enter);
 			// 
 			// cmbAcademicStatus
 			// 
@@ -267,177 +273,189 @@ namespace UARMSProject {
 				L"Active", L"", L"", L"", L"", L"Deferred",
 					L"", L"", L"", L"", L"Suspended", L"", L"", L"", L"", L"Graduated", L"", L"", L"", L"", L"Withdrawn"
 			});
-			this->cmbAcademicStatus->Location = System::Drawing::Point(388, 367);
+			this->cmbAcademicStatus->Location = System::Drawing::Point(345, 294);
+			this->cmbAcademicStatus->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->cmbAcademicStatus->Name = L"cmbAcademicStatus";
-			this->cmbAcademicStatus->Size = System::Drawing::Size(144, 28);
+			this->cmbAcademicStatus->Size = System::Drawing::Size(128, 24);
 			this->cmbAcademicStatus->TabIndex = 19;
 			// 
 			// cmbProgramme
 			// 
 			this->cmbProgramme->FormattingEnabled = true;
-			this->cmbProgramme->Location = System::Drawing::Point(388, 290);
+			this->cmbProgramme->Location = System::Drawing::Point(345, 232);
+			this->cmbProgramme->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->cmbProgramme->Name = L"cmbProgramme";
-			this->cmbProgramme->Size = System::Drawing::Size(129, 28);
+			this->cmbProgramme->Size = System::Drawing::Size(115, 24);
 			this->cmbProgramme->TabIndex = 18;
 			// 
 			// dtpDateOfBirth
 			// 
-			this->dtpDateOfBirth->Location = System::Drawing::Point(44, 292);
+			this->dtpDateOfBirth->Location = System::Drawing::Point(39, 234);
+			this->dtpDateOfBirth->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->dtpDateOfBirth->Name = L"dtpDateOfBirth";
-			this->dtpDateOfBirth->Size = System::Drawing::Size(268, 26);
+			this->dtpDateOfBirth->Size = System::Drawing::Size(239, 22);
 			this->dtpDateOfBirth->TabIndex = 17;
 			// 
 			// txtAdmissionYear
 			// 
-			this->txtAdmissionYear->Location = System::Drawing::Point(42, 367);
+			this->txtAdmissionYear->Location = System::Drawing::Point(37, 294);
+			this->txtAdmissionYear->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtAdmissionYear->Name = L"txtAdmissionYear";
-			this->txtAdmissionYear->Size = System::Drawing::Size(149, 26);
+			this->txtAdmissionYear->Size = System::Drawing::Size(133, 22);
 			this->txtAdmissionYear->TabIndex = 16;
 			// 
 			// txtAddress
 			// 
-			this->txtAddress->Location = System::Drawing::Point(44, 211);
+			this->txtAddress->Location = System::Drawing::Point(39, 169);
+			this->txtAddress->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtAddress->Name = L"txtAddress";
-			this->txtAddress->Size = System::Drawing::Size(531, 26);
+			this->txtAddress->Size = System::Drawing::Size(472, 22);
 			this->txtAddress->TabIndex = 13;
 			// 
 			// txtPhone
 			// 
-			this->txtPhone->Location = System::Drawing::Point(388, 125);
+			this->txtPhone->Location = System::Drawing::Point(345, 100);
+			this->txtPhone->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtPhone->Name = L"txtPhone";
-			this->txtPhone->Size = System::Drawing::Size(153, 26);
+			this->txtPhone->Size = System::Drawing::Size(136, 22);
 			this->txtPhone->TabIndex = 12;
 			// 
 			// txtEmail
 			// 
-			this->txtEmail->Location = System::Drawing::Point(44, 125);
+			this->txtEmail->Location = System::Drawing::Point(39, 100);
+			this->txtEmail->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtEmail->Name = L"txtEmail";
-			this->txtEmail->Size = System::Drawing::Size(208, 26);
+			this->txtEmail->Size = System::Drawing::Size(185, 22);
 			this->txtEmail->TabIndex = 11;
 			// 
 			// txtFullName
 			// 
-			this->txtFullName->Location = System::Drawing::Point(388, 55);
+			this->txtFullName->Location = System::Drawing::Point(345, 44);
+			this->txtFullName->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtFullName->Name = L"txtFullName";
-			this->txtFullName->Size = System::Drawing::Size(324, 26);
+			this->txtFullName->Size = System::Drawing::Size(288, 22);
 			this->txtFullName->TabIndex = 10;
 			// 
 			// txtStudentID
 			// 
-			this->txtStudentID->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
-			this->txtStudentID->Location = System::Drawing::Point(44, 55);
+			this->txtStudentID->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(241)));
+			this->txtStudentID->Location = System::Drawing::Point(39, 44);
+			this->txtStudentID->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->txtStudentID->Name = L"txtStudentID";
 			this->txtStudentID->ReadOnly = true;
-			this->txtStudentID->Size = System::Drawing::Size(98, 26);
+			this->txtStudentID->Size = System::Drawing::Size(88, 22);
 			this->txtStudentID->TabIndex = 9;
 			// 
 			// label9
 			// 
 			this->label9->AutoSize = true;
-			this->label9->Location = System::Drawing::Point(384, 335);
+			this->label9->Location = System::Drawing::Point(341, 268);
 			this->label9->Name = L"label9";
-			this->label9->Size = System::Drawing::Size(130, 20);
+			this->label9->Size = System::Drawing::Size(108, 16);
 			this->label9->TabIndex = 8;
 			this->label9->Text = L"Academic Status";
 			// 
 			// label8
 			// 
 			this->label8->AutoSize = true;
-			this->label8->Location = System::Drawing::Point(40, 335);
+			this->label8->Location = System::Drawing::Point(36, 268);
 			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(120, 20);
+			this->label8->Size = System::Drawing::Size(102, 16);
 			this->label8->TabIndex = 7;
 			this->label8->Text = L"Admission Year";
 			// 
 			// label7
 			// 
 			this->label7->AutoSize = true;
-			this->label7->Location = System::Drawing::Point(384, 259);
+			this->label7->Location = System::Drawing::Point(341, 207);
 			this->label7->Name = L"label7";
-			this->label7->Size = System::Drawing::Size(91, 20);
+			this->label7->Size = System::Drawing::Size(78, 16);
 			this->label7->TabIndex = 6;
 			this->label7->Text = L"Programme";
 			// 
 			// label6
 			// 
 			this->label6->AutoSize = true;
-			this->label6->Location = System::Drawing::Point(43, 259);
+			this->label6->Location = System::Drawing::Point(38, 207);
 			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(99, 20);
+			this->label6->Size = System::Drawing::Size(79, 16);
 			this->label6->TabIndex = 5;
 			this->label6->Text = L"Date of Birth";
 			// 
 			// label5
 			// 
 			this->label5->AutoSize = true;
-			this->label5->Location = System::Drawing::Point(40, 179);
+			this->label5->Location = System::Drawing::Point(36, 143);
 			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(151, 20);
+			this->label5->Size = System::Drawing::Size(129, 16);
 			this->label5->TabIndex = 4;
 			this->label5->Text = L"Residential Address";
 			// 
 			// label4
 			// 
 			this->label4->AutoSize = true;
-			this->label4->Location = System::Drawing::Point(384, 102);
+			this->label4->Location = System::Drawing::Point(341, 82);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(115, 20);
+			this->label4->Size = System::Drawing::Size(97, 16);
 			this->label4->TabIndex = 3;
 			this->label4->Text = L"Phone Number";
 			// 
 			// label3
 			// 
 			this->label3->AutoSize = true;
-			this->label3->Location = System::Drawing::Point(40, 102);
+			this->label3->Location = System::Drawing::Point(36, 82);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(111, 20);
+			this->label3->Size = System::Drawing::Size(95, 16);
 			this->label3->TabIndex = 2;
 			this->label3->Text = L"Email Address";
 			// 
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(384, 32);
+			this->label2->Location = System::Drawing::Point(341, 26);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(80, 20);
+			this->label2->Size = System::Drawing::Size(68, 16);
 			this->label2->TabIndex = 1;
 			this->label2->Text = L"Full Name";
 			// 
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(40, 32);
+			this->label1->Location = System::Drawing::Point(36, 26);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(87, 20);
+			this->label1->Size = System::Drawing::Size(68, 16);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Student ID";
 			// 
 			// btnClear
 			// 
-			// Secondary action: dashboard taupe.
-			this->btnClear->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
+			this->btnClear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnClear->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnClear->ForeColor = System::Drawing::Color::White;
-			this->btnClear->Location = System::Drawing::Point(893, 363);
+			this->btnClear->Location = System::Drawing::Point(794, 290);
+			this->btnClear->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnClear->Name = L"btnClear";
-			this->btnClear->Size = System::Drawing::Size(118, 52);
+			this->btnClear->Size = System::Drawing::Size(105, 42);
 			this->btnClear->TabIndex = 23;
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
 			// 
 			// btnDelete
 			// 
-			// Delete action: use the palette's deep red-brown accent.
-			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(115, 44, 44);
+			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(115)), static_cast<System::Int32>(static_cast<System::Byte>(44)),
+				static_cast<System::Int32>(static_cast<System::Byte>(44)));
 			this->btnDelete->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnDelete->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnDelete->ForeColor = System::Drawing::Color::White;
-			this->btnDelete->Location = System::Drawing::Point(893, 271);
+			this->btnDelete->Location = System::Drawing::Point(794, 217);
+			this->btnDelete->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnDelete->Name = L"btnDelete";
-			this->btnDelete->Size = System::Drawing::Size(118, 50);
+			this->btnDelete->Size = System::Drawing::Size(105, 40);
 			this->btnDelete->TabIndex = 22;
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
@@ -445,15 +463,16 @@ namespace UARMSProject {
 			// 
 			// btnUpdate
 			// 
-			// Update action: dashboard taupe.
-			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(147, 130, 116);
+			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
+				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->btnUpdate->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnUpdate->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnUpdate->ForeColor = System::Drawing::Color::White;
-			this->btnUpdate->Location = System::Drawing::Point(893, 173);
+			this->btnUpdate->Location = System::Drawing::Point(794, 138);
+			this->btnUpdate->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnUpdate->Name = L"btnUpdate";
-			this->btnUpdate->Size = System::Drawing::Size(118, 50);
+			this->btnUpdate->Size = System::Drawing::Size(105, 40);
 			this->btnUpdate->TabIndex = 21;
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = false;
@@ -461,15 +480,16 @@ namespace UARMSProject {
 			// 
 			// btnAdd
 			// 
-			// Primary action: dashboard burgundy.
-			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
+			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->btnAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAdd->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnAdd->ForeColor = System::Drawing::Color::White;
-			this->btnAdd->Location = System::Drawing::Point(893, 78);
+			this->btnAdd->Location = System::Drawing::Point(794, 62);
+			this->btnAdd->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnAdd->Name = L"btnAdd";
-			this->btnAdd->Size = System::Drawing::Size(118, 50);
+			this->btnAdd->Size = System::Drawing::Size(105, 40);
 			this->btnAdd->TabIndex = 20;
 			this->btnAdd->Text = L"Add ";
 			this->btnAdd->UseVisualStyleBackColor = false;
@@ -480,12 +500,15 @@ namespace UARMSProject {
 			this->grpStudentRecords->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->grpStudentRecords->Controls->Add(this->dgvStudents);
-			this->grpStudentRecords->Location = System::Drawing::Point(14, 500);
+			this->grpStudentRecords->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->grpStudentRecords->Location = System::Drawing::Point(12, 400);
+			this->grpStudentRecords->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->grpStudentRecords->Name = L"grpStudentRecords";
-			this->grpStudentRecords->Size = System::Drawing::Size(1048, 357);
+			this->grpStudentRecords->Padding = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->grpStudentRecords->Size = System::Drawing::Size(932, 286);
 			this->grpStudentRecords->TabIndex = 2;
 			this->grpStudentRecords->TabStop = false;
-			this->grpStudentRecords->ForeColor = System::Drawing::Color::FromArgb(107, 39, 55);
 			this->grpStudentRecords->Text = L"Student Records";
 			// 
 			// dgvStudents
@@ -495,12 +518,13 @@ namespace UARMSProject {
 			this->dgvStudents->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvStudents->BackgroundColor = System::Drawing::Color::White;
 			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			// Student table header matches the dashboard burgundy.
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(107, 39, 55);
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(147, 130, 116);
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::White;
 			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
 			this->dgvStudents->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -509,7 +533,8 @@ namespace UARMSProject {
 				this->colStudentID,
 					this->colFullName, this->colEmail, this->colPhone, this->colProgramme, this->colAdmissionYear, this->colAcademicStatus
 			});
-			this->dgvStudents->Location = System::Drawing::Point(7, 25);
+			this->dgvStudents->Location = System::Drawing::Point(6, 20);
+			this->dgvStudents->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->dgvStudents->MultiSelect = false;
 			this->dgvStudents->Name = L"dgvStudents";
 			this->dgvStudents->ReadOnly = true;
@@ -517,7 +542,7 @@ namespace UARMSProject {
 			this->dgvStudents->RowHeadersWidth = 62;
 			this->dgvStudents->RowTemplate->Height = 28;
 			this->dgvStudents->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvStudents->Size = System::Drawing::Size(1037, 322);
+			this->dgvStudents->Size = System::Drawing::Size(922, 258);
 			this->dgvStudents->TabIndex = 0;
 			this->dgvStudents->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &StudentManagementForm::dgvStudents_CellContentClick);
 			// 
@@ -572,11 +597,11 @@ namespace UARMSProject {
 			// 
 			// StudentManagementForm
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			// Form background matches the dashboard's warm off-white workspace.
-			this->BackColor = System::Drawing::Color::FromArgb(248, 244, 241);
-			this->ClientSize = System::Drawing::Size(1092, 859);
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(241)));
+			this->ClientSize = System::Drawing::Size(971, 687);
 			this->Controls->Add(this->btnClear);
 			this->Controls->Add(this->grpStudentRecords);
 			this->Controls->Add(this->StudentInfo);
@@ -585,6 +610,7 @@ namespace UARMSProject {
 			this->Controls->Add(this->btnAdd);
 			this->Controls->Add(this->btnUpdate);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->Name = L"StudentManagementForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"UARMS - Student Management";
@@ -630,7 +656,7 @@ namespace UARMSProject {
 
 		try
 		{
-			connection->Open();
+			connection;
 			transaction = connection->BeginTransaction();
 
 			int programmeID;
@@ -803,7 +829,7 @@ namespace UARMSProject {
 
 		try
 		{
-			connection->Open();
+			connection;
 
 			MySqlTransaction^ transaction = connection->BeginTransaction();
 
@@ -943,7 +969,7 @@ namespace UARMSProject {
 
 		try
 		{
-			connection->Open();
+			connection;
 
 			MySqlTransaction^ transaction = connection->BeginTransaction();
 
@@ -1042,7 +1068,67 @@ namespace UARMSProject {
 			selectedRow["AcademicStatus"]->ToString();
 	}
 
-	private: System::Void StudentManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	private: System::Void StudentManagementForm_Load(System::Object^ sender, System::EventArgs^ e)
+	{
+		MySqlConnection^ connection = nullptr;
+		try
+		{
+			connection = Database::GetConnection();
+
+			String^ query =
+				"SELECT s.studentID, p.fullName, p.email, p.phoneNo, p.address, "
+				"DATE_FORMAT(p.dateOfBirth, '%Y-%m-%d') AS dateOfBirth, "
+				"pr.programmeName, s.admissionYear, s.academicStatus "
+				"FROM students s "
+				"INNER JOIN persons p ON s.personID = p.personID "
+				"INNER JOIN programmes pr ON s.programmeID = pr.programmeID "
+				"ORDER BY s.studentID ASC";
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(query, connection);
+			MySqlDataReader^ reader = cmd->ExecuteReader();
+
+			studentsTable->Rows->Clear();
+			int maxNum = 0;
+
+			while (reader->Read())
+			{
+				String^ sid = reader["studentID"]->ToString();
+
+				DataRow^ row = studentsTable->NewRow();
+				row["StudentID"] = sid;
+				row["FullName"] = reader["fullName"]->ToString();
+				row["Email"] = reader["email"]->ToString();
+				row["Phone"] = reader["phoneNo"]->ToString();
+				row["Address"] = reader["address"]->ToString();
+				row["DateOfBirth"] = reader["dateOfBirth"]->ToString();
+				row["Programme"] = reader["programmeName"]->ToString();
+				row["AdmissionYear"] = reader["admissionYear"]->ToString();
+				row["AcademicStatus"] = reader["academicStatus"]->ToString();
+				studentsTable->Rows->Add(row);
+
+				if (sid->StartsWith("ASH") && sid->Length > 3)
+				{
+					int num = 0;
+					if (Int32::TryParse(sid->Substring(3), num) && num > maxNum)
+						maxNum = num;
+				}
+			}
+			reader->Close();
+
+			nextStudentNumber = maxNum + 1;
+			txtStudentID->Text = "ASH" + nextStudentNumber.ToString("D3");
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show("Error loading students:\n" + ex->Message, "Database Error");
+		}
+		finally
+		{
+			if (connection != nullptr && connection->State == System::Data::ConnectionState::Open)
+				connection->Close();
+		}
 	}
-	};
+	private: System::Void StudentInfo_Enter(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }

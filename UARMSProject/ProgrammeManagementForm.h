@@ -56,6 +56,9 @@ namespace UARMSProject {
 #pragma region Windows Form Designer generated code
 		void InitializeComponent(void)
 		{
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
@@ -80,8 +83,9 @@ namespace UARMSProject {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numDuration))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvrogrammes))->BeginInit();
 			this->SuspendLayout();
-
+			// 
 			// label1
+			// 
 			this->label1->AutoSize = true;
 			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -90,8 +94,9 @@ namespace UARMSProject {
 			this->label1->Size = System::Drawing::Size(94, 16);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Programme ID";
-
+			// 
 			// label2
+			// 
 			this->label2->AutoSize = true;
 			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -100,8 +105,9 @@ namespace UARMSProject {
 			this->label2->Size = System::Drawing::Size(118, 16);
 			this->label2->TabIndex = 1;
 			this->label2->Text = L"Programme Name";
-
+			// 
 			// label3
+			// 
 			this->label3->AutoSize = true;
 			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -110,8 +116,9 @@ namespace UARMSProject {
 			this->label3->Size = System::Drawing::Size(114, 16);
 			this->label3->TabIndex = 2;
 			this->label3->Text = L"Programme Code";
-
+			// 
 			// label4
+			// 
 			this->label4->AutoSize = true;
 			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -121,8 +128,9 @@ namespace UARMSProject {
 			this->label4->TabIndex = 3;
 			this->label4->Text = L"Degree Type";
 			this->label4->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::label4_Click);
-
+			// 
 			// label5
+			// 
 			this->label5->AutoSize = true;
 			this->label5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -131,8 +139,9 @@ namespace UARMSProject {
 			this->label5->Size = System::Drawing::Size(57, 16);
 			this->label5->TabIndex = 4;
 			this->label5->Text = L"Duration";
-
+			// 
 			// label6
+			// 
 			this->label6->AutoSize = true;
 			this->label6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -141,8 +150,9 @@ namespace UARMSProject {
 			this->label6->Size = System::Drawing::Size(77, 16);
 			this->label6->TabIndex = 5;
 			this->label6->Text = L"Department";
-
+			// 
 			// txtID
+			// 
 			this->txtID->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
 				static_cast<System::Int32>(static_cast<System::Byte>(240)));
 			this->txtID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
@@ -152,8 +162,9 @@ namespace UARMSProject {
 			this->txtID->ReadOnly = true;
 			this->txtID->Size = System::Drawing::Size(168, 22);
 			this->txtID->TabIndex = 6;
-
+			// 
 			// txtName
+			// 
 			this->txtName->BackColor = System::Drawing::Color::White;
 			this->txtName->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -161,8 +172,9 @@ namespace UARMSProject {
 			this->txtName->Name = L"txtName";
 			this->txtName->Size = System::Drawing::Size(157, 22);
 			this->txtName->TabIndex = 7;
-
+			// 
 			// txtCode
+			// 
 			this->txtCode->BackColor = System::Drawing::Color::White;
 			this->txtCode->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -170,8 +182,9 @@ namespace UARMSProject {
 			this->txtCode->Name = L"txtCode";
 			this->txtCode->Size = System::Drawing::Size(168, 22);
 			this->txtCode->TabIndex = 8;
-
+			// 
 			// btnAdd
+			// 
 			this->btnAdd->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->btnAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -183,8 +196,9 @@ namespace UARMSProject {
 			this->btnAdd->Text = L"Add";
 			this->btnAdd->UseVisualStyleBackColor = false;
 			this->btnAdd->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnAdd_Click);
-
+			// 
 			// btnUpdate
+			// 
 			this->btnUpdate->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->btnUpdate->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -196,8 +210,9 @@ namespace UARMSProject {
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = false;
 			this->btnUpdate->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnUpdate_Click);
-
+			// 
 			// btnDelete
+			// 
 			this->btnDelete->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(115)), static_cast<System::Int32>(static_cast<System::Byte>(44)),
 				static_cast<System::Int32>(static_cast<System::Byte>(44)));
 			this->btnDelete->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -209,8 +224,9 @@ namespace UARMSProject {
 			this->btnDelete->Text = L"Delete";
 			this->btnDelete->UseVisualStyleBackColor = false;
 			this->btnDelete->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnDelete_Click);
-
+			// 
 			// btnClear
+			// 
 			this->btnClear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
 				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->btnClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -222,8 +238,9 @@ namespace UARMSProject {
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = false;
 			this->btnClear->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnClear_Click);
-
+			// 
 			// label7
+			// 
 			this->label7->AutoSize = true;
 			this->label7->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
@@ -232,17 +249,9 @@ namespace UARMSProject {
 			this->label7->Size = System::Drawing::Size(133, 16);
 			this->label7->TabIndex = 17;
 			this->label7->Text = L"Programme Records";
-
-			// txtSearch
-			this->txtSearch->BackColor = System::Drawing::Color::White;
-			this->txtSearch->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
-				static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->txtSearch->Location = System::Drawing::Point(155, 421);
-			this->txtSearch->Name = L"txtSearch";
-			this->txtSearch->Size = System::Drawing::Size(270, 22);
-			this->txtSearch->TabIndex = 24;
-
+			// 
 			// btnSearch
+			// 
 			this->btnSearch->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
 				static_cast<System::Int32>(static_cast<System::Byte>(116)));
 			this->btnSearch->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -254,10 +263,12 @@ namespace UARMSProject {
 			this->btnSearch->Text = L"Search";
 			this->btnSearch->UseVisualStyleBackColor = false;
 			this->btnSearch->Click += gcnew System::EventHandler(this, &ProgrammeManagementForm::btnSearch_Click);
-
+			// 
 			// label8
+			// 
 			this->label8->AutoSize = true;
-			this->label8->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
+			this->label8->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
 			this->label8->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->label8->Location = System::Drawing::Point(130, 18);
@@ -265,8 +276,9 @@ namespace UARMSProject {
 			this->label8->Size = System::Drawing::Size(286, 29);
 			this->label8->TabIndex = 19;
 			this->label8->Text = L"Programme Management";
-
+			// 
 			// cmbType
+			// 
 			this->cmbType->BackColor = System::Drawing::Color::White;
 			this->cmbType->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbType->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
@@ -276,8 +288,9 @@ namespace UARMSProject {
 			this->cmbType->Name = L"cmbType";
 			this->cmbType->Size = System::Drawing::Size(163, 24);
 			this->cmbType->TabIndex = 20;
-
+			// 
 			// cmbDepartment
+			// 
 			this->cmbDepartment->BackColor = System::Drawing::Color::White;
 			this->cmbDepartment->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbDepartment->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
@@ -287,33 +300,47 @@ namespace UARMSProject {
 			this->cmbDepartment->Name = L"cmbDepartment";
 			this->cmbDepartment->Size = System::Drawing::Size(163, 24);
 			this->cmbDepartment->TabIndex = 21;
-
+			// 
 			// numDuration
+			// 
 			this->numDuration->BackColor = System::Drawing::Color::White;
 			this->numDuration->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
 				static_cast<System::Int32>(static_cast<System::Byte>(55)));
 			this->numDuration->Location = System::Drawing::Point(15, 315);
-			this->numDuration->Maximum = System::Decimal(gcnew cli::array<System::Int32>(4) { 10, 0, 0, 0 });
-			this->numDuration->Minimum = System::Decimal(gcnew cli::array<System::Int32>(4) { 1, 0, 0, 0 });
+			this->numDuration->Maximum = System::Decimal(gcnew cli::array< System::Int32 >(4) { 10, 0, 0, 0 });
+			this->numDuration->Minimum = System::Decimal(gcnew cli::array< System::Int32 >(4) { 1, 0, 0, 0 });
 			this->numDuration->Name = L"numDuration";
 			this->numDuration->Size = System::Drawing::Size(165, 22);
 			this->numDuration->TabIndex = 22;
-			this->numDuration->Value = System::Decimal(gcnew cli::array<System::Int32>(4) { 4, 0, 0, 0 });
-
+			this->numDuration->Value = System::Decimal(gcnew cli::array< System::Int32 >(4) { 4, 0, 0, 0 });
+			// 
 			// dgvrogrammes
+			// 
 			this->dgvrogrammes->AllowUserToAddRows = false;
 			this->dgvrogrammes->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvrogrammes->BackgroundColor = System::Drawing::Color::White;
-			this->dgvrogrammes->ColumnHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
 				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->dgvrogrammes->ColumnHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvrogrammes->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->dgvrogrammes->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvrogrammes->DefaultCellStyle->BackColor = System::Drawing::Color::White;
-			this->dgvrogrammes->DefaultCellStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
+			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle2->BackColor = System::Drawing::Color::White;
+			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)),
 				static_cast<System::Int32>(static_cast<System::Byte>(39)), static_cast<System::Int32>(static_cast<System::Byte>(55)));
-			this->dgvrogrammes->DefaultCellStyle->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
 				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
-			this->dgvrogrammes->DefaultCellStyle->SelectionForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->dgvrogrammes->DefaultCellStyle = dataGridViewCellStyle2;
 			this->dgvrogrammes->EnableHeadersVisualStyles = false;
 			this->dgvrogrammes->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)), static_cast<System::Int32>(static_cast<System::Byte>(130)),
 				static_cast<System::Int32>(static_cast<System::Byte>(116)));
@@ -321,17 +348,35 @@ namespace UARMSProject {
 			this->dgvrogrammes->MultiSelect = false;
 			this->dgvrogrammes->Name = L"dgvrogrammes";
 			this->dgvrogrammes->ReadOnly = true;
-			this->dgvrogrammes->RowHeadersDefaultCellStyle->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
+			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(147)),
 				static_cast<System::Int32>(static_cast<System::Byte>(130)), static_cast<System::Int32>(static_cast<System::Byte>(116)));
-			this->dgvrogrammes->RowHeadersDefaultCellStyle->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvrogrammes->RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
 			this->dgvrogrammes->RowHeadersWidth = 51;
 			this->dgvrogrammes->RowTemplate->Height = 24;
 			this->dgvrogrammes->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dgvrogrammes->Size = System::Drawing::Size(493, 140);
 			this->dgvrogrammes->TabIndex = 23;
 			this->dgvrogrammes->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &ProgrammeManagementForm::dgvrogrammes_CellClick);
-
+			// 
+			// txtSearch
+			// 
+			this->txtSearch->BackColor = System::Drawing::Color::White;
+			this->txtSearch->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(107)), static_cast<System::Int32>(static_cast<System::Byte>(39)),
+				static_cast<System::Int32>(static_cast<System::Byte>(55)));
+			this->txtSearch->Location = System::Drawing::Point(155, 421);
+			this->txtSearch->Name = L"txtSearch";
+			this->txtSearch->Size = System::Drawing::Size(270, 22);
+			this->txtSearch->TabIndex = 24;
+			// 
 			// ProgrammeManagementForm
+			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)),
@@ -360,10 +405,12 @@ namespace UARMSProject {
 			this->Controls->Add(this->label1);
 			this->Name = L"ProgrammeManagementForm";
 			this->Text = L"Programme Management";
+			this->Load += gcnew System::EventHandler(this, &ProgrammeManagementForm::ProgrammeManagementForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numDuration))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvrogrammes))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 #pragma endregion
 
@@ -700,5 +747,7 @@ namespace UARMSProject {
 
 	private: System::Void label4_Click(System::Object^ sender, System::EventArgs^ e) {}
 	private: System::Void textBox6_TextChanged(System::Object^ sender, System::EventArgs^ e) {}
-	};
+	private: System::Void ProgrammeManagementForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }

@@ -297,7 +297,7 @@ namespace UARMSProject {
 		try
 		{
 			MySqlConnection^ conn = Database::GetConnection();
-			conn->Open();
+			conn;
 			String^ query = "SELECT courseCode, courseName, credits FROM courses";
 			MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
 			MySqlDataReader^ reader = cmd->ExecuteReader();
@@ -405,7 +405,7 @@ namespace UARMSProject {
 		try
 		{
 			conn = Database::GetConnection();
-			conn->Open();
+			conn;
 
 			transaction = conn->BeginTransaction();
 			for each (DataGridViewRow ^ row in dgvAvailableCourses->Rows)

@@ -396,7 +396,7 @@ private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
 			Convert::ToInt32(cmbDepartment->SelectedValue);
 
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 
 		// Check whether the course code already exists
 		String^ checkQuery =
@@ -436,11 +436,15 @@ private: System::Void btnAdd_Click(System::Object^ sender, System::EventArgs^ e)
 		conn->Close();
 
 		// Add to the grid only after the database insert succeeds
+		long long newCourseID = insertCmd->LastInsertedId;
+
 		dvgCourses->Rows->Add(
+			newCourseID,
 			courseCode,
 			courseName,
 			credits,
-			cmbDepartment->Text
+			cmbDepartment->Text,
+			cmbProgramme->Text
 		);
 
 		
@@ -550,7 +554,7 @@ private: System::Void CourseManagementForm_Load(
 	try
 	{
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 		// Load departments
 		String^ departmentQuery =
 			"SELECT departmentID, departmentName FROM departments";
@@ -591,6 +595,32 @@ private: System::Void CourseManagementForm_Load(
 		cmbProgramme->ValueMember = "programmeID";
 
 		programmeReader->Close();
+
+		// Load existing courses into the DataGridView
+		String^ coursesQuery =
+			"SELECT c.courseID, c.courseCode, c.courseName, c.credits, d.departmentName "
+			"FROM courses c "
+			"LEFT JOIN departments d ON c.departmentID = d.departmentID "
+			"ORDER BY c.courseID ASC";
+
+		MySqlCommand^ coursesCmd = gcnew MySqlCommand(coursesQuery, conn);
+		MySqlDataReader^ coursesReader = coursesCmd->ExecuteReader();
+
+		dvgCourses->Rows->Clear();
+		while (coursesReader->Read())
+		{
+			dvgCourses->Rows->Add(
+				coursesReader["courseID"],
+				coursesReader["courseCode"]->ToString(),
+				coursesReader["courseName"]->ToString(),
+				coursesReader["credits"],
+				coursesReader["departmentName"] == DBNull::Value ? "" : coursesReader["departmentName"]->ToString(),
+				""
+			);
+		}
+		coursesReader->Close();
+
+
 		conn->Close();
 	}
 	catch (Exception^ ex)

@@ -314,7 +314,7 @@ private: System::Void StudentApplicationForm_Load(System::Object^ sender, System
 	try
 	{
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 
 		String^ query = "SELECT departmentID, departmentName FROM departments";
 
@@ -393,7 +393,7 @@ private: System::Void cmbDepartment_SelectedIndexChanged(
 	try
 	{
 		MySqlConnection^ conn = Database::GetConnection();
-		conn->Open();
+		conn;
 
 		String^ query =
 			"SELECT p.programmeName "
